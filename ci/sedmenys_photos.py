@@ -6,7 +6,7 @@ apkarpo, sumažina ir įrašo į img/sedmenys/. Taip pat parsiunčia programos p
 Paleidžia tik .github/workflows/sedmenys-photos.yml šioje darbinėje šakoje.
 """
 import io, json, os, sys, urllib.request
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 OUT = "img/sedmenys"
 UA = {"User-Agent": "Mozilla/5.0 (insanecoaching site build)"}
@@ -27,6 +27,23 @@ PHOTOS = {
     "face":    ("1W1U1RhYynG3W23TDBVL_K8XvOpHoeTib", None, 800),
     "og":      ("1UfsjwrLE_WnleJLR7c-BV_e6RfuVvjnq", (0.0, 0.20, 1.0, 0.594), 1200),
 }
+
+# Fone matomų pašalinių žmonių sritys (šaltinio koordinatėmis): švelniai suliejamos, kad jų nebūtų galima atpažinti.
+BLUR = {
+    "hero": (0.60, 0.16, 1.0, 0.40),
+    "og": (0.60, 0.16, 1.0, 0.40),
+    "paulina": (0.26, 0.27, 0.415, 0.46),
+}
+
+
+def blur_region(im, box, radius=14, feather=40):
+    w, h = im.size
+    l, t, r, b = (round(w * box[0]), round(h * box[1]), round(w * box[2]), round(h * box[3]))
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rectangle([l, t, r, b], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(feather))
+    return Image.composite(im.filter(ImageFilter.GaussianBlur(radius)), im, mask)
+
 
 VIDEOS = """BE--wBCccJo 2P5t_bWBuTE FbbnnSdOWf4 YoBKzaocIqI ch58oacNtpM nxQm3vT4RAY jqOJmu2ROJk fUpzLUyobps
 CdPgAENxDEM pvs0Sze2lxU tEVNNfVQ-ZQ pHrEbw4m-KI o5fpALBhpqg VinYpnumNW4 T7DE3jkxkM0
@@ -55,6 +72,8 @@ def main():
             _, data = get("https://lh3.googleusercontent.com/d/%s=w2400" % fid)
             im = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
             src = im.size
+            if name in BLUR:
+                im = blur_region(im.convert("RGB"), BLUR[name])
             if box:
                 w, h = im.size
                 im = im.crop((round(w * box[0]), round(h * box[1]), round(w * box[2]), round(h * box[3])))
