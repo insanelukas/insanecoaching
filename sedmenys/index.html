@@ -171,11 +171,6 @@ h3 { font: 600 1.15rem/1.25 var(--sans); }
 .pricebox .btn { width: 100%; min-height: 3.6rem; font-size: 1.08rem; margin-top: .4rem; }
 .pricebox small { color: var(--mute); font-size: .88rem; line-height: 1.45; }
 .market { margin-top: 1.75rem; font-size: .95rem; color: var(--ink-mute); max-width: 40rem; }
-.guar { display: grid; gap: 1.75rem; align-items: center; }
-@media (min-width: 56rem) { .guar { grid-template-columns: auto minmax(0, 1fr); gap: 3.5rem; } }
-.guar p { margin-top: .9rem; color: var(--soft); max-width: 36rem; font-size: 1.08rem; }
-.mini16 { display: grid; grid-template-columns: repeat(8, minmax(0, 2.1rem)); gap: .35rem; }
-.mini16 i { aspect-ratio: 1; border-radius: 2px; background: var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%2315171A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 72% no-repeat; }
 .about { margin-top: 2rem; display: grid; gap: 2.25rem; }
 @media (min-width: 56rem) { .about { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; } }
 .person { display: grid; gap: 1rem; }
@@ -231,7 +226,7 @@ body.cc-on .stick { display: none; }
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="who">Paulinos Smagurauskės sėdmenų programa. Sudarė treneris Lukas Smagurauskas.</p>
+      <p class="who">Paulinos Smagurauskės sėdmenų programa. Sudarė jos treneris Lukas Smagurauskas.</p>
       <h1>Sėdmenys auga nuo sistemos, ne nuo atsitiktinių pratimų.</h1>
       <p class="lead">8 savaitės, dvi treniruotės per savaitę sporto salėje. Kiekvienas pratimas su video: Paulina rodo, Lukas paaiškina. Viskas tavo telefone.</p>
       <div class="buy">
@@ -381,13 +376,18 @@ body.cc-on .stick { display: none; }
   </div>
 </section>
 
-<section class="sec" aria-labelledby="garantija-h">
-  <div class="wrap guar">
-    <div class="mini16" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div>
-      <h2 id="garantija-h">Disciplinos garantija</h2>
-      <p>Padaryk visas 16 treniruočių per 8 savaites ir atžymėk jas programėlėje. Jei tada manysi, kad programa nebuvo verta 45&nbsp;€, parašyk mums ir grąžinsim visą sumą.</p>
-    </div>
+<section class="sec" aria-labelledby="fit-h">
+  <div class="wrap">
+    <h2 id="fit-h">Fit visus metus, ne tik prieš vasarą</h2>
+    <p class="sub">Paulina formą išlaiko ištisus metus ir skaniai valgo. Šioje programoje ji rodo kiekvieną sėdmenų ir kojų pratimą.</p>
+    <ul class="strip" aria-label="Paulinos nuotraukos">
+      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-back.webp"><img src="../img/sedmenys/g-back.jpg" width="800" height="1067" alt="Paulina sporto salėje, vaizdas iš nugaros" loading="lazy" decoding="async"></picture></li>
+      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-wall.webp"><img src="../img/sedmenys/g-wall.jpg" width="800" height="1067" alt="Paulina prie hantelių stovo, vaizdas iš nugaros" loading="lazy" decoding="async"></picture></li>
+      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-front.webp"><img src="../img/sedmenys/g-front.jpg" width="800" height="1067" alt="Paulina sporto salėje" loading="lazy" decoding="async"></picture></li>
+      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-blue.webp"><img src="../img/sedmenys/g-blue.jpg" width="800" height="1067" alt="Paulina mėlynu sportiniu komplektu" loading="lazy" decoding="async"></picture></li>
+      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-flex.webp"><img src="../img/sedmenys/g-flex.jpg" width="800" height="1067" alt="Paulina sporto salėje prie veidrodžio" loading="lazy" decoding="async"></picture></li>
+      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-pose.webp"><img src="../img/sedmenys/g-pose.jpg" width="800" height="1067" alt="Paulina sporto salėje" loading="lazy" decoding="async"></picture></li>
+    </ul>
   </div>
 </section>
 
@@ -407,18 +407,10 @@ body.cc-on .stick { display: none; }
         <figure class="pair"><picture><source type="image/webp" srcset="../img/sedmenys/paulina.webp"><img src="../img/sedmenys/paulina.jpg" width="900" height="1125" alt="Paulina sporto salėje tarp serijų" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="../img/sedmenys/face.webp"><img src="../img/sedmenys/face.jpg" width="800" height="1067" alt="Paulina sporto salėje" loading="lazy" decoding="async"></picture></figure>
         <div>
           <h3>Paulina Smagurauskė</h3>
-          <p>Paulina visus metus išlieka fit, ne tik prieš vasarą. Sportuoja, skaniai valgo ir mėgaujasi gyvenimu, o savo paskyroje rodo, kaip tai suderinti. Visus programos pratimus video atlieka ji.</p>
+          <p>Visus programos pratimus video atlieka ji. Savo paskyroje @paulina.smag moko gyvenimo būdo: kaip išlikti fit ir mėgautis gyvenimu.</p>
         </div>
       </div>
     </div>
-    <ul class="strip" aria-label="Paulinos nuotraukos">
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-back.webp"><img src="../img/sedmenys/g-back.jpg" width="800" height="1067" alt="Paulina sporto salėje, vaizdas iš nugaros" loading="lazy" decoding="async"></picture></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-wall.webp"><img src="../img/sedmenys/g-wall.jpg" width="800" height="1067" alt="Paulina prie hantelių stovo, vaizdas iš nugaros" loading="lazy" decoding="async"></picture></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-front.webp"><img src="../img/sedmenys/g-front.jpg" width="800" height="1067" alt="Paulina sporto salėje" loading="lazy" decoding="async"></picture></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-blue.webp"><img src="../img/sedmenys/g-blue.jpg" width="800" height="1067" alt="Paulina mėlynu sportiniu komplektu" loading="lazy" decoding="async"></picture></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-flex.webp"><img src="../img/sedmenys/g-flex.jpg" width="800" height="1067" alt="Paulina sporto salėje prie veidrodžio" loading="lazy" decoding="async"></picture></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-pose.webp"><img src="../img/sedmenys/g-pose.jpg" width="800" height="1067" alt="Paulina sporto salėje" loading="lazy" decoding="async"></picture></li>
-    </ul>
   </div>
 </section>
 
