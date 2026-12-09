@@ -779,7 +779,7 @@ PLANAI_HTML = r"""<!DOCTYPE html>
         <div class="prod-body">
           <h3>Insane Push / Pull / Legs / Full Body</h3>
           <p>4 savaitės, 4 treniruotės per savaitę sporto salėje: push, pull, kojos ir viso kūno diena.</p>
-          <p class="pr"><span>49&nbsp;€</span> <s><span class="vh">vietoj </span>128&nbsp;€</s></p>
+          <p class="pr">49&nbsp;€</p>
           <a class="btn btn-ghost" href="@@PPL@@" data-ev="program" data-item="push_pull_legs">Žiūrėti programą</a>
         </div>
       </article>
