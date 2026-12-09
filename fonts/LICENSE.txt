@@ -1,6 +1,7 @@
-Fonts in this folder: Instrument Sans, Lora, Barlow Condensed. Served from this site instead of Google Fonts.
+Fonts in this folder: Instrument Sans, Instrument Serif, Lora, Barlow Condensed. Served from this site instead of Google Fonts.
 
 Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 
