@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>Paulinos sėdmenų programa: 8 savaitės | Insane Coaching</title>
-<meta name="description" content="8 savaičių sėdmenų programa sporto salei: dvi treniruotės per savaitę, video prie kiekvieno pratimo ir trys bonusai. Starto kaina 45 €.">
+<meta name="description" content="8 savaičių sėdmenų programa sporto salei: dvi treniruotės per savaitę, video prie kiekvieno pratimo ir trys bonusai. Paulina rodo, Lukas paaiškina.">
 <link rel="canonical" href="https://insanecoaching.com/sedmenys/">
 <meta property="og:url" content="https://insanecoaching.com/sedmenys/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Paulinos sėdmenų programa: 8 savaitės, 16 treniruočių">
-<meta property="og:description" content="Dvi treniruotės per savaitę sporto salėje. Paulina rodo, Lukas paaiškina kiekvieną pratimą. Starto kaina 45 €.">
+<meta property="og:description" content="Dvi treniruotės per savaitę sporto salėje. Paulina rodo, Lukas paaiškina kiekvieną pratimą. Viskas programėlėje.">
 <meta property="og:image" content="https://insanecoaching.com/img/sedmenys/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -208,10 +208,14 @@ h3 { font: 600 1.15rem/1.25 var(--sans); }
 .last .btn { min-height: 3.6rem; font-size: 1.08rem; padding-inline: 1.6rem; }
 .last .more { margin-top: .6rem; color: var(--mute); font-size: .95rem; }
 .stick { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: .8rem; background: var(--iron-2); border-top: 1px solid var(--line); padding: .6rem max(16px, env(safe-area-inset-right, 0px)) calc(.6rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.stick span { font-size: .82rem; color: var(--mute); line-height: 1.25; }
+.stick > span { font-size: .82rem; color: var(--mute); line-height: 1.25; }
 .stick b { display: block; color: var(--fg); font: 600 1.4rem/1 var(--serif); }
 .stick .btn { min-height: 2.9rem; padding: .5rem 1.15rem; }
 body.cc-on .stick { display: none; }
+.regular { display: none; }
+.after .promo { display: none; }
+.after .regular { display: inline; }
+.left { color: var(--mark); font-weight: 600; white-space: nowrap; }
 @media (min-width: 56rem) { .stick { display: none; } }
 </style>
 </head>
@@ -231,8 +235,8 @@ body.cc-on .stick { display: none; }
       <h1>Sėdmenys auga nuo sistemos, ne nuo atsitiktinių pratimų.</h1>
       <p class="lead">8 savaitės, dvi treniruotės per savaitę sporto salėje. Kiekvienas pratimas su video: Paulina rodo, Lukas paaiškina. Viskas tavo telefone.</p>
       <div class="buy">
-        <a class="btn btn-main" href="https://www.insanecoaching.app/workout-plans/a346293e-ef63-425a-ac56-b0a642819772?utm_source=insanecoaching.com&amp;utm_medium=landing&amp;utm_campaign=sedmenys" data-ev="buy" data-pos="hero">Gauti programą už 45&nbsp;€</a>
-        <small>Vienkartinis mokėjimas, prieiga visam laikui. Tai starto kaina: vėliau programa kainuos 90&nbsp;€.</small>
+        <a class="btn btn-main" href="https://www.insanecoaching.app/workout-plans/a346293e-ef63-425a-ac56-b0a642819772?utm_source=insanecoaching.com&amp;utm_medium=landing&amp;utm_campaign=sedmenys" data-ev="buy" data-pos="hero"><span>Gauti programą už <span class="p-now">45</span>&nbsp;€</span></a>
+        <small><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d., vėliau 95&nbsp;€. </span>Vienkartinis mokėjimas, prieiga visam laikui.</small>
       </div>
       <ul class="proof">
         <li><b>Beveik 12 metų</b>Lukas dirba treneriu. IFBB Pro atletas.</li>
@@ -367,10 +371,10 @@ body.cc-on .stick { display: none; }
         <li><b>Programėlė „Insane Coaching PRO“</b><span>Žymi svorius ir matai progresą. Prieiga visam laikui.</span></li>
       </ul>
       <div class="pricebox">
-        <p class="label">Starto kaina</p>
-        <p class="price">45&nbsp;€ <s>90&nbsp;€</s></p>
-        <a class="btn btn-main" href="https://www.insanecoaching.app/workout-plans/a346293e-ef63-425a-ac56-b0a642819772?utm_source=insanecoaching.com&amp;utm_medium=landing&amp;utm_campaign=sedmenys" data-ev="buy" data-pos="kaina">Gauti programą už 45&nbsp;€</a>
-        <small>Vienkartinis mokėjimas kortele, jokios prenumeratos. Po starto programa kainuos 90&nbsp;€.</small>
+        <p class="label"><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d. <b class="left" id="left"></b></span><span class="regular">Programos kaina</span></p>
+        <p class="price"><span><span class="p-now">45</span>&nbsp;€</span> <s class="promo">95&nbsp;€</s></p>
+        <a class="btn btn-main" href="https://www.insanecoaching.app/workout-plans/a346293e-ef63-425a-ac56-b0a642819772?utm_source=insanecoaching.com&amp;utm_medium=landing&amp;utm_campaign=sedmenys" data-ev="buy" data-pos="kaina"><span>Gauti programą už <span class="p-now">45</span>&nbsp;€</span></a>
+        <small>Vienkartinis mokėjimas kortele, jokios prenumeratos.<span class="promo"> Nuo gruodžio 21&nbsp;d. programa kainuos 95&nbsp;€.</span></small>
       </div>
     </div>
     <p class="market">Palyginimui: Lietuvoje sėdmenų planai PDF formatu kainuoja nuo 45 iki 100&nbsp;€. Čia gauni programėlę, video su paaiškinimais ir tris bonusus.</p>
@@ -390,19 +394,20 @@ body.cc-on .stick { display: none; }
 <section class="sec paper" aria-labelledby="kas-h">
   <div class="wrap">
     <h2 id="kas-h">Kas sukūrė šią programą</h2>
+    <p class="sub">Dirbam kaip komanda: Paulina rodo, Lukas prižiūri ir paaiškina.</p>
     <div class="about">
       <div class="person">
         <figure class="duo"><picture><source type="image/webp" srcset="../img/sedmenys/duo.webp"><img src="../img/sedmenys/duo.jpg" width="1200" height="900" alt="Paulina ir Lukas sporto salėje" loading="lazy" decoding="async"></picture></figure>
         <div>
           <h3>Lukas Smagurauskas</h3>
-          <p>IFBB Pro atletas, treneris beveik 12 metų, 3&nbsp;000+ klientų transformacijų. Programą sudarė jis, o kiekviename video paaiškina, kaip atlikti pratimą ir kur jį turi jausti.</p>
+          <p>IFBB Pro atletas, treneris beveik 12 metų, 3&nbsp;000+ klientų transformacijų. Jis yra Paulinos treneris: sudaro jos treniruotes ir prižiūri progresą. Kiekviename video paaiškina, kaip atlikti pratimą ir kur jį turi jausti.</p>
         </div>
       </div>
       <div class="person">
-        <figure class="pair"><picture><source type="image/webp" srcset="../img/sedmenys/paulina.webp"><img src="../img/sedmenys/paulina.jpg" width="900" height="1125" alt="Paulina sporto salėje tarp serijų" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="../img/sedmenys/stage.webp"><img src="../img/sedmenys/stage.jpg" width="800" height="1000" alt="Paulina varžybų scenoje su medaliu" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pair"><picture><source type="image/webp" srcset="../img/sedmenys/paulina.webp"><img src="../img/sedmenys/paulina.jpg" width="900" height="1125" alt="Paulina sporto salėje tarp serijų" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="../img/sedmenys/face.webp"><img src="../img/sedmenys/face.jpg" width="800" height="1067" alt="Paulina sporto salėje" loading="lazy" decoding="async"></picture></figure>
         <div>
           <h3>Paulina Smagurauskė</h3>
-          <p>Bikini fitneso varžybų atletė, Luko žmona ir jo treniruojama sportininkė. Visus programos pratimus video atlieka ji.</p>
+          <p>Paulina visus metus išlieka fit, ne tik prieš vasarą. Sportuoja, skaniai valgo ir mėgaujasi gyvenimu, o savo paskyroje rodo, kaip tai suderinti. Visus programos pratimus video atlieka ji.</p>
         </div>
       </div>
     </div>
@@ -437,6 +442,7 @@ body.cc-on .stick { display: none; }
       <details><summary>Ar reikia sporto salės?</summary><p>Taip, programa sudaryta sporto salei su treniruokliais. Namų treniruotė yra bonusas dienoms, kai nueiti į salę negali.</p></details>
       <details><summary>Ką daryti, jei mano salėje nėra kurio nors aparato?</summary><p>Prie kiekvieno pratimo parašyta, kuo jį pakeisti.</p></details>
       <details><summary>Ar galiu derinti su savo dabartinėmis treniruotėmis?</summary><p>Taip. Šios dvi dienos pakeičia tavo kojų treniruotes. Kitomis dienomis gali treniruoti viršų, lankyti pilates ar daryti kardio, tik ne iškart po kojų ar sėdmenų dienos.</p></details>
+      <details><summary>Ar reikės laikytis dietos?</summary><p>Ne. Griežtų dietų čia nėra. Gausi paprastas gaires, kiek baltymų valgyti ir iš ko. Paulina pati valgo skaniai ir išlieka fit visus metus.</p></details>
       <details><summary>Ar gausiu mitybos planą?</summary><p>Ne. Gausi aiškias gaires: kiek baltymų valgyti ir iš ko. Mitybos planas ir asmeninė priežiūra yra 1:1 koučingo dalis.</p></details>
       <details><summary>Kada pamatysiu rezultatą?</summary><p>Jėga pradeda augti jau pirmomis savaitėmis. Matomam pokyčiui reikia laiko, pakankamai baltymų ir visų 16 treniruočių. Stebuklų per savaitę nežadam.</p></details>
       <details><summary>Kiek laiko galioja prieiga?</summary><p>Visam laikui. Programą gali kartoti, kiek nori.</p></details>
@@ -448,8 +454,8 @@ body.cc-on .stick { display: none; }
 <section class="sec last" aria-labelledby="pabaiga-h">
   <div class="wrap">
     <h2 id="pabaiga-h">Pirmoji treniruotė gali būti jau šią savaitę</h2>
-    <p>16 langelių. Užpildyk visus.</p>
-    <a class="btn btn-main" href="https://www.insanecoaching.app/workout-plans/a346293e-ef63-425a-ac56-b0a642819772?utm_source=insanecoaching.com&amp;utm_medium=landing&amp;utm_campaign=sedmenys" data-ev="buy" data-pos="pabaiga">Gauti programą už 45&nbsp;€</a>
+    <p>16 langelių. Užpildyk visus.<span class="promo"> Kalėdinė kaina galioja iki gruodžio 20&nbsp;d.</span></p>
+    <a class="btn btn-main" href="https://www.insanecoaching.app/workout-plans/a346293e-ef63-425a-ac56-b0a642819772?utm_source=insanecoaching.com&amp;utm_medium=landing&amp;utm_campaign=sedmenys" data-ev="buy" data-pos="pabaiga"><span>Gauti programą už <span class="p-now">45</span>&nbsp;€</span></a>
     <p class="more">Nori asmeninio plano ir tiesioginio darbo su Luku? <a href="../#lt">1:1 koučingas</a></p>
   </div>
 </section>
@@ -461,7 +467,7 @@ body.cc-on .stick { display: none; }
     <p class="links"><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button><a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a><a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a></p>
   </div>
 </footer>
-<div class="stick"><span><b>45&nbsp;€</b>starto kaina</span><a class="btn btn-main" href="https://www.insanecoaching.app/workout-plans/a346293e-ef63-425a-ac56-b0a642819772?utm_source=insanecoaching.com&amp;utm_medium=landing&amp;utm_campaign=sedmenys" data-ev="buy" data-pos="juosta">Gauti programą</a></div>
+<div class="stick"><span><b><span class="p-now">45</span>&nbsp;€</b><span class="promo">iki gruodžio 20&nbsp;d.</span><span class="regular">vienkartinis mokėjimas</span></span><a class="btn btn-main" href="https://www.insanecoaching.app/workout-plans/a346293e-ef63-425a-ac56-b0a642819772?utm_source=insanecoaching.com&amp;utm_medium=landing&amp;utm_campaign=sedmenys" data-ev="buy" data-pos="juosta">Gauti programą</a></div>
 <div class="cc" id="cc" role="region" aria-label="Slapukai" hidden>
   <div class="cc-in">
     <p><b>Slapukai.</b> Analitikos ir reklamos slapukus (Google, Meta) įjungiu tik tau sutikus. <a href="../privatumas/#lt">Privatumas</a></p>
@@ -532,7 +538,16 @@ body.cc-on .stick { display: none; }
 })();
 (function () {
   /* Paspaudimai ir video: Google ir Meta gauna tik įvykio pavadinimą ir tik po „Sutinku“. */
-  var ITEM = "sedmenu_programa", VALUE = 45;
+  /* Kalėdinė kaina galioja iki 2026-12-20 23:59 Lietuvos laiku. Po to puslapis pats rodo įprastą kainą. */
+  var ITEM = "sedmenu_programa", END = new Date("2026-12-20T23:59:59+02:00").getTime(), PROMO = 45, REGULAR = 95;
+  var after = Date.now() > END, VALUE = after ? REGULAR : PROMO;
+  if (after) {
+    document.documentElement.classList.add("after");
+    document.querySelectorAll(".p-now").forEach(function (e) { e.textContent = String(REGULAR); });
+  } else {
+    var days = Math.floor((END - Date.now()) / 864e5), left = document.getElementById("left");
+    if (left) left.textContent = days >= 1 ? "Liko " + days + " d." : "Paskutinė diena.";
+  }
   function consent() { try { return localStorage.getItem("ic-consent"); } catch (e) { return null; } }
   function view() {
     if (consent() !== "all") return;
