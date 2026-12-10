@@ -677,50 +677,95 @@ PLANAI_CSS = r""".c1 img { object-position: 50% 0; }
 .vs ul { margin: .7rem 0 1.1rem; padding-left: 1.15rem; color: var(--mute); display: grid; gap: .4rem; }
 .vs a { font-weight: 600; }
 body { padding-bottom: 0; }
-/* tamsi Luko tema: juoda, pilka, mėlyna */
-:root { --paper: #0E1013; --mist: #14171B; --lilac: #181B1F; --blush: #14171B; --pink: #1A1D21; --ink: #F0F1EC; --mute: #A9B0B6; --line: #2B3036; --hot: #2F6FEB; --hot-d: #1F5BD6; --violet: #86A9FF; --shadow: 0 18px 40px rgba(0, 0, 0, .5); }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fonts/lora-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fonts/lora-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+/* Pagrindinės svetainės stilius: anglies pilka, šviesus fonas, geltonas mygtukas, Lora antraštės */
+:root { --paper: #F0F1EC; --mist: #E7E9E3; --lilac: #1C2024; --blush: #E7E9E3; --pink: #fff; --ink: #15171A; --mute: #596068; --line: #D3D6CF; --hot: #FFD23F; --hot-d: #F2C21F; --violet: #15171A; --serif: "Lora", Georgia, "Times New Roman", serif; --shadow: 0 14px 34px rgba(0, 0, 0, .28); }
 body { background: var(--paper); }
-h1 i, h2 i { color: #86A9FF; }
-.ribbon { background: #2F6FEB; color: #fff; } .ribbon b { color: #fff; }
-.bar { background: #0E1013; border-bottom: 1px solid var(--line); } .brand span { color: var(--mute); }
-.hero { background: radial-gradient(120% 90% at 85% 10%, #1B2433 0%, #121419 55%, #0E1013 100%); }
-.ticker { background: #14171B; color: var(--mute); border-block: 1px solid var(--line); } .ticker span::after { color: #2F6FEB; }
-.prod, .tier, .incl, .cc { background: #1A1D21; border-color: var(--line); } .tier, .incl { border: 1px solid var(--line); }
-.soon { background: transparent; border-color: #3A4048; }
-.band { background: #121419; } .sub { color: var(--mute); }
-.incl li::before { background-color: #2F6FEB; }
-.tag { background: #2F6FEB; color: #fff; }
-.pr s { color: var(--mute); }
-.last { background: #090A0C; color: var(--mute); } .last h2 { color: #fff; }
-.foot { background: #090A0C; color: #8C939A; border-top: 1px solid var(--line); }
-.btn-main { color: #fff; } a:focus-visible, button:focus-visible { outline-color: #86A9FF; }
-.prod .btn { width: 100%; padding-inline: 1rem; }
-.note-soon { font: 600 .72rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #86A9FF; }
+h1, h2 { font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.2rem, 8.4vw, 3.5rem); line-height: 1.08; }
+h2 { font-size: clamp(1.75rem, 5.4vw, 2.35rem); line-height: 1.12; }
+h1 i, h2 i { font-style: normal; } .up { text-transform: none; font-size: 1em; letter-spacing: inherit; }
+.btn { border-radius: 3px; text-transform: none; letter-spacing: .005em; font-size: .98rem; min-height: 3.25rem; padding: .8rem 1.4rem; }
+.btn-main, .btn-hot { background: var(--hot); color: #15171A; } .btn-main:hover { background: var(--hot-d); }
+.ribbon { background: #FFD23F; color: #15171A; font-weight: 600; } .ribbon span + span::before { content: " · "; } .ribbon span[hidden] + span::before { content: ""; }
+.bar { background: #181B1F; color: #F3F4F0; border-bottom: 1px solid #2E333A; } .brand span { color: #A9B0B6; }
+.bar-link { background: var(--hot); color: #15171A; border: 0; border-radius: 3px; text-transform: none; letter-spacing: 0; font-size: .86rem; padding: .8rem 1rem; }
+.hero { background: #1C2024; color: #F3F4F0; padding-bottom: clamp(2.4rem, 6vw, 4rem); }
+.hero .lead { color: #C9CED2; } .hero .btn-ghost { color: #F3F4F0; border-color: #F3F4F0; } .hero .kicker { color: #FFD23F; }
+.card { border-radius: 12px; }
+.stats { list-style: none; padding: 1.2rem 0 0; margin: .4rem 0 0; border-top: 1px solid #343A40; display: flex; flex-wrap: wrap; gap: 1rem 2.2rem; width: 100%; }
+.stats b { display: block; font: 700 1.5rem/1.1 var(--serif); color: #F3F4F0; } .stats span { font-size: .84rem; color: #A9B0B6; }
+.prod, .tier, .incl { background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.prod h3 { font: 700 1.3rem/1.2 var(--serif); } .prod .pr { font: 700 2rem/1 var(--serif); }
+.prod-img img, .prod-img video { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% var(--y, 22%); background: #1C2024; }
+.prod .btn { width: 100%; }
+.soon { background: transparent; border-style: dashed; border-color: #B9BDB5; }
+.wait { display: grid; gap: .5rem; width: 100%; } .wait label { font-weight: 600; font-size: .92rem; }
+.wait-row { display: grid; gap: .5rem; } .wait input[type=email] { width: 100%; min-height: 3rem; padding: .6rem .8rem; font: inherit; border: 1.5px solid #8C939A; border-radius: 3px; background: #fff; color: var(--ink); }
+.wait input[type=email]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wait .err { color: #B3261E; font-size: .88rem; } .wait small { color: var(--mute); font-size: .8rem; line-height: 1.4; } .hp { position: absolute; left: -9999px; }
+.wait-done { font-weight: 600; background: #E7F2E4; border-radius: 6px; padding: .8rem .9rem; }
+.note-soon { font: 600 .74rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.band { background: var(--mist); }
+.tier { grid-template-columns: 1fr auto; padding: .95rem 1.1rem; } .tier h3, .tier .per { font: 700 1.25rem/1.15 var(--serif); }
+.best { box-shadow: inset 0 0 0 2px #15171A; } .tag { background: #FFD23F; color: #15171A; border-radius: 3px; }
+.cta-talk { margin-top: 1rem; display: grid; gap: .6rem; } .cta-talk small { color: var(--mute); font-size: .86rem; }
+.vs h3 { font: 700 1.35rem/1.2 var(--serif); }
+.last { background: #1C2024; color: #C9CED2; } .foot { background: #15171A; color: #A9B0B6; }
+.cc .btn { font-size: .86rem; }
 @media (min-width: 52rem) { .shop { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 72rem) { .shop { grid-template-columns: repeat(4, 1fr); } .prod h3 { font-size: 1.55rem; } }
+@media (min-width: 72rem) { .shop { grid-template-columns: repeat(4, 1fr); } }
 """
 PLANAI_SCRIPT = r"""(function () {
-  /* Paulinos programos Kalėdinė kaina galioja iki 2026-12-20 23:59 Lietuvos laiku. */
-  if (Date.now() > new Date("2026-12-20T23:59:59+02:00").getTime()) {
-    document.documentElement.classList.add("after");
-    document.querySelectorAll(".p-now").forEach(function (e) { e.textContent = "95"; });
-  }
-  /* Paspaudimai: Google ir Meta gauna tik įvykio pavadinimą ir sumą, ir tik po „Sutinku“. */
+  /* Kalėdinės kainos: sėdmenų programa iki 2026-12-20, INSANE ARM DAY iki 2026-12-23 (23:59 Lietuvos laiku). */
+  var END = { s: "2026-12-20T23:59:59+02:00", a: "2026-12-23T23:59:59+02:00" }, now = Date.now();
+  function over(k) { return now > new Date(END[k]).getTime(); }
+  document.querySelectorAll("[data-promo]").forEach(function (e) { if (over(e.getAttribute("data-promo"))) e.hidden = true; });
+  document.querySelectorAll("[data-price]").forEach(function (e) { if (over(e.getAttribute("data-price"))) e.textContent = e.getAttribute("data-after"); });
   function consent() { try { return localStorage.getItem("ic-consent"); } catch (e) { return null; } }
+  /* Paspaudimai: Google gauna tik įvykio pavadinimą, ir tik po „Sutinku“. */
   document.querySelectorAll("[data-ev]").forEach(function (a) {
     a.addEventListener("click", function () {
-      var kind = a.getAttribute("data-ev"), item = a.getAttribute("data-item") || "", value = Number(a.getAttribute("data-value")) || 0;
-      try { window.dataLayer.push({ event: kind === "tier" ? "membership_click" : "program_click", item: item }); } catch (e) {}
+      var kind = a.getAttribute("data-ev"), item = a.getAttribute("data-item") || "";
+      try { window.dataLayer.push({ event: kind === "talk" ? "talk_click" : "program_click", item: item }); } catch (e) {}
       if (consent() !== "all") return;
-      try {
-        if (kind === "tier") {
-          if (window.gtag) window.gtag("event", "begin_checkout", { currency: "EUR", value: value, items: [{ item_name: "naryste_" + item }] });
-          if (window.fbq) window.fbq("track", "InitiateCheckout", { content_name: "naryste_" + item, value: value, currency: "EUR" });
-        } else if (window.gtag) {
-          window.gtag("event", "select_item", { items: [{ item_name: item }] });
-        }
-      } catch (e) {}
+      try { if (window.gtag) window.gtag("event", "select_item", { items: [{ item_name: item }] }); } catch (e) {}
     });
+  });
+  /* Laukiančiųjų sąrašas: adresas keliauja tik į MailerLite. */
+  var URL_ = "https://assets.mailerlite.com/jsonp/292953/forms/206491984187098937/subscribe", form = document.getElementById("wl"), input = document.getElementById("wl-email"), btn = document.getElementById("wl-btn"),
+      msg = document.getElementById("wl-msg"), done = document.getElementById("wl-done"), busy = false, label = btn.textContent;
+  function say(t) { msg.textContent = t; msg.hidden = !t; if (t) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid"); }
+  function joined(real) {
+    form.hidden = true; done.hidden = false; done.focus();
+    if (!real) return;
+    try { window.dataLayer.push({ event: "waitlist_join", item: "push_pull_legs" }); } catch (e) {}
+    if (consent() !== "all") return;
+    try {
+      if (window.gtag) window.gtag("event", "sign_up", { method: "ppl_waitlist" });
+      if (window.fbq) window.fbq("track", "Lead", { content_name: "ppl_waitlist" });
+    } catch (e) {}
+  }
+  input.addEventListener("input", function () { if (!msg.hidden) say(""); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var v = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { say(v ? "Patikrink adresą: atrodo, kad jame klaida." : "Įrašyk savo el. paštą."); input.focus(); return; }
+    if (form.elements.website.value) { joined(false); return; }
+    busy = true; btn.disabled = true; btn.textContent = "Siunčiu…"; say("");
+    var fd = new FormData(); fd.append("fields[email]", v); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+    var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(URL_, { method: "POST", body: fd, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.success) { joined(true); return; }
+        var wrong = j && j.errors && j.errors.fields && j.errors.fields.email;
+        say(wrong ? "Patikrink adresą: atrodo, kad jame klaida." : "Nepavyko išsiųsti. Pabandyk dar kartą.");
+      })
+      .catch(function () { say("Nepavyko išsiųsti. Patikrink ryšį ir pabandyk dar kartą arba parašyk lukas@insanecoaching.com."); })
+      .then(function () { clearTimeout(timer); busy = false; btn.disabled = false; btn.textContent = label; });
   });
 })();"""
 PLANAI_HTML = r"""<!DOCTYPE html>
@@ -739,12 +784,11 @@ PLANAI_HTML = r"""<!DOCTYPE html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0E1013">
+<meta name="theme-color" content="#1C2024">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preload" href="../fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.dataLayer = window.dataLayer || [];</script>
 <style>
@@ -754,11 +798,11 @@ PLANAI_HTML = r"""<!DOCTYPE html>
 </style>
 </head>
 <body>
-<p class="ribbon promo">Kalėdinė kaina: Paulinos sėdmenų programa <b>45&nbsp;€</b> vietoj <s>95&nbsp;€</s> iki gruodžio 20&nbsp;d.</p>
+<p class="ribbon" data-promo="a">Kalėdinės kainos: <span data-promo="s">sėdmenų programa 45&nbsp;€ iki gruodžio 20&nbsp;d.</span><span>INSANE ARM DAY 15&nbsp;€ iki gruodžio 23&nbsp;d.</span></p>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="../#lt" aria-label="Insane Coaching, pagrindinis puslapis"><b>INSANE COACHING</b><span>Lukas Smagurauskas</span></a>
-    <a class="bar-link" href="#naryste">Narystė</a>
+    <a class="bar-link" href="../#lt">Narystė su Luku</a>
   </div>
 </header>
 <main>
@@ -775,12 +819,13 @@ PLANAI_HTML = r"""<!DOCTYPE html>
       <p class="lead">Paruošta programa programėlėje arba asmeninis darbas su Luku: tavo planas, mityba ir savaitinė priežiūra.</p>
       <div class="buy two">
         <a class="btn btn-main" href="#programos">Paruoštos programos</a>
-        <a class="btn btn-ghost" href="#naryste">Narystė su Luku</a>
+        <a class="btn btn-ghost" href="../#lt" data-ev="talk" data-item="hero">Narystė su Luku</a>
       </div>
+      <ul class="stats"><li><b>11</b><span>metų treneriu</span></li><li><b>3 000+</b><span>klientų</span></li><li><b>IFBB Pro</b><span>nuo 2026 m.</span></li></ul>
     </div>
   </div>
 </section>
-<div class="ticker" aria-hidden="true"><p>@@TICK@@@@TICK@@</p></div>
+
 
 <section class="sec" id="programos" aria-labelledby="programos-h">
   <div class="wrap">
@@ -792,26 +837,33 @@ PLANAI_HTML = r"""<!DOCTYPE html>
         <div class="prod-body">
           <h3>Paulinos sėdmenų programa</h3>
           <p>8 savaitės, 2 treniruotės per savaitę sporto salėje. Video prie kiekvieno pratimo ir trys bonusai.</p>
-          <p class="pr"><span><span class="p-now">45</span>&nbsp;€</span> <s class="promo"><span class="vh">vietoj </span>95&nbsp;€</s><small class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d.</small></p>
+          <p class="pr"><span><span data-price="s" data-after="95">45</span>&nbsp;€</span> <s data-promo="s"><span class="vh">vietoj </span>95&nbsp;€</s><small data-promo="s">Kalėdinė kaina iki gruodžio 20&nbsp;d.</small></p>
           <a class="btn btn-main" href="../sedmenys/" data-ev="program" data-item="sedmenu_programa">Žiūrėti programą</a>
         </div>
       </article>
       <article class="prod">
-        <a class="prod-img" href="@@PPL@@" tabindex="-1" aria-hidden="true" style="--y: 4%">@@P2@@</a>
+        <a class="prod-img" href="@@ARM@@" tabindex="-1" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="../img/arm-day.jpg" width="640" height="640" style="--y: 50%"><source src="../img/arm-day.mp4" type="video/mp4"></video></a>
         <div class="prod-body">
-          <h3>Insane Push / Pull / Legs / Full Body</h3>
-          <p>4 savaitės, 4 treniruotės per savaitę sporto salėje: push, pull, kojos ir viso kūno diena.</p>
-          <p class="pr">49&nbsp;€</p>
-          <a class="btn btn-ghost" href="@@PPL@@" data-ev="program" data-item="push_pull_legs">Žiūrėti programą</a>
+          <h3>INSANE ARM DAY</h3>
+          <p>Luko rankų treniruotė, kurią pridedi prie savo savaitės plano. Sunkūs lenkimai, bicepso ir tricepso supersetai, 2 lygiai, presas apšilimui.</p>
+          <p class="pr"><span><span data-price="a" data-after="55">15</span>&nbsp;€</span> <s data-promo="a"><span class="vh">vėliau </span>55&nbsp;€</s><small data-promo="a">Kalėdinė kaina iki gruodžio 23&nbsp;d.</small></p>
+          <a class="btn btn-main" href="@@ARM@@" data-ev="program" data-item="insane_arm_day">Žiūrėti programą</a>
         </div>
       </article>
       <article class="prod">
-        <div class="prod-img" style="--y: 30%"><img src="../img/arm-day.jpg" width="900" height="720" alt="Lukas sporto salėje rodo bicepsą" loading="lazy" decoding="async"></div>
+        <div class="prod-img" style="--y: 4%">@@P2@@</div>
         <div class="prod-body">
-          <h3>Insane Arm Day: rankų treniruotė</h3>
-          <p>Viena treniruotė per savaitę prie tavo plano. Sunkūs lenkimai ir bicepso–tricepso supersetai, 2 lygiai, presas apšilimui.</p>
-          <p class="pr"><span>15&nbsp;€</span> <s class="promo"><span class="vh">vėliau </span>55&nbsp;€</s><small class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d.</small></p>
           <p class="note-soon">Jau greitai</p>
+          <h3>INSANE Push / Pull / Legs / Full Body</h3>
+          <p>4 savaitės, 4 treniruotės per savaitę sporto salėje: push, pull, kojos ir viso kūno diena.</p>
+          <form class="wait" id="wl" novalidate>
+            <label for="wl-email">Sužinok pirmas, kada galėsi įsigyti</label>
+            <div class="wait-row"><input type="email" id="wl-email" name="email" autocomplete="email" inputmode="email" placeholder="tavo@pastas.lt" required aria-describedby="wl-msg"><button class="btn btn-ghost" type="submit" id="wl-btn">Pranešk man</button></div>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="err" id="wl-msg" role="alert" hidden></p>
+            <small>Parašysiu vieną laišką, kai programa bus paruošta. <a href="../privatumas/#lt">Privatumas</a></small>
+          </form>
+          <p class="wait-done" id="wl-done" tabindex="-1" hidden>Įrašyta. Patvirtink adresą laiške, kurį ką tik išsiunčiau.</p>
         </div>
       </article>
       <article class="prod soon">
@@ -836,7 +888,7 @@ PLANAI_HTML = r"""<!DOCTYPE html>
 @@TIERS@@
       </div>
     </div>
-    <p class="market">Kuo ilgesnė narystė, tuo mažesnė mėnesio kaina. <a href="../#lt">Daugiau apie 1:1 koučingą</a></p>
+    <div class="cta-talk"><a class="btn btn-main" href="../#lt" data-ev="talk" data-item="naryste" style="justify-self:start">Registruokis nemokamam pokalbiui</a><small>Kuo ilgesnė narystė, tuo mažesnė mėnesio kaina. Paketą išsirinksim po pokalbio.</small></div>
   </div>
 </section>
 
@@ -860,7 +912,7 @@ PLANAI_HTML = r"""<!DOCTYPE html>
           <li>Nori mitybos plano ir savaitinės priežiūros.</li>
           <li>Nori, kad Lukas pats atsakytų į tavo klausimus.</li>
         </ul>
-        <a href="#naryste">Žiūrėti narystes</a>
+        <a href="../#lt">Registruotis pokalbiui</a>
       </div>
     </div>
   </div>
@@ -957,14 +1009,13 @@ def build_planai(consent):
     for n, per, t, pid, best, total in TIERS:
         assert int(per) * months[pid] == total, (pid, per, total)
     tiers = "\n".join(
-        '        <div class="tier%s">%s<h3>%s</h3><p class="per">%s&nbsp;€<span class="vh"> per mėnesį</span><span aria-hidden="true">/mėn.</span></p><p class="tot">%s</p><a class="btn btn-%s" href="%s/purchase?planId=%s" data-ev="tier" data-item="%s" data-value="%d">Pradėti</a></div>'
-        % (" best" if b else "", '<p class="tag rec">Rekomenduojama pradžiai</p>' if b else "", n, per, t, "main" if b else "ghost", APP, pid, pid, total) for n, per, t, pid, b, total in TIERS)
+        '        <div class="tier%s">%s<h3>%s</h3><p class="per">%s&nbsp;€<span class="vh"> per mėnesį</span><span aria-hidden="true">/mėn.</span></p><p class="tot">%s</p></div>'
+        % (" best" if b else "", '<p class="tag rec">Rekomenduojama pradžiai</p>' if b else "", n, per, t) for n, per, t, pid, b, total in TIERS)
     css = CSS.strip().replace("@@CHECK@@", CHECK).replace("@@PLAY@@", "none")
     rep = {
         "@@FONTS@@": FONTS.strip(), "@@CSS@@": css, "@@EXTRA@@": PLANAI_CSS.strip(),
-        "@@TICK@@": "".join("<span>%s</span>" % t for t in TICK_PLANAI),
-        "@@FEATS@@": "\n".join("        <li><b>%s</b></li>" % f for f in FEATS), "@@TIERS@@": tiers,
-        "@@CONSENT@@": consent, "@@SCRIPT@@": PLANAI_SCRIPT.strip(), "@@PPL@@": PPL,
+                "@@FEATS@@": "\n".join("        <li><b>%s</b></li>" % f for f in FEATS), "@@TIERS@@": tiers,
+        "@@CONSENT@@": consent, "@@SCRIPT@@": PLANAI_SCRIPT.strip(), "@@ARM@@": APP + "/workout-plans/45a1b605-496e-4533-abe4-c9f24309f659?utm_source=insanecoaching.com&amp;utm_medium=planai&amp;utm_campaign=armday",
         "@@H1@@": img("reel-1.jpg", 720, 1280, "Lukas scenoje su IFBB Pro kortele", lazy=False),
         "@@H2@@": pic("k-bar", 675, 900, "Lukas ir Paulina kabo ant skersinio sporto salėje", lazy=False),
         "@@H3@@": img("about-coaching.jpg", 540, 675, "Lukas taiso kliento pozą prieš varžybas", lazy=False),
