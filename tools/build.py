@@ -676,7 +676,29 @@ PLANAI_CSS = r""".c1 img { object-position: 50% 0; }
 .vs h3 { font: 400 1.8rem/1.08 var(--serif); }
 .vs ul { margin: .7rem 0 1.1rem; padding-left: 1.15rem; color: var(--mute); display: grid; gap: .4rem; }
 .vs a { font-weight: 600; }
-body { padding-bottom: 0; }"""
+body { padding-bottom: 0; }
+/* tamsi Luko tema: juoda, pilka, mėlyna */
+:root { --paper: #0E1013; --mist: #14171B; --lilac: #181B1F; --blush: #14171B; --pink: #1A1D21; --ink: #F0F1EC; --mute: #A9B0B6; --line: #2B3036; --hot: #2F6FEB; --hot-d: #1F5BD6; --violet: #86A9FF; --shadow: 0 18px 40px rgba(0, 0, 0, .5); }
+body { background: var(--paper); }
+h1 i, h2 i { color: #86A9FF; }
+.ribbon { background: #2F6FEB; color: #fff; } .ribbon b { color: #fff; }
+.bar { background: #0E1013; border-bottom: 1px solid var(--line); } .brand span { color: var(--mute); }
+.hero { background: radial-gradient(120% 90% at 85% 10%, #1B2433 0%, #121419 55%, #0E1013 100%); }
+.ticker { background: #14171B; color: var(--mute); border-block: 1px solid var(--line); } .ticker span::after { color: #2F6FEB; }
+.prod, .tier, .incl, .cc { background: #1A1D21; border-color: var(--line); } .tier, .incl { border: 1px solid var(--line); }
+.soon { background: transparent; border-color: #3A4048; }
+.band { background: #121419; } .sub { color: var(--mute); }
+.incl li::before { background-color: #2F6FEB; }
+.tag { background: #2F6FEB; color: #fff; }
+.pr s { color: var(--mute); }
+.last { background: #090A0C; color: var(--mute); } .last h2 { color: #fff; }
+.foot { background: #090A0C; color: #8C939A; border-top: 1px solid var(--line); }
+.btn-main { color: #fff; } a:focus-visible, button:focus-visible { outline-color: #86A9FF; }
+.prod .btn { width: 100%; padding-inline: 1rem; }
+.note-soon { font: 600 .72rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #86A9FF; }
+@media (min-width: 52rem) { .shop { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 72rem) { .shop { grid-template-columns: repeat(4, 1fr); } .prod h3 { font-size: 1.55rem; } }
+"""
 PLANAI_SCRIPT = r"""(function () {
   /* Paulinos programos Kalėdinė kaina galioja iki 2026-12-20 23:59 Lietuvos laiku. */
   if (Date.now() > new Date("2026-12-20T23:59:59+02:00").getTime()) {
@@ -717,7 +739,7 @@ PLANAI_HTML = r"""<!DOCTYPE html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#D9C9F6">
+<meta name="theme-color" content="#0E1013">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -783,10 +805,19 @@ PLANAI_HTML = r"""<!DOCTYPE html>
           <a class="btn btn-ghost" href="@@PPL@@" data-ev="program" data-item="push_pull_legs">Žiūrėti programą</a>
         </div>
       </article>
+      <article class="prod">
+        <div class="prod-img" style="--y: 30%"><img src="../img/arm-day.jpg" width="900" height="720" alt="Lukas sporto salėje rodo bicepsą" loading="lazy" decoding="async"></div>
+        <div class="prod-body">
+          <h3>Insane Arm Day: rankų treniruotė</h3>
+          <p>Viena treniruotė per savaitę prie tavo plano. Sunkūs lenkimai ir bicepso–tricepso supersetai, 2 lygiai, presas apšilimui.</p>
+          <p class="pr"><span>15&nbsp;€</span> <s class="promo"><span class="vh">vėliau </span>55&nbsp;€</s><small class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d.</small></p>
+          <p class="note-soon">Jau greitai</p>
+        </div>
+      </article>
       <article class="prod soon">
         <div class="prod-body">
-          <h3>Naujos Luko programos</h3>
-          <p>Ruošiamos. Pirmosios čia atsiras artimiausiu metu.</p>
+          <h3>Daugiau Luko programų</h3>
+          <p>Ruošiamos. Čia atsiras artimiausiu metu.</p>
         </div>
       </article>
     </div>
@@ -796,7 +827,7 @@ PLANAI_HTML = r"""<!DOCTYPE html>
 <section class="sec band" id="naryste" aria-labelledby="naryste-h">
   <div class="wrap">
     <h2 id="naryste-h"><span class="up">Narystė</span> <i>su Luku</i></h2>
-    <p class="sub" style="color:#4A3A5E">Asmeninis 1:1 koučingas: Lukas pats sudaro tavo planus ir kas savaitę peržiūri progresą.</p>
+    <p class="sub">Asmeninis 1:1 koučingas: Lukas pats sudaro tavo planus ir kas savaitę peržiūri progresą.</p>
     <div class="offer">
       <ul class="incl">
 @@FEATS@@
