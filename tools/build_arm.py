@@ -47,6 +47,40 @@ def pic(name, w, h, alt, lazy=True, cls=""):
         (' class="%s"' % cls) if cls else "", name, name, w, h, alt, extra)
 
 
+# Programėlės video (YouTube id), pavadinimas, serijos, lygis
+VIDEOS = [
+    ("eGipXCAIJ4k", "Lenkimai su grifu stovint", "4 × 6–8 · sunkus pratimas", "LVL 1"),
+    ("a4metNinP6g", "Spaudimas siauru griebimu", "4 × 6–8 · sunkus pratimas", "LVL 1"),
+    ("v6ftw0N0dcg", "Lenkimai ant pasvirusio suolo", "3 × 10–12 · supersetas A", "LVL 1"),
+    ("XX4khhgBsMw", "Tiesimas virš galvos", "3 × 10–12 · supersetas A", "LVL 1"),
+    ("vaz4nHNtdWU", "Plaktukas", "3 × 12–15 · supersetas B", "LVL 1"),
+    ("lTW3xZmFe6Y", "Spider lenkimai", "3 × 12 · supersetas B", "LVL 2"),
+]
+
+# Klientų nuotraukos: failas, plotis, aukštis, užrašas, alt
+CLIENTS = [
+    ("c-47", 720, 719, "−47 kg", "Klientas prieš ir po: numetė 47 kg"),
+    ("c-12", 720, 700, "Prieš / po", "Klientas prieš ir po, raumenys aiškiai didesni"),
+    ("c-15", 720, 700, "101,6 → 86,4 kg", "Klientas prieš, 101,6 kg, ir po, 86,4 kg"),
+    ("c-recomp", 720, 720, "Rekompozicija", "Klientas prieš ir po: mažiau riebalų, daugiau raumenų"),
+    ("c-abs", 720, 719, "Prieš / po", "Klientas prieš ir po: liesesnis, matosi pilvo raumenys"),
+    ("c-4m", 720, 956, "4 mėnesiai", "Klientas prieš ir po keturių mėnesių"),
+    ("c-12-4", 720, 308, "88 → 75,6 kg", "Klientas prieš, 88 kg, ir po, 75,6 kg"),
+    ("c-medal", 720, 700, "Prieš / po", "Kliento nuotraukos prieš ir po riebalų deginimo"),
+    ("c-9", 720, 403, "12 savaičių", "Klientas prieš ir po 12 savaičių"),
+]
+
+# Galerija: failas, plotis, aukštis, alt
+GALLERY = [
+    ("gym", 720, 900, "Lukas sporto salėje rodo raumenis"),
+    ("yell", 720, 960, "Lukas po serijos šaukia iš jėgos"),
+    ("coach", 519, 649, "Lukas taiso kliento pozą"),
+    ("hang", 720, 960, "Lukas kabo ant skersinio"),
+    ("g63", 720, 900, "Lukas su hanteliais prie automobilio"),
+    ("flex", 720, 960, "Lukas įtempia bicepsą prie trosų"),
+    ("pump", 720, 960, "Lukas po serijos su pumpu"),
+]
+
 # (nuotrauka, pavadinimas, serijos, lygis, alt)
 MOVES = [
     ("flex", "Sunkūs lenkimai su grifu", "4 × 6–8 · 1 kartojimas atsargoje", "LVL 1", "Lukas įtempia bicepsą prie trosų"),
@@ -317,6 +351,54 @@ body.cc-on .stick { display: none; }
 .cc-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .cc .btn { min-height: 2.8rem; padding: .5rem 1rem; font-size: 1rem; }
 .cc .btn-ghost { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); }
+.vcard { display: grid; gap: .55rem; }
+.yt { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #1A2633; aspect-ratio: 16 / 9; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85) contrast(1.08) brightness(1.04); }
+.yt::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(90, 111, 130, .35), rgba(16, 25, 34, .55)); mix-blend-mode: multiply; }
+.yt .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 3.6rem; height: 3.6rem; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.yt .play::after { content: ""; border-left: 15px solid var(--night); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+.yt .lv { position: absolute; top: .7rem; left: .7rem; background: rgba(16, 25, 34, .72); color: #fff; border-radius: 999px; padding: .35rem .6rem; z-index: 1; }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt.on::before, .yt.on .play, .yt.on .lv { display: none; }
+.vcard h3 { font-size: 1.4rem; color: #fff; } .vcard .mono { color: #DCE6EE; font-size: .64rem; }
+.vgrid { margin-top: 2.2rem; display: grid; gap: 1.4rem 1rem; list-style: none; padding: 0; }
+@media (min-width: 40rem) { .vgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .vgrid { grid-template-columns: repeat(3, 1fr); gap: 1.8rem 1.2rem; } }
+.vnote { margin-top: 1.4rem; color: #DCE6EE; font-size: .9rem; }
+/* kelias */
+.road { display: grid; gap: 1.6rem; margin-top: 2.2rem; align-items: start; }
+@media (min-width: 60rem) { .road { grid-template-columns: 1fr 1fr 1.25fr; gap: 1.6rem; } .road .yr:nth-child(2) { margin-top: 3rem; } }
+.yr { position: relative; }
+.yr picture { border-radius: 22px; overflow: hidden; aspect-ratio: 3 / 4; box-shadow: 0 20px 50px rgba(16, 25, 34, .25); }
+.yr img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.yr .big { position: absolute; left: 1rem; bottom: 3.2rem; font: 800 clamp(3.6rem, 12vw, 5.8rem)/.8 var(--cond); color: #fff; text-shadow: 0 6px 30px rgba(0, 0, 0, .45); }
+.yr p { margin-top: .7rem; }
+.timeline { list-style: none; padding: 0; border-left: 2px solid var(--glacier); display: grid; gap: 1.3rem; margin-top: 1.2rem; }
+.timeline li { padding-left: 1.2rem; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -.48rem; top: .35rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--night); box-shadow: 0 0 0 4px var(--ice); }
+.timeline b { display: block; font: 800 1.6rem/1 var(--cond); text-transform: uppercase; }
+.timeline span { color: #4A5968; }
+.quote { font: 400 1.7rem/1.1 var(--tag); color: var(--slate); transform: rotate(-2deg); }
+/* klientai */
+.wall { margin-top: 2.2rem; columns: 2 10rem; column-gap: .9rem; }
+@media (min-width: 56rem) { .wall { columns: 3 16rem; column-gap: 1.2rem; } }
+.wall figure { break-inside: avoid; margin-bottom: 1rem; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, .25); }
+.wall img { width: 100%; height: auto; }
+.wall figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .7rem .85rem .8rem; color: var(--ink); }
+.wall figcaption b { font: 800 1.4rem/1 var(--cond); text-transform: uppercase; }
+.wall figcaption .mono { color: #6A7886; }
+.disclaim { margin-top: 1.2rem; color: #C7D3DD; max-width: 46rem; font-size: .88rem; }
+.res-stats { display: flex; flex-wrap: wrap; gap: 1rem 2.6rem; margin-top: 1.6rem; }
+.res-stats b { display: block; font: 800 clamp(2.8rem, 9vw, 4.2rem)/.85 var(--cond); color: #fff; }
+.res-stats span { color: #C7D3DD; font-size: .92rem; }
+/* galerija */
+.gal { display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 17rem); gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2rem var(--gut-r) 1rem var(--gut-l); scrollbar-width: none; }
+.gal::-webkit-scrollbar { display: none; }
+.gal picture { scroll-snap-align: center; border-radius: 20px; overflow: hidden; aspect-ratio: 3 / 4; box-shadow: 0 16px 40px rgba(16, 25, 34, .25); }
+.gal picture:nth-child(even) { transform: translateY(1.6rem); }
+.gal img { width: 100%; height: 100%; object-fit: cover; }
+.gal-sec { padding-bottom: clamp(3.5rem, 8vw, 5rem); overflow: hidden; }
+@media (min-width: 72rem) { .gal { grid-auto-flow: row; grid-template-columns: repeat(7, 1fr); overflow: visible; max-width: 90rem; margin-inline: auto; } }
 .after .promo { display: none !important; }
 @media (min-width: 56rem) {
   body { padding-bottom: 0; }
@@ -397,6 +479,19 @@ SCRIPT = r"""
       }).observe(cv);
     } else { on = true; draw(); }
   });
+  /* Video iš programėlės: kraunasi tik paspaudus (youtube-nocookie) */
+  document.querySelectorAll(".yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.classList.contains("on")) return;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1";
+      f.title = b.getAttribute("data-title") || "Video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      b.classList.add("on"); b.appendChild(f);
+      try { window.dataLayer.push({ event: "plan_video_play", item: ITEM }); } catch (e) {}
+    });
+  });
   /* Sekimas: Google ir Meta gauna tik įvykio pavadinimą ir sumą, ir tik po „Sutinku“. */
   function consent() { try { return localStorage.getItem("ic-consent"); } catch (e) { return null; } }
   function view() {
@@ -451,18 +546,22 @@ def build():
             "arm" if w == "ARM" else ("off" if w == "–" else ""), d, w) for d, w in zip(DAYS, plan))
         weeks += '<div class="week"><h3>%s</h3><ul class="days">%s</ul></div>' % (name, cells)
     faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % q for q in FAQ)
+    vids = "\n".join(
+        '      <li class="vcard"><button class="yt" type="button" data-yt="%s" data-title="%s" aria-label="Žiūrėti video: %s"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">%s</span><span class="play" aria-hidden="true"></span></button><h3>%s</h3><p class="mono">%s</p></li>' % (
+            y, n, n, y, lv, n, sp) for y, n, sp, lv in VIDEOS)
+    wall = "\n".join('      <figure>%s<figcaption><b>%s</b><span class="mono">Klientas</span></figcaption></figure>' % (pic(f, w, h, alt), cap) for f, w, h, cap, alt in CLIENTS)
+    gal = "".join(pic(f, w, h, alt) for f, w, h, alt in GALLERY)
     tick = "".join("<span>%s</span>" % t for t in ("Max pump", "Heavy curls", "Supersetai", "2 lygiai", "Presas apšilimui", "Winter arc", "Insane mode"))
 
     html = HTML
     rep = {
-        "@@FONTS@@": FONTS, "@@CSS@@": CSS, "@@MOVES@@": moves, "@@PANELS@@": panels.rstrip(), "@@WEEKS@@": weeks, "@@FAQ@@": faq,
-        "@@TICK@@": tick, "@@CLOCK@@": clock(), "@@MTN_HERO@@": mountains("mtn", ("#EEF3F7", "#C9D6E0", "#93A8BA"), "h"),
+        "@@FONTS@@": FONTS, "@@CSS@@": CSS, "@@PANELS@@": panels.rstrip(), "@@WEEKS@@": weeks, "@@FAQ@@": faq,
+        "@@TICK@@": tick, "@@VIDS@@": vids, "@@WALL@@": wall, "@@GAL@@": gal,
+        "@@P_2012@@": pic("y2012", 450, 900, "Lukas 2012 metais, 60 kg"), "@@P_PROF@@": pic("pro", 720, 960, "Lukas scenoje su IFBB Pro kortele 2026 metais"), "@@CLOCK@@": clock(), "@@MTN_HERO@@": mountains("mtn", ("#EEF3F7", "#C9D6E0", "#93A8BA"), "h"),
         "@@MTN_LAST@@": mountains("mtn", ("#F4F7FA", "#DCE5EC", "#AFC3D3"), "l"), "@@MTN_ABOUT@@": mountains("mtn", ("#AFC3D3", "#5A6F82", "#33465A"), "b"),
         "@@BUY_HERO@@": buy("hero"), "@@BUY_PRICE@@": buy("price"), "@@BUY_LAST@@": buy("last"),
         "@@BUY_STICK@@": '<a class="btn btn-ice" href="@@BUY@@" data-ev="buy" data-pos="stick">Gauti</a>',
-        "@@P_FLEX@@": pic("hang", 720, 960, "Lukas kabo ant skersinio, matosi pilvo raumenys"),
-        "@@P_PRO@@": pic("pro", 720, 960, "Lukas scenoje su IFBB Pro kortele"),
-        "@@CONSENT@@": _b.consent_script(), "@@SCRIPT@@": SCRIPT.replace("@@END@@", END).replace("@@PROMO@@", str(PROMO)).replace("@@REGULAR@@", str(REGULAR)),
+                "@@CONSENT@@": _b.consent_script(), "@@SCRIPT@@": SCRIPT.replace("@@END@@", END).replace("@@PROMO@@", str(PROMO)).replace("@@REGULAR@@", str(REGULAR)),
     }
     for k, v in rep.items():
         assert k in html, k
@@ -559,14 +658,19 @@ HTML = r"""<!doctype html>
     <div class="drop-head">
       <div>
         <h2 id="drop-h">Kas laukia salėje</h2>
-        <p class="lead-in">Sunkūs pagrindiniai lenkimai jėgai ir supersetai pumpui. Prie kiekvieno pratimo yra video, kuriame Lukas rodo techniką.</p>
+        <p class="lead-in">Tie patys video, kuriuos matysi programėlėje: rodau kiekvieną pratimą ir paaiškinu techniką. Paspausk ir pažiūrėk.</p>
       </div>
       <p class="mono">6 iš 21 pratimo</p>
     </div>
-    <ul class="grid6">
-@@MOVES@@
+    <ul class="vgrid">
+@@VIDS@@
     </ul>
+    <p class="vnote">Programėlėje prie kiekvieno pratimo yra video, serijos, kartojimai, poilsis ir pastabos.</p>
   </div>
+</section>
+
+<section class="gal-sec" aria-label="Lukas sporto salėje">
+  <div class="gal">@@GAL@@</div>
 </section>
 
 <section class="sec" aria-labelledby="plan-h">
@@ -590,23 +694,36 @@ HTML = r"""<!doctype html>
   </div>
 </section>
 
-<section class="sec about" aria-labelledby="about-h">
-  @@MTN_ABOUT@@
+<section class="sec" aria-labelledby="kelias-h">
   <div class="wrap">
-    <p class="giant" aria-hidden="true">Built for <b>winter arc</b></p>
-    <div class="about-grid">
-      <div class="pair">@@P_PRO@@@@P_FLEX@@</div>
+    <h2 id="kelias-h">Iš 60 kg į IFBB Pro</h2>
+    <div class="road">
+      <figure class="yr">@@P_2012@@<span class="big" aria-hidden="true">2012</span><p class="mono">60 kg. Pradžia.</p></figure>
+      <figure class="yr">@@P_PROF@@<span class="big" aria-hidden="true">2026</span><p class="mono">IFBB Pro kortelė, Marakešas.</p></figure>
       <div>
-        <h3 id="about-h">Lukas Smagurauskas</h3>
-        <p>Treniruotę sudariau iš to, ką pats darau rankoms ir ką duodu savo klientams. Kiekvieną pratimą nufilmavau ir paaiškinau, kur turi jausti.</p>
-        <ul class="facts">
-          <li><b>IFBB Pro</b><span>profesionalo kortelė, 2026 m. lapkritis</span></li>
-          <li><b>11 m.</b><span>dirbu treneriu</span></li>
-          <li><b>3 000+</b><span>klientų transformacijų</span></li>
-          <li><b>2 m.</b><span>Vankuveryje, Kanadoje: sporto klubo asistentas vadovas ir treneris</span></li>
+        <p class="quote">Niekas nebuvo duota.</p>
+        <ul class="timeline">
+          <li><b>2012</b><span>Pradėjau sportuoti, svėriau 60 kg.</span></li>
+          <li><b>Vankuveris, Kanada</b><span>2 metai sporto klube: asistentas vadovas ir treneris.</span></li>
+          <li><b>11 metų treneriu</b><span>3 000+ klientų transformacijų: 1:1 koučingas ir Insane Challenge.</span></li>
+          <li><b>2026 lapkritis</b><span>Laimėjau Marakešo Pro Qualifier ir gavau IFBB Pro kortelę.</span></li>
         </ul>
+        <p class="lead-in">Šią rankų treniruotę sudariau iš to, ką pats darau ir ką duodu savo klientams.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec about" aria-labelledby="res-h">
+  @@MTN_ABOUT@@
+  <div class="wrap" style="position:relative;z-index:1">
+    <p class="giant" aria-hidden="true">Real <b>results</b></p>
+    <h2 id="res-h" style="color:#fff;margin-top:1.6rem">Klientų pokyčiai</h2>
+    <div class="res-stats"><div><b>3 000+</b><span>transformacijų</span></div><div><b>11 m.</b><span>treneriu</span></div><div><b>IFBB Pro</b><span>nuo 2026 m.</span></div></div>
+    <div class="wall">
+@@WALL@@
+    </div>
+    <p class="disclaim">Tai mano 1:1 koučingo ir Insane Challenge klientų rezultatai, ne vien šios rankų programos. Kiekvieno rezultatas priklauso nuo pradžios taško, mitybos ir darbo.</p>
   </div>
 </section>
 

@@ -224,6 +224,54 @@ body.cc-on .stick { display: none; }
 .cc-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .cc .btn { min-height: 2.8rem; padding: .5rem 1rem; font-size: 1rem; }
 .cc .btn-ghost { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); }
+.vcard { display: grid; gap: .55rem; }
+.yt { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #1A2633; aspect-ratio: 16 / 9; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85) contrast(1.08) brightness(1.04); }
+.yt::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(90, 111, 130, .35), rgba(16, 25, 34, .55)); mix-blend-mode: multiply; }
+.yt .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 3.6rem; height: 3.6rem; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.yt .play::after { content: ""; border-left: 15px solid var(--night); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+.yt .lv { position: absolute; top: .7rem; left: .7rem; background: rgba(16, 25, 34, .72); color: #fff; border-radius: 999px; padding: .35rem .6rem; z-index: 1; }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt.on::before, .yt.on .play, .yt.on .lv { display: none; }
+.vcard h3 { font-size: 1.4rem; color: #fff; } .vcard .mono { color: #DCE6EE; font-size: .64rem; }
+.vgrid { margin-top: 2.2rem; display: grid; gap: 1.4rem 1rem; list-style: none; padding: 0; }
+@media (min-width: 40rem) { .vgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .vgrid { grid-template-columns: repeat(3, 1fr); gap: 1.8rem 1.2rem; } }
+.vnote { margin-top: 1.4rem; color: #DCE6EE; font-size: .9rem; }
+/* kelias */
+.road { display: grid; gap: 1.6rem; margin-top: 2.2rem; align-items: start; }
+@media (min-width: 60rem) { .road { grid-template-columns: 1fr 1fr 1.25fr; gap: 1.6rem; } .road .yr:nth-child(2) { margin-top: 3rem; } }
+.yr { position: relative; }
+.yr picture { border-radius: 22px; overflow: hidden; aspect-ratio: 3 / 4; box-shadow: 0 20px 50px rgba(16, 25, 34, .25); }
+.yr img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.yr .big { position: absolute; left: 1rem; bottom: 3.2rem; font: 800 clamp(3.6rem, 12vw, 5.8rem)/.8 var(--cond); color: #fff; text-shadow: 0 6px 30px rgba(0, 0, 0, .45); }
+.yr p { margin-top: .7rem; }
+.timeline { list-style: none; padding: 0; border-left: 2px solid var(--glacier); display: grid; gap: 1.3rem; margin-top: 1.2rem; }
+.timeline li { padding-left: 1.2rem; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -.48rem; top: .35rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--night); box-shadow: 0 0 0 4px var(--ice); }
+.timeline b { display: block; font: 800 1.6rem/1 var(--cond); text-transform: uppercase; }
+.timeline span { color: #4A5968; }
+.quote { font: 400 1.7rem/1.1 var(--tag); color: var(--slate); transform: rotate(-2deg); }
+/* klientai */
+.wall { margin-top: 2.2rem; columns: 2 10rem; column-gap: .9rem; }
+@media (min-width: 56rem) { .wall { columns: 3 16rem; column-gap: 1.2rem; } }
+.wall figure { break-inside: avoid; margin-bottom: 1rem; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, .25); }
+.wall img { width: 100%; height: auto; }
+.wall figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .7rem .85rem .8rem; color: var(--ink); }
+.wall figcaption b { font: 800 1.4rem/1 var(--cond); text-transform: uppercase; }
+.wall figcaption .mono { color: #6A7886; }
+.disclaim { margin-top: 1.2rem; color: #C7D3DD; max-width: 46rem; font-size: .88rem; }
+.res-stats { display: flex; flex-wrap: wrap; gap: 1rem 2.6rem; margin-top: 1.6rem; }
+.res-stats b { display: block; font: 800 clamp(2.8rem, 9vw, 4.2rem)/.85 var(--cond); color: #fff; }
+.res-stats span { color: #C7D3DD; font-size: .92rem; }
+/* galerija */
+.gal { display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 17rem); gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2rem var(--gut-r) 1rem var(--gut-l); scrollbar-width: none; }
+.gal::-webkit-scrollbar { display: none; }
+.gal picture { scroll-snap-align: center; border-radius: 20px; overflow: hidden; aspect-ratio: 3 / 4; box-shadow: 0 16px 40px rgba(16, 25, 34, .25); }
+.gal picture:nth-child(even) { transform: translateY(1.6rem); }
+.gal img { width: 100%; height: 100%; object-fit: cover; }
+.gal-sec { padding-bottom: clamp(3.5rem, 8vw, 5rem); overflow: hidden; }
+@media (min-width: 72rem) { .gal { grid-auto-flow: row; grid-template-columns: repeat(7, 1fr); overflow: visible; max-width: 90rem; margin-inline: auto; } }
 .after .promo { display: none !important; }
 @media (min-width: 56rem) {
   body { padding-bottom: 0; }
@@ -298,19 +346,24 @@ body.cc-on .stick { display: none; }
     <div class="drop-head">
       <div>
         <h2 id="drop-h">Kas laukia salėje</h2>
-        <p class="lead-in">Sunkūs pagrindiniai lenkimai jėgai ir supersetai pumpui. Prie kiekvieno pratimo yra video, kuriame Lukas rodo techniką.</p>
+        <p class="lead-in">Tie patys video, kuriuos matysi programėlėje: rodau kiekvieną pratimą ir paaiškinu techniką. Paspausk ir pažiūrėk.</p>
       </div>
       <p class="mono">6 iš 21 pratimo</p>
     </div>
-    <ul class="grid6">
-      <li class="move"><picture><source type="image/webp" srcset="../img/arm/flex.webp"><img src="../img/arm/flex.jpg" width="720" height="960" alt="Lukas įtempia bicepsą prie trosų" loading="lazy" decoding="async"></picture><span class="lv mono">LVL 1</span><span class="n">01</span><div><h3>Sunkūs lenkimai su grifu</h3><p class="mono">4 × 6–8 · 1 kartojimas atsargoje</p></div></li>
-      <li class="move"><picture><source type="image/webp" srcset="../img/arm/bent.webp"><img src="../img/arm/bent.jpg" width="720" height="960" alt="Lukas daro lenkimus pasilenkęs" loading="lazy" decoding="async"></picture><span class="lv mono">LVL 2</span><span class="n">02</span><div><h3>Lenkimai pasilenkus</h3><p class="mono">3 × 12 · 2 sek. suspaudimas</p></div></li>
-      <li class="move"><picture><source type="image/webp" srcset="../img/arm/curl.webp"><img src="../img/arm/curl.jpg" width="720" height="960" alt="Lukas lenkia rankas su trosu" loading="lazy" decoding="async"></picture><span class="lv mono">LVL 1–2</span><span class="n">03</span><div><h3>Supersetas: bicepsas + tricepsas</h3><p class="mono">3 × 10–12 · be poilsio tarp pratimų</p></div></li>
-      <li class="move"><picture><source type="image/webp" srcset="../img/arm/hammer.webp"><img src="../img/arm/hammer.jpg" width="720" height="960" alt="Lukas daro plaktuko lenkimus" loading="lazy" decoding="async"></picture><span class="lv mono">LVL 1</span><span class="n">04</span><div><h3>Plaktukas</h3><p class="mono">3 × 12–15 · dilbis ir rankos storis</p></div></li>
-      <li class="move"><picture><source type="image/webp" srcset="../img/arm/pump.webp"><img src="../img/arm/pump.jpg" width="720" height="960" alt="Lukas po serijos su pumpu" loading="lazy" decoding="async"></picture><span class="lv mono">LVL 1</span><span class="n">05</span><div><h3>Pump finišas</h3><p class="mono">2 × 20 + 20 · nuolatinis įtempimas</p></div></li>
-      <li class="move"><picture><source type="image/webp" srcset="../img/arm/cable.webp"><img src="../img/arm/cable.jpg" width="720" height="960" alt="Lukas lenkia ranką su trosu" loading="lazy" decoding="async"></picture><span class="lv mono">LVL 2</span><span class="n">06</span><div><h3>21 kartojimas</h3><p class="mono">7 + 7 + 7 · 2 ratai</p></div></li>
+    <ul class="vgrid">
+      <li class="vcard"><button class="yt" type="button" data-yt="eGipXCAIJ4k" data-title="Lenkimai su grifu stovint" aria-label="Žiūrėti video: Lenkimai su grifu stovint"><img src="https://i.ytimg.com/vi/eGipXCAIJ4k/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">LVL 1</span><span class="play" aria-hidden="true"></span></button><h3>Lenkimai su grifu stovint</h3><p class="mono">4 × 6–8 · sunkus pratimas</p></li>
+      <li class="vcard"><button class="yt" type="button" data-yt="a4metNinP6g" data-title="Spaudimas siauru griebimu" aria-label="Žiūrėti video: Spaudimas siauru griebimu"><img src="https://i.ytimg.com/vi/a4metNinP6g/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">LVL 1</span><span class="play" aria-hidden="true"></span></button><h3>Spaudimas siauru griebimu</h3><p class="mono">4 × 6–8 · sunkus pratimas</p></li>
+      <li class="vcard"><button class="yt" type="button" data-yt="v6ftw0N0dcg" data-title="Lenkimai ant pasvirusio suolo" aria-label="Žiūrėti video: Lenkimai ant pasvirusio suolo"><img src="https://i.ytimg.com/vi/v6ftw0N0dcg/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">LVL 1</span><span class="play" aria-hidden="true"></span></button><h3>Lenkimai ant pasvirusio suolo</h3><p class="mono">3 × 10–12 · supersetas A</p></li>
+      <li class="vcard"><button class="yt" type="button" data-yt="XX4khhgBsMw" data-title="Tiesimas virš galvos" aria-label="Žiūrėti video: Tiesimas virš galvos"><img src="https://i.ytimg.com/vi/XX4khhgBsMw/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">LVL 1</span><span class="play" aria-hidden="true"></span></button><h3>Tiesimas virš galvos</h3><p class="mono">3 × 10–12 · supersetas A</p></li>
+      <li class="vcard"><button class="yt" type="button" data-yt="vaz4nHNtdWU" data-title="Plaktukas" aria-label="Žiūrėti video: Plaktukas"><img src="https://i.ytimg.com/vi/vaz4nHNtdWU/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">LVL 1</span><span class="play" aria-hidden="true"></span></button><h3>Plaktukas</h3><p class="mono">3 × 12–15 · supersetas B</p></li>
+      <li class="vcard"><button class="yt" type="button" data-yt="lTW3xZmFe6Y" data-title="Spider lenkimai" aria-label="Žiūrėti video: Spider lenkimai"><img src="https://i.ytimg.com/vi/lTW3xZmFe6Y/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">LVL 2</span><span class="play" aria-hidden="true"></span></button><h3>Spider lenkimai</h3><p class="mono">3 × 12 · supersetas B</p></li>
     </ul>
+    <p class="vnote">Programėlėje prie kiekvieno pratimo yra video, serijos, kartojimai, poilsis ir pastabos.</p>
   </div>
+</section>
+
+<section class="gal-sec" aria-label="Lukas sporto salėje">
+  <div class="gal"><picture><source type="image/webp" srcset="../img/arm/gym.webp"><img src="../img/arm/gym.jpg" width="720" height="900" alt="Lukas sporto salėje rodo raumenis" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="../img/arm/yell.webp"><img src="../img/arm/yell.jpg" width="720" height="960" alt="Lukas po serijos šaukia iš jėgos" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="../img/arm/coach.webp"><img src="../img/arm/coach.jpg" width="519" height="649" alt="Lukas taiso kliento pozą" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="../img/arm/hang.webp"><img src="../img/arm/hang.jpg" width="720" height="960" alt="Lukas kabo ant skersinio" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="../img/arm/g63.webp"><img src="../img/arm/g63.jpg" width="720" height="900" alt="Lukas su hanteliais prie automobilio" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="../img/arm/flex.webp"><img src="../img/arm/flex.jpg" width="720" height="960" alt="Lukas įtempia bicepsą prie trosų" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="../img/arm/pump.webp"><img src="../img/arm/pump.jpg" width="720" height="960" alt="Lukas po serijos su pumpu" loading="lazy" decoding="async"></picture></div>
 </section>
 
 <section class="sec" aria-labelledby="plan-h">
@@ -335,23 +388,44 @@ body.cc-on .stick { display: none; }
   </div>
 </section>
 
-<section class="sec about" aria-labelledby="about-h">
-  <svg class="mtn" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="m1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AFC3D3"/><stop offset="1" stop-color="#5A6F82"/></linearGradient><linearGradient id="m2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#AFC3D3"/></linearGradient></defs><path fill="#33465A" opacity=".55" d="M0 210 L120 150 L210 190 L330 92 L420 160 L520 120 L610 175 L735 70 L850 150 L960 110 L1070 170 L1190 96 L1300 150 L1440 118 L1440 360 L0 360Z"/><path fill="url(#m1b)" d="M0 260 L90 230 L190 250 L300 170 L370 205 L470 150 L560 215 L650 190 L760 120 L835 168 L905 140 L1010 215 L1120 180 L1230 222 L1330 168 L1440 205 L1440 360 L0 360Z"/><path fill="url(#m2b)" d="M0 300 L140 272 L260 296 L400 250 L520 288 L640 262 L780 300 L930 268 L1060 296 L1200 270 L1330 294 L1440 280 L1440 360 L0 360Z"/></svg>
+<section class="sec" aria-labelledby="kelias-h">
   <div class="wrap">
-    <p class="giant" aria-hidden="true">Built for <b>winter arc</b></p>
-    <div class="about-grid">
-      <div class="pair"><picture><source type="image/webp" srcset="../img/arm/pro.webp"><img src="../img/arm/pro.jpg" width="720" height="960" alt="Lukas scenoje su IFBB Pro kortele" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="../img/arm/hang.webp"><img src="../img/arm/hang.jpg" width="720" height="960" alt="Lukas kabo ant skersinio, matosi pilvo raumenys" loading="lazy" decoding="async"></picture></div>
+    <h2 id="kelias-h">Iš 60 kg į IFBB Pro</h2>
+    <div class="road">
+      <figure class="yr"><picture><source type="image/webp" srcset="../img/arm/y2012.webp"><img src="../img/arm/y2012.jpg" width="450" height="900" alt="Lukas 2012 metais, 60 kg" loading="lazy" decoding="async"></picture><span class="big" aria-hidden="true">2012</span><p class="mono">60 kg. Pradžia.</p></figure>
+      <figure class="yr"><picture><source type="image/webp" srcset="../img/arm/pro.webp"><img src="../img/arm/pro.jpg" width="720" height="960" alt="Lukas scenoje su IFBB Pro kortele 2026 metais" loading="lazy" decoding="async"></picture><span class="big" aria-hidden="true">2026</span><p class="mono">IFBB Pro kortelė, Marakešas.</p></figure>
       <div>
-        <h3 id="about-h">Lukas Smagurauskas</h3>
-        <p>Treniruotę sudariau iš to, ką pats darau rankoms ir ką duodu savo klientams. Kiekvieną pratimą nufilmavau ir paaiškinau, kur turi jausti.</p>
-        <ul class="facts">
-          <li><b>IFBB Pro</b><span>profesionalo kortelė, 2026 m. lapkritis</span></li>
-          <li><b>11 m.</b><span>dirbu treneriu</span></li>
-          <li><b>3 000+</b><span>klientų transformacijų</span></li>
-          <li><b>2 m.</b><span>Vankuveryje, Kanadoje: sporto klubo asistentas vadovas ir treneris</span></li>
+        <p class="quote">Niekas nebuvo duota.</p>
+        <ul class="timeline">
+          <li><b>2012</b><span>Pradėjau sportuoti, svėriau 60 kg.</span></li>
+          <li><b>Vankuveris, Kanada</b><span>2 metai sporto klube: asistentas vadovas ir treneris.</span></li>
+          <li><b>11 metų treneriu</b><span>3 000+ klientų transformacijų: 1:1 koučingas ir Insane Challenge.</span></li>
+          <li><b>2026 lapkritis</b><span>Laimėjau Marakešo Pro Qualifier ir gavau IFBB Pro kortelę.</span></li>
         </ul>
+        <p class="lead-in">Šią rankų treniruotę sudariau iš to, ką pats darau ir ką duodu savo klientams.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec about" aria-labelledby="res-h">
+  <svg class="mtn" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="m1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AFC3D3"/><stop offset="1" stop-color="#5A6F82"/></linearGradient><linearGradient id="m2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#AFC3D3"/></linearGradient></defs><path fill="#33465A" opacity=".55" d="M0 210 L120 150 L210 190 L330 92 L420 160 L520 120 L610 175 L735 70 L850 150 L960 110 L1070 170 L1190 96 L1300 150 L1440 118 L1440 360 L0 360Z"/><path fill="url(#m1b)" d="M0 260 L90 230 L190 250 L300 170 L370 205 L470 150 L560 215 L650 190 L760 120 L835 168 L905 140 L1010 215 L1120 180 L1230 222 L1330 168 L1440 205 L1440 360 L0 360Z"/><path fill="url(#m2b)" d="M0 300 L140 272 L260 296 L400 250 L520 288 L640 262 L780 300 L930 268 L1060 296 L1200 270 L1330 294 L1440 280 L1440 360 L0 360Z"/></svg>
+  <div class="wrap" style="position:relative;z-index:1">
+    <p class="giant" aria-hidden="true">Real <b>results</b></p>
+    <h2 id="res-h" style="color:#fff;margin-top:1.6rem">Klientų pokyčiai</h2>
+    <div class="res-stats"><div><b>3 000+</b><span>transformacijų</span></div><div><b>11 m.</b><span>treneriu</span></div><div><b>IFBB Pro</b><span>nuo 2026 m.</span></div></div>
+    <div class="wall">
+      <figure><picture><source type="image/webp" srcset="../img/arm/c-47.webp"><img src="../img/arm/c-47.jpg" width="720" height="719" alt="Klientas prieš ir po: numetė 47 kg" loading="lazy" decoding="async"></picture><figcaption><b>−47 kg</b><span class="mono">Klientas</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="../img/arm/c-12.webp"><img src="../img/arm/c-12.jpg" width="720" height="700" alt="Klientas prieš ir po, raumenys aiškiai didesni" loading="lazy" decoding="async"></picture><figcaption><b>Prieš / po</b><span class="mono">Klientas</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="../img/arm/c-15.webp"><img src="../img/arm/c-15.jpg" width="720" height="700" alt="Klientas prieš, 101,6 kg, ir po, 86,4 kg" loading="lazy" decoding="async"></picture><figcaption><b>101,6 → 86,4 kg</b><span class="mono">Klientas</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="../img/arm/c-recomp.webp"><img src="../img/arm/c-recomp.jpg" width="720" height="720" alt="Klientas prieš ir po: mažiau riebalų, daugiau raumenų" loading="lazy" decoding="async"></picture><figcaption><b>Rekompozicija</b><span class="mono">Klientas</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="../img/arm/c-abs.webp"><img src="../img/arm/c-abs.jpg" width="720" height="719" alt="Klientas prieš ir po: liesesnis, matosi pilvo raumenys" loading="lazy" decoding="async"></picture><figcaption><b>Prieš / po</b><span class="mono">Klientas</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="../img/arm/c-4m.webp"><img src="../img/arm/c-4m.jpg" width="720" height="956" alt="Klientas prieš ir po keturių mėnesių" loading="lazy" decoding="async"></picture><figcaption><b>4 mėnesiai</b><span class="mono">Klientas</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="../img/arm/c-12-4.webp"><img src="../img/arm/c-12-4.jpg" width="720" height="308" alt="Klientas prieš, 88 kg, ir po, 75,6 kg" loading="lazy" decoding="async"></picture><figcaption><b>88 → 75,6 kg</b><span class="mono">Klientas</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="../img/arm/c-medal.webp"><img src="../img/arm/c-medal.jpg" width="720" height="700" alt="Kliento nuotraukos prieš ir po riebalų deginimo" loading="lazy" decoding="async"></picture><figcaption><b>Prieš / po</b><span class="mono">Klientas</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="../img/arm/c-9.webp"><img src="../img/arm/c-9.jpg" width="720" height="403" alt="Klientas prieš ir po 12 savaičių" loading="lazy" decoding="async"></picture><figcaption><b>12 savaičių</b><span class="mono">Klientas</span></figcaption></figure>
+    </div>
+    <p class="disclaim">Tai mano 1:1 koučingo ir Insane Challenge klientų rezultatai, ne vien šios rankų programos. Kiekvieno rezultatas priklauso nuo pradžios taško, mitybos ir darbo.</p>
   </div>
 </section>
 
@@ -538,6 +612,19 @@ body.cc-on .stick { display: none; }
         if (vis && !on) { on = true; raf = requestAnimationFrame(draw); } else if (!vis) { on = false; cancelAnimationFrame(raf); }
       }).observe(cv);
     } else { on = true; draw(); }
+  });
+  /* Video iš programėlės: kraunasi tik paspaudus (youtube-nocookie) */
+  document.querySelectorAll(".yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.classList.contains("on")) return;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1";
+      f.title = b.getAttribute("data-title") || "Video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      b.classList.add("on"); b.appendChild(f);
+      try { window.dataLayer.push({ event: "plan_video_play", item: ITEM }); } catch (e) {}
+    });
   });
   /* Sekimas: Google ir Meta gauna tik įvykio pavadinimą ir sumą, ir tik po „Sutinku“. */
   function consent() { try { return localStorage.getItem("ic-consent"); } catch (e) { return null; } }
