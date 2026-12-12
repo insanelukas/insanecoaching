@@ -1,0 +1,641 @@
+#!/usr/bin/env python3
+"""Surenka planai/index.html: visų planų puslapis (ledo tema, 2026-12-12).
+
+Paleidimas iš repozitorijos šaknies:  python3 tools/build_planai.py
+(taip pat paleidžiamas iš tools/build.py). Puslapio HTML ranka neredaguok.
+
+Kainos ir akcijų pabaigos: PROMOS žemiau. Po termino puslapis pats rodo įprastą kainą,
+bet programėlėje kainą reikia pakeisti ranka.
+"""
+import os, importlib.util
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _load(name, file):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, "tools", file))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+A = _load("arm_build", "build_arm.py")   # šriftai, nuotraukos (img/arm), klientų nuotraukos
+_b = A._b                                # bendri pagalbininkai: consent_script, write, fill, pic
+
+APP = "https://www.insanecoaching.app"
+IOS = "https://apps.apple.com/app/id6756788962"
+ANDROID = "https://play.google.com/store/apps/details?id=com.insanepersona.coachpro"
+
+# raktas: (akcijos kaina, įprasta kaina, pabaiga, pabaigos data žodžiais, kitos dienos data žodžiais)
+PROMOS = {
+    "s": (45, 95, "2026-12-20T23:59:59+02:00", "gruodžio 20&nbsp;d.", "gruodžio 21&nbsp;d."),
+    "a": (15, 55, "2026-12-23T23:59:59+02:00", "gruodžio 23&nbsp;d.", "gruodžio 24&nbsp;d."),
+}
+
+# (pavadinimas, kaina per mėnesį, tekstas po pavadinimu, mėnesiai, ar rekomenduojamas, visa suma)
+TIERS = [("9 mėnesiai", 160, "1&nbsp;440&nbsp;€ už 9 mėnesius", 9, False, 1440),
+         ("6 mėnesiai", 190, "1&nbsp;140&nbsp;€ už 6 mėnesius", 6, False, 1140),
+         ("3 mėnesiai", 250, "750&nbsp;€ už 3 mėnesius", 3, True, 750),
+         ("1 mėnuo", 300, "300&nbsp;€ už mėnesį", 1, False, 300)]
+FEATS = ["Individualus sporto planas",
+         "Video paaiškinimai kiekvienam pratimui",
+         "Mitybos planas su kalorijomis ir makroelementais",
+         "Rekomendacijos prieš ir po treniruotės",
+         "Savaitiniai progreso check-in'ai",
+         "Grįžtamasis ryšys ir rekomendacijos",
+         "Nuolatinis bendravimas su Luku",
+         "Kas mėnesį atnaujinamas planas"]
+
+# (failas img/arm, plotis, aukštis, užrašas, alt)
+PROOF = [("c-4m", 720, 956, "4 mėnesiai", "Kliento nuotraukos prieš ir po keturių mėnesių"),
+         ("c-recomp", 720, 720, "Mažiau riebalų, daugiau raumenų", "Kliento nuotraukos prieš ir po rekompozicijos"),
+         ("c-9", 720, 403, "12 savaičių", "Kliento nuotraukos prieš ir po 12 savaičių"),
+         ("c-47", 720, 719, "−47 kg", "Kliento nuotraukos prieš ir po: numetė 47 kg")]
+
+COMPARE = [("Kaina", "15–45&nbsp;€ vieną kartą", "160–300&nbsp;€ per mėnesį"),
+           ("Planas", "Paruoštas, tas pats visiems", "Sudarytas tau pagal kūną, tikslą ir grafiką"),
+           ("Mityba", "Baltymų gairės sėdmenų programoje", "Mitybos planas su kalorijomis ir makroelementais"),
+           ("Priežiūra", "Treniruojiesi savarankiškai", "Savaitiniai check-in'ai ir grįžtamasis ryšys"),
+           ("Bendravimas su Luku", "Nėra", "Nuolat, programėlėje"),
+           ("Pradžia", "Iškart po apmokėjimo", "Po nemokamo pokalbio")]
+
+FAQ = [("Kaip gausiu programą?", "Paspaudęs „Žiūrėti programą“ susikuri paskyrą ir apmoki kortele per „Stripe“. Programa iš karto atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Prisijungi tuo pačiu el. paštu."),
+       ("Ar mokėsiu kas mėnesį?", "Ne. Už programą moki vieną kartą, prieiga lieka visam laikui. Kas mėnesį mokama tik narystė su Luku."),
+       ("Ar tiks, jei sportuoju neseniai?", "Taip. Abiejose programose yra du lygiai: pradėk nuo LVL 1 ir svorį rinkis tokį, kad technika išliktų iki paskutinio kartojimo. Prie kiekvieno pratimo yra video."),
+       ("Ar reikia sporto salės?", "Taip, abi programos sudarytos sporto salei. Sėdmenų programoje yra namų treniruotė dienoms, kai į salę nueiti negali."),
+       ("Ką daryti, jei salėje nėra kurio nors aparato?", "Prie kiekvieno pratimo parašyta, kuo jį pakeisti."),
+       ("Kuo skiriasi programa ir narystė su Luku?", "Programa yra paruoštas planas, pagal kurį treniruojiesi pats. Narystėje Lukas sudaro planą ir mitybą tau, kas savaitę peržiūri progresą ir atsako į klausimus."),
+       ("Kur užduoti klausimą prieš perkant?", "Parašyk „Instagram“ žinute @insane_lukas arba @paulina.smag.")]
+
+CHECK = _b.uri("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='#0B1622' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+
+CSS = r"""
+:root { --night: #071019; --night-2: #0B1A28; --deep: #0F2537; --ice: #BFE6FF; --ice-2: #7FC4EE; --steel: #33465A;
+  --frost: #EEF3F7; --frost-2: #E3EBF2; --ink: #0B1622; --mute: #47596B; --line: #D2DCE5;
+  --on-dark: #EAF3FA; --on-dark-2: #B4C6D6;
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gut: clamp(1.1rem, 4.5vw, 2rem); --r: 24px; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; font: 400 1rem/1.55 var(--sans); color: var(--ink); background: var(--frost); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, video { max-width: 100%; display: block; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+a { color: inherit; }
+button, input { font: inherit; }
+.wrap { width: min(100% - 2 * var(--gut), 76rem); margin-inline: auto; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--ice-2); outline-offset: 3px; border-radius: 6px; }
+.light :focus-visible { outline-color: var(--ink); }
+h2 { font: 800 clamp(2.5rem, 7vw, 4.4rem)/.9 var(--display); text-transform: uppercase; letter-spacing: -.005em; text-wrap: balance; }
+h3 { font: 800 1.65rem/1 var(--display); text-transform: uppercase; }
+.sub { margin-top: .9rem; max-width: 38rem; font-size: 1.08rem; color: var(--mute); }
+.sec { padding: clamp(4rem, 9vw, 6.5rem) 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0; min-height: 3.3rem; padding: .8rem 1.5rem; border-radius: 999px; border: 0; cursor: pointer;
+  font: 800 1.12rem/1 var(--display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; text-align: center; transition: background .2s, color .2s, transform .2s; }
+.btn:active { transform: translateY(1px); }
+.btn-ink { background: var(--ink); color: #fff; } .btn-ink:hover { background: var(--steel); }
+.btn-ice { background: #fff; color: var(--ink); box-shadow: 0 10px 34px rgba(127, 196, 238, .25); } .btn-ice:hover { background: var(--ice); }
+.btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); } .btn-line:hover { background: #fff; }
+
+/* juosta ir antraštė */
+.ribbon { margin: 0; background: #04090E; color: var(--on-dark); font-size: .8rem; line-height: 1.35; text-align: center; padding: .55rem var(--gut); }
+.ribbon b { font-weight: 600; color: #fff; }
+.ribbon > span { display: inline-block; margin: 0 .5rem; }
+.ribbon [data-left] { font-variant-numeric: tabular-nums; }
+.bar { position: absolute; left: 0; right: 0; z-index: 6; color: #fff; }
+.bar .wrap { min-height: 4.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { text-decoration: none; display: grid; gap: .15rem; }
+.brand b { font: 800 1.25rem/1 var(--display); letter-spacing: .14em; }
+.brand span { font-size: .72rem; color: var(--on-dark-2); letter-spacing: .04em; }
+.bar-link { font-size: .85rem; font-weight: 600; text-decoration: none; padding: .6rem 1rem; border-radius: 999px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.bar-link:hover { background: rgba(255, 255, 255, .16); }
+
+/* hero: poliarinė naktis */
+.hero { position: relative; isolation: isolate; overflow: hidden; color: var(--on-dark);
+  background: radial-gradient(70rem 36rem at 78% -12%, rgba(127, 196, 238, .30), transparent 62%), radial-gradient(50rem 30rem at -5% 105%, rgba(70, 120, 170, .28), transparent 60%), linear-gradient(180deg, var(--night) 0%, var(--night-2) 58%, var(--deep) 100%);
+  padding: clamp(6.2rem, 12vw, 8rem) 0 clamp(4.5rem, 9vw, 6.5rem); }
+.hero::before { content: ""; position: absolute; z-index: -2; left: -15%; right: -15%; top: -35%; height: 95%; pointer-events: none;
+  background: conic-gradient(from 210deg at 62% 45%, transparent 0deg, rgba(120, 205, 255, .34) 55deg, rgba(190, 245, 255, .16) 105deg, transparent 160deg, rgba(95, 150, 225, .22) 240deg, transparent 315deg);
+  filter: blur(70px); animation: aurora 28s ease-in-out infinite alternate; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(191, 230, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(191, 230, 255, .07) 1px, transparent 1px); background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(75% 70% at 70% 35%, #000 25%, transparent 78%); mask-image: radial-gradient(75% 70% at 70% 35%, #000 25%, transparent 78%); }
+@keyframes aurora { from { transform: translate3d(-5%, 0, 0) rotate(0deg); } to { transform: translate3d(5%, 4%, 0) rotate(9deg); } }
+.horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(191, 230, 255, .75), transparent); }
+.hero-grid { display: grid; gap: 3rem; align-items: center; }
+@media (min-width: 60rem) { .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 4rem; } }
+.hero h1 { font: 800 clamp(3.4rem, 11vw, 7.2rem)/.84 var(--display); text-transform: uppercase; letter-spacing: -.01em; color: #fff; }
+.hero h1 span { display: block; font-weight: 700; color: var(--ice); }
+.lead { margin-top: 1.3rem; max-width: 34rem; font-size: clamp(1.08rem, 2.2vw, 1.22rem); line-height: 1.5; color: var(--on-dark); }
+.goal { margin-top: 1.9rem; }
+.goal p { font-size: .9rem; font-weight: 600; color: var(--on-dark-2); }
+.chips { list-style: none; padding: 0; margin: .7rem 0 0; display: flex; flex-wrap: wrap; gap: .55rem; }
+.chips a { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.9rem; padding: .55rem 1.05rem; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .98rem; color: #fff;
+  background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .38); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .2s, box-shadow .2s; }
+.chips a:hover { background: rgba(191, 230, 255, .16); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .8); }
+.chips small { font-size: .8rem; font-weight: 500; color: var(--ice); }
+.stats { list-style: none; padding: 1.4rem 0 0; margin: 2rem 0 0; border-top: 1px solid rgba(191, 230, 255, .2); display: flex; flex-wrap: wrap; gap: 1.1rem 2.6rem; }
+.stats b { display: block; font: 800 2rem/1 var(--display); color: #fff; text-transform: uppercase; }
+.stats span { display: block; margin-top: .3rem; font-size: .86rem; color: var(--on-dark-2); }
+
+.visual { position: relative; width: min(100%, 27rem); margin-inline: auto; padding-bottom: 5.5rem; }
+@media (min-width: 60rem) { .visual { padding-bottom: 0; margin-right: 0; } }
+.visual::before { content: ""; position: absolute; z-index: -1; inset: 8% -18% 12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(127, 196, 238, .38), rgba(127, 196, 238, .08) 60%, transparent); filter: blur(30px); pointer-events: none; }
+.slab { position: relative; border-radius: 30px; overflow: hidden; aspect-ratio: 3 / 4; background: #0B1A28;
+  box-shadow: 0 50px 120px rgba(0, 0, 0, .55), 0 0 0 1px rgba(191, 230, 255, .22), 0 0 80px rgba(127, 196, 238, .16); animation: rise 1s cubic-bezier(.2, .7, .2, 1) both; }
+.slab img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.slab::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 55%, rgba(7, 16, 25, .55)); }
+.slab::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 48%, transparent 60%); transform: translateX(-120%); animation: sheen 2.4s .9s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes sheen { to { transform: translateX(120%); } }
+.floats { position: absolute; z-index: 3; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100% - 1rem, 22rem); display: grid; gap: .55rem; }
+@media (min-width: 60rem) { .floats { left: -3.2rem; bottom: 2.4rem; transform: none; width: 18.5rem; } }
+.float { display: grid; grid-template-columns: 3.6rem 1fr; gap: .8rem; align-items: center; padding: .55rem .9rem .55rem .55rem; border-radius: 18px; text-decoration: none; color: #fff;
+  background: rgba(9, 21, 33, .72); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .32), 0 18px 40px rgba(0, 0, 0, .35); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+  transition: transform .2s, box-shadow .2s; animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.float:nth-child(1) { animation-delay: .35s; } .float:nth-child(2) { animation-delay: .5s; }
+.float:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .7), 0 22px 46px rgba(0, 0, 0, .4); }
+.float img { width: 3.6rem; height: 3.6rem; border-radius: 12px; object-fit: cover; object-position: 50% 20%; }
+.float b { display: block; font: 800 1.15rem/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.float .meta { display: block; margin-top: .25rem; font-size: .86rem; color: var(--on-dark); }
+.float s { color: var(--on-dark-2); }
+
+/* programos */
+.light { background: radial-gradient(60rem 22rem at 50% 0, rgba(127, 196, 238, .18), transparent 70%), var(--frost); }
+.shop { margin-top: 2.4rem; display: grid; gap: 1.3rem; }
+@media (min-width: 46rem) { .shop { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 70rem) { .shop { grid-template-columns: repeat(3, 1fr); } }
+.prod { position: relative; display: grid; grid-template-rows: auto 1fr; background: #fff; border-radius: var(--r); overflow: hidden; scroll-margin-top: 1.2rem;
+  box-shadow: 0 0 0 1px var(--line), 0 20px 50px rgba(11, 22, 34, .08); transition: box-shadow .25s, transform .25s; }
+.prod::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(22rem 22rem at var(--mx, 50%) var(--my, 30%), rgba(127, 196, 238, .22), transparent 60%); }
+.prod:hover::before { opacity: 1; }
+.prod:hover { box-shadow: 0 0 0 1px #B9CCDC, 0 28px 60px rgba(11, 22, 34, .14); }
+.prod:target { box-shadow: 0 0 0 2px var(--ice-2), 0 0 0 8px rgba(127, 196, 238, .25), 0 28px 60px rgba(11, 22, 34, .14); }
+.media { position: relative; display: block; aspect-ratio: 5 / 4; background: #0B1A28; overflow: hidden; }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--y, 25%); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.prod:hover .media img, .prod:hover .media video { transform: scale(1.03); }
+.media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(7, 16, 25, .45)); pointer-events: none; }
+.timer { position: absolute; z-index: 1; left: .8rem; bottom: .8rem; right: .8rem; width: fit-content; max-width: calc(100% - 1.6rem); padding: .45rem .8rem; border-radius: 999px; font-size: .84rem; font-weight: 600; line-height: 1.2; color: #fff;
+  background: rgba(7, 16, 25, .78); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
+.timer i { font-style: normal; color: var(--ice); }
+.body { position: relative; z-index: 3; padding: 1.35rem 1.35rem 1.5rem; display: grid; gap: .85rem; align-content: start; }
+.for { color: var(--mute); font-size: .97rem; }
+.specs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.specs li { padding: .32rem .68rem; border-radius: 999px; background: var(--frost); box-shadow: inset 0 0 0 1px var(--line); font-size: .82rem; font-weight: 600; }
+.inside { list-style: none; padding: 0; display: grid; gap: .45rem; }
+.inside li { position: relative; padding-left: 1.65rem; font-size: .97rem; line-height: 1.45; }
+.inside li::before { content: ""; position: absolute; left: 0; top: .12rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--ice) @@CHECK@@ center / 80% no-repeat; }
+.pr { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .7rem; margin-top: .2rem; }
+.pr b { font: 800 2.7rem/1 var(--display); }
+.pr s { font-size: 1.1rem; font-weight: 600; color: var(--mute); }
+.pr small { flex-basis: 100%; font-size: .86rem; line-height: 1.4; color: var(--mute); }
+.prod .btn { width: 100%; margin-top: .2rem; }
+.wait { display: grid; gap: .55rem; }
+.wait label { font-weight: 600; font-size: .95rem; }
+.wait input[type=email] { width: 100%; min-height: 3.1rem; padding: .6rem .95rem; border-radius: 14px; border: 1.5px solid #AFC3D3; background: var(--frost); color: var(--ink); }
+.wait input[type=email]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wait .err { color: #B3261E; font-size: .9rem; }
+.wait small { color: var(--mute); font-size: .84rem; line-height: 1.4; }
+.hp { position: absolute; left: -9999px; }
+.wait-done { font-weight: 600; background: var(--frost); border-radius: 14px; padding: .85rem .95rem; }
+
+/* kaip tai veikia */
+.steps { list-style: none; padding: 0; margin-top: 2.2rem; display: grid; gap: 1rem; counter-reset: s; }
+@media (min-width: 56rem) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { counter-increment: s; background: #fff; border-radius: 22px; padding: 1.4rem 1.35rem 1.45rem; box-shadow: 0 0 0 1px var(--line); display: grid; gap: .55rem; align-content: start; }
+.steps li::before { content: counter(s); font: 800 3rem/.9 var(--display); color: var(--ice-2); }
+.steps p { color: var(--mute); }
+.stores { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
+.stores a { font-size: .9rem; font-weight: 600; padding: .5rem .85rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--ink); text-decoration: none; }
+.stores a:hover { background: var(--frost); }
+
+/* įrodymai */
+.dark { position: relative; isolation: isolate; color: var(--on-dark); background: radial-gradient(50rem 26rem at 85% 0, rgba(127, 196, 238, .2), transparent 65%), linear-gradient(180deg, var(--night-2), var(--night)); }
+.dark h2 { color: #fff; } .dark .sub { color: var(--on-dark-2); }
+.proof { margin-top: 2.3rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 78%); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; scrollbar-width: thin; }
+@media (min-width: 56rem) { .proof { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; } }
+.proof figure { scroll-snap-align: start; border-radius: 20px; overflow: hidden; background: #0B1A28; box-shadow: 0 0 0 1px rgba(191, 230, 255, .2); display: grid; grid-template-rows: 1fr auto; }
+.proof img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.proof figcaption { padding: .7rem .9rem .8rem; font-weight: 600; font-size: .95rem; color: #fff; }
+.note { margin-top: 1rem; font-size: .9rem; color: var(--on-dark-2); max-width: 46rem; }
+.bio { margin-top: 2.6rem; display: grid; gap: 1.3rem; align-items: center; padding: 1.2rem; border-radius: 24px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .2); }
+@media (min-width: 46rem) { .bio { grid-template-columns: 9.5rem 1fr; padding: 1.3rem 1.6rem 1.3rem 1.3rem; } }
+.bio img { width: 9.5rem; height: 9.5rem; border-radius: 18px; object-fit: cover; object-position: 50% 20%; }
+.bio h3 { color: #fff; }
+.bio p { margin-top: .5rem; color: var(--on-dark); max-width: 44rem; }
+
+/* narystė */
+.offer { margin-top: 2.3rem; display: grid; gap: 1.2rem; }
+@media (min-width: 58rem) { .offer { grid-template-columns: 1.05fr 1fr; align-items: start; } }
+.incl { list-style: none; margin: 0; padding: .5rem 1.3rem; background: #fff; border-radius: 22px; box-shadow: 0 0 0 1px var(--line); }
+.incl li { position: relative; padding: .85rem 0 .85rem 2rem; border-bottom: 1px solid var(--frost-2); font-weight: 600; }
+.incl li:last-child { border-bottom: 0; }
+.incl li::before { content: ""; position: absolute; left: 0; top: .95rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--ice) @@CHECK@@ center / 80% no-repeat; }
+.tiers { display: grid; gap: .65rem; }
+.tier { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; align-items: center; padding: 1rem 1.2rem; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px var(--line); }
+.tier h3, .tier .per { font: 800 1.55rem/1.05 var(--display); text-transform: uppercase; }
+.tier .per { text-align: right; white-space: nowrap; }
+.tier .tot { font-size: .9rem; color: var(--mute); }
+.tier.best { box-shadow: 0 0 0 2px var(--ice-2), 0 18px 44px rgba(11, 22, 34, .1); }
+.tag { grid-column: 1 / -1; justify-self: start; margin-bottom: .3rem; padding: .3rem .65rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: .78rem; font-weight: 600; }
+.talk { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; }
+.talk small { font-size: .92rem; color: var(--mute); max-width: 28rem; }
+
+/* palyginimas ir DUK */
+.cmp { margin-top: 2.2rem; overflow-x: auto; border-radius: 22px; box-shadow: 0 0 0 1px var(--line); background: #fff; }
+.cmp table { width: 100%; min-width: 34rem; border-collapse: collapse; }
+.cmp th, .cmp td { padding: .95rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--frost-2); }
+.cmp thead th { font: 800 1.25rem/1.1 var(--display); text-transform: uppercase; background: var(--ink); color: #fff; }
+.cmp tbody th { font-weight: 600; width: 24%; color: var(--mute); }
+.cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+.cmp thead td { background: var(--ink); }
+@media (max-width: 40rem) { .cmp table { min-width: 0; } .cmp table, .cmp tbody, .cmp tr { display: block; } .cmp thead { display: none; }
+  .cmp tr { padding: .95rem 1.1rem; border-bottom: 1px solid var(--frost-2); } .cmp tr:last-child { border-bottom: 0; }
+  .cmp tbody th { display: block; width: auto; padding: 0 0 .45rem; border: 0; color: var(--ink); font: 800 1.15rem/1.1 var(--display); text-transform: uppercase; }
+  .cmp td { display: grid; grid-template-columns: 6.8rem 1fr; gap: .6rem; padding: .3rem 0; border: 0; }
+  .cmp td::before { content: attr(data-l); font-weight: 600; color: var(--mute); } }
+.faq { margin-top: 2.2rem; max-width: 48rem; border-top: 2px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; position: relative; padding: 1.1rem 2.6rem 1.1rem 0; font-weight: 600; font-size: 1.06rem; line-height: 1.35; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: .2rem; top: .75rem; font: 400 1.8rem/1 var(--sans); color: var(--steel); }
+.faq details[open] summary::after { content: "–"; }
+.faq p { padding: 0 0 1.2rem; color: var(--mute); max-width: 42rem; }
+
+/* pabaiga */
+.final { text-align: left; }
+.final .row { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .7rem; }
+.final .ask { margin-top: 1.6rem; color: var(--on-dark-2); }
+.final .ask a { color: #fff; }
+.foot { background: #04090E; color: #9FB2C3; padding: 2.4rem 0 calc(2.4rem + env(safe-area-inset-bottom, 0px)); font-size: .9rem; }
+.foot .wrap { display: grid; gap: 1rem; }
+.foot b { color: #fff; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+.links a, .links button { color: #C9D6E1; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: .9rem; }
+
+/* lipnus mygtukas telefone */
+.stick { position: fixed; z-index: 5; left: .6rem; right: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  padding: .55rem .55rem .55rem 1rem; border-radius: 999px; color: #fff; background: rgba(7, 16, 25, .9); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .3), 0 16px 40px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transform: translateY(160%); transition: transform .3s; }
+.stick.on { transform: none; }
+.stick p { font-size: .86rem; line-height: 1.25; }
+.stick .btn { min-height: 2.8rem; padding: .6rem 1.1rem; font-size: 1rem; flex: none; }
+@media (min-width: 56rem) { .stick { display: none; } }
+body.cc-on .stick { display: none; }
+
+/* slapukai */
+.cc { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; background: #fff; color: var(--ink); border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(7, 16, 25, .25);
+  padding: 1rem max(16px, env(safe-area-inset-right, 0px)) calc(1rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.cc-in { max-width: 36rem; margin-inline: auto; display: grid; gap: .7rem; }
+.cc p { font-size: .9rem; line-height: 1.45; color: var(--mute); }
+.cc p b { color: var(--ink); }
+.cc-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.cc .btn { min-height: 2.8rem; padding: .5rem 1rem; font-size: 1rem; }
+.cc .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.cc .btn-main { background: var(--ink); color: #fff; }
+body.cc-on .foot { padding-bottom: 12rem; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+"""
+
+SCRIPT = r"""(function () {
+  /* Kalėdinės kainos. Po termino puslapis pats rodo įprastą kainą. */
+  var P = @@PROMOS@@;
+  function left(ms) {
+    var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60;
+    return d > 0 ? d + " d. " + h + " val." : h + " val. " + mm + " min.";
+  }
+  function tick() {
+    var now = Date.now(), any = false;
+    Object.keys(P).forEach(function (k) {
+      var ms = new Date(P[k]).getTime() - now, over = ms <= 0;
+      if (!over) any = true;
+      document.querySelectorAll('[data-promo="' + k + '"]').forEach(function (e) { e.hidden = over; });
+      document.querySelectorAll('[data-regular="' + k + '"]').forEach(function (e) { e.hidden = !over; });
+      document.querySelectorAll('[data-price="' + k + '"]').forEach(function (e) { if (over) e.textContent = e.getAttribute("data-after"); });
+      if (!over) document.querySelectorAll('[data-left="' + k + '"]').forEach(function (e) { e.textContent = left(ms); });
+    });
+    document.querySelectorAll("[data-anypromo]").forEach(function (e) { e.hidden = !any; });
+    document.querySelectorAll("[data-nopromo]").forEach(function (e) { e.hidden = any; });
+    return any;
+  }
+  if (tick()) setInterval(tick, 30000);
+
+  /* Šviesa po pele ant programų kortelių. */
+  if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".prod").forEach(function (c) {
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+
+  /* Lipnus mygtukas: rodomas, kai hero nebesimato, ir slepiamas prie programų bei pabaigos. */
+  var stick = document.getElementById("stick"), seen = {};
+  if (stick && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      stick.classList.toggle("on", !seen.top && !seen.programos && !seen.pabaiga);
+    }, { threshold: 0 });
+    ["top", "programos", "pabaiga"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  function consent() { try { return localStorage.getItem("ic-consent"); } catch (e) { return null; } }
+  /* Paspaudimai: Google gauna tik įvykio pavadinimą ir tik po „Sutinku“. */
+  document.querySelectorAll("[data-ev]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var kind = a.getAttribute("data-ev"), item = a.getAttribute("data-item") || "";
+      try { window.dataLayer.push({ event: kind === "talk" ? "talk_click" : (kind === "goal" ? "goal_click" : "program_click"), item: item }); } catch (e) {}
+      if (consent() !== "all") return;
+      try { if (window.gtag) window.gtag("event", "select_item", { items: [{ item_name: item }] }); } catch (e) {}
+    });
+  });
+
+  /* Laukiančiųjų sąrašas: adresas keliauja tik į MailerLite. */
+  var URL_ = "https://assets.mailerlite.com/jsonp/292953/forms/206491984187098937/subscribe", form = document.getElementById("wl"), input = document.getElementById("wl-email"), btn = document.getElementById("wl-btn"),
+      msg = document.getElementById("wl-msg"), done = document.getElementById("wl-done"), busy = false, label = btn.textContent;
+  function say(t) { msg.textContent = t; msg.hidden = !t; if (t) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid"); }
+  function joined(real) {
+    form.hidden = true; done.hidden = false; done.focus();
+    if (!real) return;
+    try { window.dataLayer.push({ event: "waitlist_join", item: "push_pull_legs" }); } catch (e) {}
+    if (consent() !== "all") return;
+    try {
+      if (window.gtag) window.gtag("event", "sign_up", { method: "ppl_waitlist" });
+      if (window.fbq) window.fbq("track", "Lead", { content_name: "ppl_waitlist" });
+    } catch (e) {}
+  }
+  input.addEventListener("input", function () { if (!msg.hidden) say(""); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var v = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { say(v ? "Patikrink adresą: atrodo, kad jame klaida." : "Įrašyk savo el. paštą."); input.focus(); return; }
+    if (form.elements.website.value) { joined(false); return; }
+    busy = true; btn.disabled = true; btn.textContent = "Siunčiu…"; say("");
+    var fd = new FormData(); fd.append("fields[email]", v); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+    var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(URL_, { method: "POST", body: fd, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.success) { joined(true); return; }
+        var wrong = j && j.errors && j.errors.fields && j.errors.fields.email;
+        say(wrong ? "Patikrink adresą: atrodo, kad jame klaida." : "Nepavyko išsiųsti. Pabandyk dar kartą.");
+      })
+      .catch(function () { say("Nepavyko išsiųsti. Patikrink ryšį ir pabandyk dar kartą arba parašyk lukas@insanecoaching.com."); })
+      .then(function () { clearTimeout(timer); busy = false; btn.disabled = false; btn.textContent = label; });
+  });
+})();"""
+
+HTML = r"""<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IFBB Pro planai programėlėje: programos ir narystė su Luku | Insane Coaching</title>
+<meta name="description" content="Paulinos sėdmenų programa, INSANE ARM DAY ir asmeninė 1:1 narystė su IFBB Pro Luku Smagurausku. Video prie kiekvieno pratimo, viskas programėlėje.">
+<link rel="canonical" href="https://insanecoaching.com/planai/">
+<meta property="og:url" content="https://insanecoaching.com/planai/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IFBB Pro planai tavo telefone">
+<meta property="og:description" content="Sėdmenų programa, rankų diena arba asmeninis planas su Luku. Video prie kiekvieno pratimo.">
+<meta property="og:image" content="https://insanecoaching.com/img/og-planai.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071019">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../img/arm/pro.webp" as="image" type="image/webp">
+<script>window.dataLayer = window.dataLayer || [];</script>
+<style>
+@@FONTS@@
+@@CSS@@
+</style>
+</head>
+<body>
+<p class="ribbon" data-anypromo><b>Kalėdinės kainos:</b><span data-promo="s">sėdmenų programa @@S_PROMO@@&nbsp;€, liko <span data-left="s">kelios dienos</span></span><span data-promo="a">INSANE ARM DAY @@A_PROMO@@&nbsp;€, liko <span data-left="a">kelios dienos</span></span></p>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../#lt" aria-label="Insane Coaching, pagrindinis puslapis"><b>INSANE COACHING</b><span>Lukas Smagurauskas</span></a>
+    <a class="bar-link" href="#naryste">Narystė su Luku</a>
+  </div>
+</header>
+<main>
+<section class="hero" id="top" aria-labelledby="top-h">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="top-h">IFBB Pro planai<span>tavo telefone</span></h1>
+      <p class="lead">Paulinos sėdmenų programa, Luko rankų diena arba asmeninis planas su mityba ir savaitine priežiūra. Prie kiekvieno pratimo yra video, viskas programėlėje.</p>
+      <nav class="goal" aria-label="Pasirink tikslą">
+        <p>Ko nori?</p>
+        <ul class="chips">
+          <li><a href="#sedmenys" data-ev="goal" data-item="sedmenys">Sėdmenų <small><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</small></a></li>
+          <li><a href="#arm" data-ev="goal" data-item="arm">Didesnių rankų <small><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</small></a></li>
+          <li><a href="#ppl" data-ev="goal" data-item="ppl">Viso kūno plano</a></li>
+          <li><a href="#naryste" data-ev="goal" data-item="naryste">Asmeninio plano su Luku</a></li>
+        </ul>
+      </nav>
+      <ul class="stats">
+        <li><b>IFBB Pro</b><span>nuo 2026 m. lapkričio</span></li>
+        <li><b>11+ metų</b><span>treneriu</span></li>
+        <li><b>3&nbsp;000+</b><span>klientų pokyčių</span></li>
+      </ul>
+    </div>
+    <div class="visual">
+      <figure class="slab">@@SLAB@@</figure>
+      <div class="floats">
+        <a class="float" href="#sedmenys" data-ev="goal" data-item="float_sedmenys">@@F1@@<span><b>Sėdmenų programa</b><span class="meta"><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€ <s data-promo="s">@@S_REG@@&nbsp;€</s> <span data-promo="s">iki @@S_END@@</span></span></span></a>
+        <a class="float" href="#arm" data-ev="goal" data-item="float_arm">@@F2@@<span><b>INSANE ARM DAY</b><span class="meta"><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€ <s data-promo="a">@@A_REG@@&nbsp;€</s> <span data-promo="a">iki @@A_END@@</span></span></span></a>
+      </div>
+    </div>
+  </div>
+  <div class="horizon" aria-hidden="true"></div>
+</section>
+
+<section class="sec light" id="programos" aria-labelledby="programos-h">
+  <div class="wrap">
+    <h2 id="programos-h">Paruoštos programos</h2>
+    <p class="sub">Moki vieną kartą, programa lieka tau visam laikui. Ji iš karto atsiranda programėlėje „Insane Coaching PRO“.</p>
+    <div class="shop">
+      <article class="prod" id="sedmenys" aria-labelledby="sedmenys-h">
+        <a class="media" href="../sedmenys/" tabindex="-1" aria-hidden="true">@@P1@@<span class="timer" data-promo="s">Kalėdinė kaina, liko <i data-left="s">kelios dienos</i></span></a>
+        <div class="body">
+          <h3 id="sedmenys-h">Paulinos sėdmenų programa</h3>
+          <p class="for">Merginoms, kurios nori stipresnių ir apvalesnių sėdmenų, treniruojantis tik du kartus per savaitę.</p>
+          <ul class="specs"><li>8 savaitės</li><li>2 kartai per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
+          <ul class="inside">
+            <li>16 treniruočių: kojų ir sėdmenų diena</li>
+            <li>Video, technika ir dažnos klaidos prie kiekvieno pratimo</li>
+            <li>3 bonusai: viršaus, namų ir preso treniruotės</li>
+          </ul>
+          <p class="pr"><b><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</b> <s data-promo="s"><span class="vh">kaina po akcijos </span>@@S_REG@@&nbsp;€</s><small data-promo="s">Kalėdinė kaina iki @@S_END@@ Nuo @@S_NEXT@@ kaina @@S_REG@@&nbsp;€.</small></p>
+          <a class="btn btn-ink" href="../sedmenys/" data-ev="program" data-item="sedmenu_programa">Žiūrėti programą</a>
+        </div>
+      </article>
+      <article class="prod" id="arm" aria-labelledby="arm-h">
+        <a class="media" href="../arm-day/" tabindex="-1" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="../img/arm/hero-poster.jpg" width="720" height="900" style="--y: 30%"><source src="../img/arm/hero.mp4" type="video/mp4"></video><span class="timer" data-promo="a">Kalėdinė kaina, liko <i data-left="a">kelios dienos</i></span></a>
+        <div class="body">
+          <h3 id="arm-h">INSANE ARM DAY</h3>
+          <p class="for">Vyrams ir merginoms, kurie jau sportuoja salėje ir nori didesnių rankų. Pridedi prie savo savaitės plano.</p>
+          <ul class="specs"><li>1 kartas per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
+          <ul class="inside">
+            <li>Sunkūs lenkimai ir spaudimai be supersetų</li>
+            <li>Bicepso ir tricepso supersetai, pump finišas</li>
+            <li>Presas apšilimui treniruotės pradžioje</li>
+          </ul>
+          <p class="pr"><b><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</b> <s data-promo="a"><span class="vh">kaina po akcijos </span>@@A_REG@@&nbsp;€</s><small data-promo="a">Kalėdinė kaina iki @@A_END@@ Nuo @@A_NEXT@@ kaina @@A_REG@@&nbsp;€.</small></p>
+          <a class="btn btn-ink" href="../arm-day/" data-ev="program" data-item="insane_arm_day">Žiūrėti programą</a>
+        </div>
+      </article>
+      <article class="prod" id="ppl" aria-labelledby="ppl-h">
+        <div class="media" style="--y: 6%">@@P2@@<span class="timer">Jau greitai</span></div>
+        <div class="body">
+          <h3 id="ppl-h">INSANE Push / Pull / Legs / Full Body</h3>
+          <p class="for">Pilnas Luko planas visam kūnui sporto salėje.</p>
+          <ul class="specs"><li>4 savaitės</li><li>4 kartai per savaitę</li></ul>
+          <form class="wait" id="wl" novalidate>
+            <label for="wl-email">Sužinok pirmas, kada galėsi įsigyti</label>
+            <input type="email" id="wl-email" name="email" autocomplete="email" inputmode="email" placeholder="tavo@pastas.lt" required aria-describedby="wl-msg">
+            <button class="btn btn-line" type="submit" id="wl-btn">Pranešk man</button>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="err" id="wl-msg" role="alert" hidden></p>
+            <small>Parašysiu vieną laišką, kai programa bus paruošta. <a href="../privatumas/#lt">Privatumas</a></small>
+          </form>
+          <p class="wait-done" id="wl-done" tabindex="-1" hidden>Įrašyta. Patvirtink adresą laiške, kurį ką tik išsiunčiau.</p>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="steps-h" id="kaip-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Kaip tai veikia</h2>
+    <ol class="steps" aria-labelledby="kaip-h">
+      <li><h3>Pasirink ir apmokėk</h3><p>Paspaudęs „Žiūrėti programą“ susikuri paskyrą ir apmoki kortele per „Stripe“. Mokėjimas vienkartinis.</p></li>
+      <li><h3>Atsisiųsk programėlę</h3><p>„Insane Coaching PRO“ telefonui. Prisijunk tuo pačiu el. paštu.</p><p class="stores"><a href="@@IOS@@" target="_blank" rel="noopener">App Store</a><a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p></li>
+      <li><h3>Treniruokis</h3><p>Prie kiekvieno pratimo yra video, serijos ir kartojimai. Svorius žymiesi programėlėje ir matai, kaip auga jėga.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec dark" id="rezultatai" aria-labelledby="rez-h">
+  <div class="wrap">
+    <h2 id="rez-h">Luko klientų pokyčiai</h2>
+    <p class="sub">Tai asmeninio koučingo ir „Insane Challenge“ klientai. Programa yra savarankiškas darbas, todėl rezultatas priklauso nuo tavo treniruočių ir mitybos.</p>
+    <div class="proof">
+@@PROOF@@
+    </div>
+    <div class="bio">
+      @@BIO@@
+      <div>
+        <h3>Lukas Smagurauskas</h3>
+        <p>IFBB Pro nuo 2026 m. lapkričio, kai laimėjo Marakešo Pro Qualifier varžybas. Dvejus metus Vankuveryje dirbo sporto klubo vadovo asistentu ir treneriu. Treneriu dirba 11 metų, su juo treniravosi daugiau nei 3&nbsp;000 klientų.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="naryste" aria-labelledby="naryste-h">
+  <div class="wrap">
+    <h2 id="naryste-h">Narystė su Luku</h2>
+    <p class="sub">Asmeninis 1:1 koučingas: Lukas pats sudaro tavo sporto ir mitybos planą ir kas savaitę peržiūri progresą.</p>
+    <div class="offer">
+      <ul class="incl">
+@@FEATS@@
+      </ul>
+      <div class="tiers">
+@@TIERS@@
+      </div>
+    </div>
+    <div class="talk"><a class="btn btn-ink" href="../#lt" data-ev="talk" data-item="naryste">Registruokis nemokamam pokalbiui</a><small>Kuo ilgesnė narystė, tuo mažesnė mėnesio kaina. Paketą išsirinksim per pokalbį.</small></div>
+
+    <h2 id="cmp-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Programa ar narystė?</h2>
+    <div class="cmp" role="region" aria-labelledby="cmp-h" tabindex="0">
+      <table>
+        <thead><tr><td></td><th scope="col">Paruošta programa</th><th scope="col">Narystė su Luku</th></tr></thead>
+        <tbody>
+@@COMPARE@@
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="duk-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Dažni klausimai</h2>
+    <div class="faq">
+@@FAQ@@
+    </div>
+  </div>
+</section>
+
+<section class="sec dark final" id="pabaiga" aria-labelledby="fin-h">
+  <div class="wrap">
+    <h2 id="fin-h"><span data-anypromo>Kalėdinės kainos baigiasi</span><span data-nopromo hidden>Pradėk šiandien</span></h2>
+    <p class="sub" data-anypromo><span data-promo="s">Sėdmenų programa už @@S_PROMO@@&nbsp;€ galioja iki @@S_END@@ </span><span data-promo="a">INSANE ARM DAY už @@A_PROMO@@&nbsp;€ galioja iki @@A_END@@</span></p>
+    <div class="row">
+      <a class="btn btn-ice" href="../sedmenys/" data-ev="program" data-item="final_sedmenys">Sėdmenų programa <span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</a>
+      <a class="btn btn-ice" href="../arm-day/" data-ev="program" data-item="final_arm">INSANE ARM DAY <span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</a>
+    </div>
+    <p class="ask">Klausimų? Parašyk „Instagram“ žinute <a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a> arba <a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a>.</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Insane Coaching, UAB</b><br>Įmonės kodas 305858689<br>Vilnius, Lietuva</p>
+    <p class="links"><a href="../sedmenys/">Paulinos sėdmenų programa</a><a href="../arm-day/">INSANE ARM DAY</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button></p>
+  </div>
+</footer>
+<div class="stick" id="stick" aria-hidden="false">
+  <p><span data-anypromo>Kalėdinės kainos baigiasi</span><span data-nopromo hidden>IFBB Pro planai</span></p>
+  <a class="btn btn-ice" href="#programos" data-ev="goal" data-item="sticky">Rinktis planą</a>
+</div>
+<div class="cc" id="cc" role="region" aria-label="Slapukai" hidden>
+  <div class="cc-in">
+    <p><b>Slapukai.</b> Analitikos ir reklamos slapukus (Google, Meta) įjungiu tik tau sutikus. <a href="../privatumas/#lt">Privatumas</a></p>
+    <div class="cc-btns"><button type="button" class="btn btn-ghost" id="cc-no">Tik būtini</button><button type="button" class="btn btn-main" id="cc-yes">Sutinku</button></div>
+  </div>
+</div>
+<script>
+@@CONSENT@@
+@@SCRIPT@@
+</script>
+</body>
+</html>
+"""
+
+
+def build(consent=None):
+    consent = consent or _b.consent_script()
+    for name, per, tot, months, best, total in TIERS:
+        assert per * months == total, (name, per, total)
+    tiers = "\n".join(
+        '        <div class="tier%s">%s<h3>%s</h3><p class="per">%d&nbsp;€<span class="vh"> per mėnesį</span><span aria-hidden="true">/mėn.</span></p><p class="tot">%s</p></div>'
+        % (" best" if best else "", '<p class="tag">Rekomenduojama pradžiai</p>' if best else "", name, per, tot)
+        for name, per, tot, months, best, total in TIERS)
+    proof = "\n".join('      <figure>%s<figcaption>%s</figcaption></figure>' % (A.pic(f, w, h, alt), cap) for f, w, h, cap, alt in PROOF)
+    compare = "\n".join('          <tr><th scope="row">%s</th><td data-l="Programa">%s</td><td data-l="Narystė">%s</td></tr>' % r for r in COMPARE)
+    faq = "\n".join("      <details><summary>%s</summary><p>%s</p></details>" % q for q in FAQ)
+    promos = "{%s}" % ", ".join('%s: "%s"' % (k, v[2]) for k, v in PROMOS.items())
+    s, a = PROMOS["s"], PROMOS["a"]
+    rep = {
+        "@@FONTS@@": A.FONTS, "@@CSS@@": CSS.strip().replace("@@CHECK@@", CHECK), "@@CONSENT@@": consent,
+        "@@SCRIPT@@": SCRIPT.strip().replace("@@PROMOS@@", promos),
+        "@@S_PROMO@@": str(s[0]), "@@S_REG@@": str(s[1]), "@@S_END@@": s[3], "@@S_NEXT@@": s[4],
+        "@@A_PROMO@@": str(a[0]), "@@A_REG@@": str(a[1]), "@@A_END@@": a[3], "@@A_NEXT@@": a[4],
+        "@@IOS@@": IOS, "@@ANDROID@@": ANDROID,
+        "@@SLAB@@": A.pic("pro", 720, 960, "Lukas scenoje su IFBB Pro kortele", lazy=False),
+        "@@F1@@": '<img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="" decoding="async">',
+        "@@F2@@": '<img src="../img/arm/flex.jpg" width="720" height="960" alt="" decoding="async">',
+        "@@P1@@": _b.pic("k-selfie", 600, 900, "Paulina ir Lukas sporto salėje prie veidrodžio"),
+        "@@P2@@": A.pic("gym", 720, 900, "Lukas sporto salėje"),
+        "@@PROOF@@": proof, "@@BIO@@": A.pic("coach2", 540, 675, "Lukas taiso kliento pozą prieš varžybas"),
+        "@@FEATS@@": "\n".join("        <li>%s</li>" % f for f in FEATS), "@@TIERS@@": tiers,
+        "@@COMPARE@@": compare, "@@FAQ@@": faq,
+    }
+    _b.write("planai/index.html", _b.fill(HTML, rep))
+
+
+if __name__ == "__main__":
+    build()
