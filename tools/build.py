@@ -1015,7 +1015,7 @@ def build_planai(consent):
     rep = {
         "@@FONTS@@": FONTS.strip(), "@@CSS@@": css, "@@EXTRA@@": PLANAI_CSS.strip(),
                 "@@FEATS@@": "\n".join("        <li><b>%s</b></li>" % f for f in FEATS), "@@TIERS@@": tiers,
-        "@@CONSENT@@": consent, "@@SCRIPT@@": PLANAI_SCRIPT.strip(), "@@ARM@@": APP + "/workout-plans/45a1b605-496e-4533-abe4-c9f24309f659?utm_source=insanecoaching.com&amp;utm_medium=planai&amp;utm_campaign=armday",
+        "@@CONSENT@@": consent, "@@SCRIPT@@": PLANAI_SCRIPT.strip(), "@@ARM@@": "../arm-day/",
         "@@H1@@": img("reel-1.jpg", 720, 1280, "Lukas scenoje su IFBB Pro kortele", lazy=False),
         "@@H2@@": pic("k-bar", 675, 900, "Lukas ir Paulina kabo ant skersinio sporto salėje", lazy=False),
         "@@H3@@": img("about-coaching.jpg", 540, 675, "Lukas taiso kliento pozą prieš varžybas", lazy=False),
