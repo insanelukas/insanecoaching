@@ -151,7 +151,7 @@ FAQ = [
     ("Ko reikės salėje?", "Trosų bloko, grifo (tinka ir EZ), hantelių, suolo ir lygiagrečių. Prie kiekvieno pratimo parašyta, kuo jį pakeisti, jei aparatas užimtas."),
     ("Ar tinka merginoms?", "Taip. Pratimai tie patys, svorius rinkiesi pagal save."),
     ("Kiek trunka treniruotė?", "Apie 50–60 minučių kartu su presu pradžioje."),
-    ("Kaip gausiu programą?", "Paspaudęs mygtuką susikuri paskyrą (el. paštas ir slaptažodis) ir apmoki kortele, „Apple Pay“ arba „Google Pay“. Tada atsisiunti „Insane Coaching PRO“ (iPhone ir Android), prisijungi tuo pačiu el. paštu ir slaptažodžiu, ir programa jau būna tavo planuose."),
+    ("Kaip gausiu programą?", "Paspaudęs mygtuką susikuri paskyrą (el. paštas ir slaptažodis) ir apmoki kortele, „Apple Pay“ arba „Google Pay“. Tada atsisiunti „Insane Coaching PRO“ (iPhone ir Android), prisijungi tuo pačiu el. paštu ir slaptažodžiu, ir programa jau būna tavo planuose. Visi žingsniai: insanecoaching.com/pradzia."),
     ("Ar mokėsiu kas mėnesį?", "Ne. Mokėjimas vienkartinis, prieiga visam laikui."),
     ("O jei programa netiks?", "Per 14 dienų nuo pirkimo parašyk @insane_lukas arba lukas@insanecoaching.com ir grąžinsiu pinigus."),
     ("Ar galiu padovanoti?", "Taip. Dovanų puslapyje apmoki ir iš karto gauni kuponą PDF su kodu. Yra ir INSANE STACK rinkinys su papildais."),
@@ -801,7 +801,7 @@ HTML = r"""<!doctype html>
 <footer class="foot">
   <div class="wrap">
     <p><b>Insane Coaching, UAB</b><br>Įmonės kodas 305858689<br>Vilnius, Lietuva</p>
-    <p class="links"><a href="../planai/">Visi planai</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button></p>
+    <p class="links"><a href="../planai/">Visi planai</a><a href="../pradzia/">Jau nusipirkai? Pradėk čia</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button></p>
   </div>
 </footer>
 <div class="stick off" aria-hidden="false"><span><b><span class="p-now">@@PROMO@@</span> €<s class="promo">@@REGULAR@@ €</s></b></span>@@BUY_STICK@@</div>
