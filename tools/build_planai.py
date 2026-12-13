@@ -20,6 +20,7 @@ def _load(name, file):
 
 
 A = _load("arm_build", "build_arm.py")   # šriftai, nuotraukos (img/arm), klientų nuotraukos
+ST = _load("story_build", "story.py")      # Luko istorijos (img/story)
 _b = A._b                                # bendri pagalbininkai: consent_script, write, fill, pic
 
 APP = "https://www.insanecoaching.app"
@@ -29,7 +30,7 @@ ANDROID = "https://play.google.com/store/apps/details?id=com.insanepersona.coach
 # raktas: (akcijos kaina, įprasta kaina, pabaiga, pabaigos data žodžiais, kitos dienos data žodžiais)
 PROMOS = {
     "s": (45, 95, "2026-12-20T23:59:59+02:00", "gruodžio 20&nbsp;d.", "gruodžio 21&nbsp;d."),
-    "a": (15, 55, "2026-12-23T23:59:59+02:00", "gruodžio 23&nbsp;d.", "gruodžio 24&nbsp;d."),
+    "a": (15, 29, "2026-12-23T23:59:59+02:00", "gruodžio 23&nbsp;d.", "gruodžio 24&nbsp;d."),
 }
 
 # (pavadinimas, kaina per mėnesį, tekstas po pavadinimu, mėnesiai, ar rekomenduojamas, visa suma)
@@ -52,6 +53,14 @@ PROOF = [("c-4m", 720, 956, "4 mėnesiai", "Kliento nuotraukos prieš ir po ketu
          ("c-9", 720, 403, "12 savaičių", "Kliento nuotraukos prieš ir po 12 savaičių"),
          ("c-47", 720, 719, "−47 kg", "Kliento nuotraukos prieš ir po: numetė 47 kg")]
 
+# Daugiau klientų pokyčių juostoje (img/r-*.jpg): failas, plotis, aukštis, užrašas
+MORE = [("r-12", 720, 700, "Kliento pokytis"), ("r-58", 720, 720, "Tas pats svoris, 58&nbsp;kg"),
+        ("r-15", 720, 700, "−15&nbsp;kg"), ("r-her-side", 720, 721, "Klientės pokytis"),
+        ("r-7", 720, 774, "Klientės pokytis"), ("r-medal", 720, 700, "Kliento pokytis"),
+        ("r-abs", 720, 719, "Kliento pokytis"), ("r-4y", 720, 674, "Kliento pokytis"),
+        ("r-8-2", 720, 581, "−8,2&nbsp;kg"), ("r-lean", 720, 771, "Kliento pokytis"),
+        ("r-9-5", 720, 737, "−9,5&nbsp;kg"), ("r-16", 720, 572, "Klientės pokytis")]
+
 COMPARE = [("Kaina", "15–45&nbsp;€ vieną kartą", "160–300&nbsp;€ per mėnesį"),
            ("Planas", "Paruoštas, tas pats visiems", "Sudarytas tau pagal kūną, tikslą ir grafiką"),
            ("Mityba", "Baltymų gairės sėdmenų programoje", "Mitybos planas su kalorijomis ir makroelementais"),
@@ -65,6 +74,8 @@ FAQ = [("Kaip gausiu programą?", "Paspaudęs „Žiūrėti programą“ susikur
        ("Ar reikia sporto salės?", "Taip, abi programos sudarytos sporto salei. Sėdmenų programoje yra namų treniruotė dienoms, kai į salę nueiti negali."),
        ("Ką daryti, jei salėje nėra kurio nors aparato?", "Prie kiekvieno pratimo parašyta, kuo jį pakeisti."),
        ("Kuo skiriasi programa ir narystė su Luku?", "Programa yra paruoštas planas, pagal kurį treniruojiesi pats. Narystėje Lukas sudaro planą ir mitybą tau, kas savaitę peržiūri progresą ir atsako į klausimus."),
+       ("O jei programa netiks?", "Per 14 dienų nuo pirkimo parašyk @insane_lukas arba lukas@insanecoaching.com ir grąžinsiu pinigus."),
+       ("Ar galiu padovanoti programą?", "Taip. <a href=\"../dovanos/\">Dovanų puslapyje</a> apmoki ir iš karto gauni kuponą PDF su kodu."),
        ("Kur užduoti klausimą prieš perkant?", "Parašyk „Instagram“ žinute @insane_lukas arba @paulina.smag.")]
 
 CHECK = _b.uri("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='#0B1622' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")
@@ -202,7 +213,8 @@ h3 { font: 800 1.65rem/1 var(--display); text-transform: uppercase; }
 
 /* kaip tai veikia */
 .steps { list-style: none; padding: 0; margin-top: 2.2rem; display: grid; gap: 1rem; counter-reset: s; }
-@media (min-width: 56rem) { .steps { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 46rem) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 72rem) { .steps { grid-template-columns: repeat(4, 1fr); } }
 .steps li { counter-increment: s; background: #fff; border-radius: 22px; padding: 1.4rem 1.35rem 1.45rem; box-shadow: 0 0 0 1px var(--line); display: grid; gap: .55rem; align-content: start; }
 .steps li::before { content: counter(s); font: 800 3rem/.9 var(--display); color: var(--ice-2); }
 .steps p { color: var(--mute); }
@@ -297,6 +309,19 @@ body.cc-on .stick { display: none; }
 body.cc-on .foot { padding-bottom: 12rem; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+"""
+
+EXTRA_CSS = r"""
+.guar-s { margin: .1rem 0 0; text-align: center; font-size: .85rem; color: var(--mute); }
+.guar-s a { color: var(--ink); font-weight: 600; }
+.more-rez { display: grid; grid-auto-flow: column; grid-auto-columns: min(70%, 15rem); gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.2rem 0 .6rem; margin-top: 1rem; }
+.more-rez figure { margin: 0; scroll-snap-align: start; }
+.more-rez figure img { width: 100%; height: 15rem; max-height: none; object-fit: cover; border-radius: 16px; display: block; }
+.more-rez figcaption { font-size: .85rem; color: var(--on-dark-2); margin-top: .4rem; }
+.more-rez:focus-visible { outline: 3px solid var(--ice); outline-offset: 4px; }
+.story-row { display: grid; gap: 2.4rem; align-items: center; }
+@media (min-width: 860px) { .story-row { grid-template-columns: 1fr 1fr; } }
+.gift-band .btn { margin-top: 1.2rem; }
 """
 
 SCRIPT = r"""(function () {
@@ -476,6 +501,7 @@ HTML = r"""<!DOCTYPE html>
           </ul>
           <p class="pr"><b><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</b> <s data-promo="s"><span class="vh">kaina po akcijos </span>@@S_REG@@&nbsp;€</s><small data-promo="s">Kalėdinė kaina iki @@S_END@@ Nuo @@S_NEXT@@ kaina @@S_REG@@&nbsp;€.</small></p>
           <a class="btn btn-ink" href="../sedmenys/" data-ev="program" data-item="sedmenu_programa">Žiūrėti programą</a>
+          <p class="guar-s">14 dienų pinigų grąžinimo garantija · <a href="../dovanos/#sedmenys">Dovanoti</a></p>
         </div>
       </article>
       <article class="prod" id="arm" aria-labelledby="arm-h">
@@ -483,14 +509,15 @@ HTML = r"""<!DOCTYPE html>
         <div class="body">
           <h3 id="arm-h">INSANE ARM DAY</h3>
           <p class="for">Vyrams ir merginoms, kurie jau sportuoja salėje ir nori didesnių rankų. Pridedi prie savo savaitės plano.</p>
-          <ul class="specs"><li>1 kartas per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
+          <ul class="specs"><li>6 savaitės</li><li>1 kartas per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
           <ul class="inside">
-            <li>Sunkūs lenkimai ir spaudimai be supersetų</li>
-            <li>Bicepso ir tricepso supersetai, pump finišas</li>
-            <li>Presas apšilimui treniruotės pradžioje</li>
+            <li>6 savaičių kelias: LVL 1, LVL 2 ir lengvesnė 6-a savaitė</li>
+            <li>Sunkūs pratimai ir bicepso bei tricepso supersetai</li>
+            <li>Bonusai: INSANE ABS (12 min.) ir 10 min. pump finišas</li>
           </ul>
           <p class="pr"><b><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</b> <s data-promo="a"><span class="vh">kaina po akcijos </span>@@A_REG@@&nbsp;€</s><small data-promo="a">Kalėdinė kaina iki @@A_END@@ Nuo @@A_NEXT@@ kaina @@A_REG@@&nbsp;€.</small></p>
           <a class="btn btn-ink" href="../arm-day/" data-ev="program" data-item="insane_arm_day">Žiūrėti programą</a>
+          <p class="guar-s">14 dienų pinigų grąžinimo garantija · <a href="../dovanos/#arm">Dovanoti</a></p>
         </div>
       </article>
       <article class="prod" id="ppl" aria-labelledby="ppl-h">
@@ -514,9 +541,10 @@ HTML = r"""<!DOCTYPE html>
 
     <h2 class="steps-h" id="kaip-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Kaip tai veikia</h2>
     <ol class="steps" aria-labelledby="kaip-h">
-      <li><h3>Pasirink ir apmokėk</h3><p>Paspaudęs „Žiūrėti programą“ susikuri paskyrą ir apmoki kortele per „Stripe“. Mokėjimas vienkartinis.</p></li>
-      <li><h3>Atsisiųsk programėlę</h3><p>„Insane Coaching PRO“ telefonui. Prisijunk tuo pačiu el. paštu.</p><p class="stores"><a href="@@IOS@@" target="_blank" rel="noopener">App Store</a><a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p></li>
-      <li><h3>Treniruokis</h3><p>Prie kiekvieno pratimo yra video, serijos ir kartojimai. Svorius žymiesi programėlėje ir matai, kaip auga jėga.</p></li>
+      <li><h3>Susikurk paskyrą</h3><p>Programos puslapyje paspausk pirkimo mygtuką. Atsidarys Insane Coaching: įrašyk el. paštą ir sugalvok slaptažodį. Jį įsimink, prisijungsi juo ir telefone.</p></li>
+      <li><h3>Apmokėk</h3><p>Kortele, „Apple Pay“ arba „Google Pay“ per „Stripe“. Mokėjimas vienkartinis, kvitas atkeliauja el. paštu.</p></li>
+      <li><h3>Atsisiųsk programėlę</h3><p>„Insane Coaching PRO“ telefonui. Prisijunk tuo pačiu el. paštu ir slaptažodžiu, ir nupirkta programa jau bus tavo planuose.</p><p class="stores"><a href="@@IOS@@" target="_blank" rel="noopener">App Store</a><a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p></li>
+      <li><h3>Treniruokis</h3><p>Prie kiekvieno pratimo yra video, serijos ir kartojimai. Svorius žymiesi programėlėje ir matai, kaip auga jėga. Nerandi programos? Parašyk @insane_lukas, sutvarkysim per kelias valandas.</p></li>
     </ol>
   </div>
 </section>
@@ -528,6 +556,9 @@ HTML = r"""<!DOCTYPE html>
     <div class="proof">
 @@PROOF@@
     </div>
+    <div class="more-rez" role="region" aria-label="Daugiau klientų pokyčių" tabindex="0">
+@@MORE@@
+    </div>
     <div class="bio">
       @@BIO@@
       <div>
@@ -535,6 +566,17 @@ HTML = r"""<!DOCTYPE html>
         <p>IFBB Pro nuo 2026 m. lapkričio, kai laimėjo Marakešo Pro Qualifier varžybas. Dvejus metus Vankuveryje dirbo sporto klubo vadovo asistentu ir treneriu. Treneriu dirba 11 metų, su juo treniravosi daugiau nei 3&nbsp;000 klientų.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec dark gift-band" id="dovana" aria-labelledby="dovana-h">
+  <div class="wrap story-row">
+    <div>
+      <h2 id="dovana-h">Kalėdoms: dovanų kuponas</h2>
+      <p class="sub">Padovanok programą arba INSANE STACK: Pre-Workout, Creatine + Fiber guminukai, Protein ir INSANE ARM DAY už 119&nbsp;€. Kuponą PDF gauni iš karto po apmokėjimo.</p>
+      <a class="btn btn-ice" href="../dovanos/" data-ev="goal" data-item="dovanos">Rinktis dovaną</a>
+    </div>
+@@STORY@@
   </div>
 </section>
 
@@ -574,8 +616,8 @@ HTML = r"""<!DOCTYPE html>
     <h2 id="fin-h"><span data-anypromo>Kalėdinės kainos baigiasi</span><span data-nopromo hidden>Pradėk šiandien</span></h2>
     <p class="sub" data-anypromo><span data-promo="s">Sėdmenų programa už @@S_PROMO@@&nbsp;€ galioja iki @@S_END@@ </span><span data-promo="a">INSANE ARM DAY už @@A_PROMO@@&nbsp;€ galioja iki @@A_END@@</span></p>
     <div class="row">
-      <a class="btn btn-ice" href="../sedmenys/" data-ev="program" data-item="final_sedmenys">Sėdmenų programa <span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</a>
-      <a class="btn btn-ice" href="../arm-day/" data-ev="program" data-item="final_arm">INSANE ARM DAY <span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</a>
+      <a class="btn btn-ice" href="../sedmenys/" data-ev="program" data-item="final_sedmenys">Sėdmenų programa&nbsp;·&nbsp;<span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</a>
+      <a class="btn btn-ice" href="../arm-day/" data-ev="program" data-item="final_arm">INSANE ARM DAY&nbsp;·&nbsp;<span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</a>
     </div>
     <p class="ask">Klausimų? Parašyk „Instagram“ žinute <a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a> arba <a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a>.</p>
   </div>
@@ -620,8 +662,8 @@ def build(consent=None):
     promos = "{%s}" % ", ".join('%s: "%s"' % (k, v[2]) for k, v in PROMOS.items())
     s, a = PROMOS["s"], PROMOS["a"]
     rep = {
-        "@@FONTS@@": A.FONTS, "@@CSS@@": CSS.strip().replace("@@CHECK@@", CHECK), "@@CONSENT@@": consent,
-        "@@SCRIPT@@": SCRIPT.strip().replace("@@PROMOS@@", promos),
+        "@@FONTS@@": A.FONTS, "@@CSS@@": CSS.strip().replace("@@CHECK@@", CHECK) + EXTRA_CSS + ST.CSS, "@@CONSENT@@": consent,
+        "@@SCRIPT@@": SCRIPT.strip().replace("@@PROMOS@@", promos) + "\n" + ST.script(),
         "@@S_PROMO@@": str(s[0]), "@@S_REG@@": str(s[1]), "@@S_END@@": s[3], "@@S_NEXT@@": s[4],
         "@@A_PROMO@@": str(a[0]), "@@A_REG@@": str(a[1]), "@@A_END@@": a[3], "@@A_NEXT@@": a[4],
         "@@IOS@@": IOS, "@@ANDROID@@": ANDROID,
@@ -633,6 +675,8 @@ def build(consent=None):
         "@@PROOF@@": proof, "@@BIO@@": A.pic("coach2", 540, 675, "Lukas taiso kliento pozą prieš varžybas"),
         "@@FEATS@@": "\n".join("        <li>%s</li>" % f for f in FEATS), "@@TIERS@@": tiers,
         "@@COMPARE@@": compare, "@@FAQ@@": faq,
+        "@@MORE@@": "\n".join('      <figure><img src="../img/%s.jpg" width="%d" height="%d" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % m for m in MORE),
+        "@@STORY@@": ST.html("../", "#programos", "Rinktis programą", "story_planai"),
     }
     _b.write("planai/index.html", _b.fill(HTML, rep))
 

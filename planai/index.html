@@ -164,7 +164,8 @@ h3 { font: 800 1.65rem/1 var(--display); text-transform: uppercase; }
 
 /* kaip tai veikia */
 .steps { list-style: none; padding: 0; margin-top: 2.2rem; display: grid; gap: 1rem; counter-reset: s; }
-@media (min-width: 56rem) { .steps { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 46rem) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 72rem) { .steps { grid-template-columns: repeat(4, 1fr); } }
 .steps li { counter-increment: s; background: #fff; border-radius: 22px; padding: 1.4rem 1.35rem 1.45rem; box-shadow: 0 0 0 1px var(--line); display: grid; gap: .55rem; align-content: start; }
 .steps li::before { content: counter(s); font: 800 3rem/.9 var(--display); color: var(--ice-2); }
 .steps p { color: var(--mute); }
@@ -259,6 +260,39 @@ body.cc-on .stick { display: none; }
 body.cc-on .foot { padding-bottom: 12rem; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+.guar-s { margin: .1rem 0 0; text-align: center; font-size: .85rem; color: var(--mute); }
+.guar-s a { color: var(--ink); font-weight: 600; }
+.more-rez { display: grid; grid-auto-flow: column; grid-auto-columns: min(70%, 15rem); gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.2rem 0 .6rem; margin-top: 1rem; }
+.more-rez figure { margin: 0; scroll-snap-align: start; }
+.more-rez figure img { width: 100%; height: 15rem; max-height: none; object-fit: cover; border-radius: 16px; display: block; }
+.more-rez figcaption { font-size: .85rem; color: var(--on-dark-2); margin-top: .4rem; }
+.more-rez:focus-visible { outline: 3px solid var(--ice); outline-offset: 4px; }
+.story-row { display: grid; gap: 2.4rem; align-items: center; }
+@media (min-width: 860px) { .story-row { grid-template-columns: 1fr 1fr; } }
+.gift-band .btn { margin-top: 1.2rem; }
+
+.story { position: relative; width: min(100%, 22.5rem); aspect-ratio: 9 / 16; margin-inline: auto; border-radius: 26px; overflow: hidden; background: #000; color: #fff;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, .45), 0 0 0 1px rgba(191, 230, 255, .25); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.story .frm { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
+.story .frm.on { opacity: 1; }
+.story .frm img, .story .frm video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, .45), transparent 22%, transparent 62%, rgba(0, 0, 0, .7)); }
+.story .bars { position: absolute; z-index: 3; top: .7rem; left: .7rem; right: .7rem; display: flex; gap: 4px; }
+.story .bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+.story .bars b { display: block; height: 100%; width: 0; background: #fff; }
+.story .who { position: absolute; z-index: 3; top: 1.35rem; left: .8rem; right: 3.2rem; display: flex; align-items: center; gap: .55rem; font-size: .85rem; font-weight: 600; }
+.story .who img { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #fff; }
+.story .who span { font-weight: 400; opacity: .8; }
+.story .cap { position: absolute; z-index: 3; left: 1rem; right: 1rem; bottom: 4.6rem; margin: 0; font-weight: 600; font-size: 1.05rem; line-height: 1.3; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.story .go { position: absolute; z-index: 4; left: 1rem; right: 1rem; bottom: 1rem; display: flex; justify-content: center; align-items: center; min-height: 3rem; border-radius: 999px;
+  background: rgba(255, 255, 255, .95); color: #071019; font-weight: 700; text-decoration: none; }
+.story .tap { position: absolute; z-index: 2; top: 0; bottom: 5.5rem; width: 40%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.story .tap.prev { left: 0; } .story .tap.next { right: 0; width: 60%; }
+.story .tap:focus-visible { outline: 3px solid #BFE6FF; outline-offset: -6px; }
+.story .pp { position: absolute; z-index: 4; top: 1.2rem; right: .6rem; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; display: grid; place-items: center; }
+.story .pp:focus-visible { outline: 3px solid #BFE6FF; }
+.story .pp svg { width: 1.1rem; height: 1.1rem; }
+
 </style>
 </head>
 <body>
@@ -279,7 +313,7 @@ body.cc-on .foot { padding-bottom: 12rem; }
         <p>Ko nori?</p>
         <ul class="chips">
           <li><a href="#sedmenys" data-ev="goal" data-item="sedmenys">Sėdmenų <small><span data-price="s" data-after="95">45</span>&nbsp;€</small></a></li>
-          <li><a href="#arm" data-ev="goal" data-item="arm">Didesnių rankų <small><span data-price="a" data-after="55">15</span>&nbsp;€</small></a></li>
+          <li><a href="#arm" data-ev="goal" data-item="arm">Didesnių rankų <small><span data-price="a" data-after="29">15</span>&nbsp;€</small></a></li>
           <li><a href="#ppl" data-ev="goal" data-item="ppl">Viso kūno plano</a></li>
           <li><a href="#naryste" data-ev="goal" data-item="naryste">Asmeninio plano su Luku</a></li>
         </ul>
@@ -294,7 +328,7 @@ body.cc-on .foot { padding-bottom: 12rem; }
       <figure class="slab"><picture><source type="image/webp" srcset="../img/arm/pro.webp"><img src="../img/arm/pro.jpg" width="720" height="960" alt="Lukas scenoje su IFBB Pro kortele" decoding="async" fetchpriority="high"></picture></figure>
       <div class="floats">
         <a class="float" href="#sedmenys" data-ev="goal" data-item="float_sedmenys"><img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="" decoding="async"><span><b>Sėdmenų programa</b><span class="meta"><span data-price="s" data-after="95">45</span>&nbsp;€ <s data-promo="s">95&nbsp;€</s> <span data-promo="s">iki gruodžio 20&nbsp;d.</span></span></span></a>
-        <a class="float" href="#arm" data-ev="goal" data-item="float_arm"><img src="../img/arm/flex.jpg" width="720" height="960" alt="" decoding="async"><span><b>INSANE ARM DAY</b><span class="meta"><span data-price="a" data-after="55">15</span>&nbsp;€ <s data-promo="a">55&nbsp;€</s> <span data-promo="a">iki gruodžio 23&nbsp;d.</span></span></span></a>
+        <a class="float" href="#arm" data-ev="goal" data-item="float_arm"><img src="../img/arm/flex.jpg" width="720" height="960" alt="" decoding="async"><span><b>INSANE ARM DAY</b><span class="meta"><span data-price="a" data-after="29">15</span>&nbsp;€ <s data-promo="a">29&nbsp;€</s> <span data-promo="a">iki gruodžio 23&nbsp;d.</span></span></span></a>
       </div>
     </div>
   </div>
@@ -319,6 +353,7 @@ body.cc-on .foot { padding-bottom: 12rem; }
           </ul>
           <p class="pr"><b><span data-price="s" data-after="95">45</span>&nbsp;€</b> <s data-promo="s"><span class="vh">kaina po akcijos </span>95&nbsp;€</s><small data-promo="s">Kalėdinė kaina iki gruodžio 20&nbsp;d. Nuo gruodžio 21&nbsp;d. kaina 95&nbsp;€.</small></p>
           <a class="btn btn-ink" href="../sedmenys/" data-ev="program" data-item="sedmenu_programa">Žiūrėti programą</a>
+          <p class="guar-s">14 dienų pinigų grąžinimo garantija · <a href="../dovanos/#sedmenys">Dovanoti</a></p>
         </div>
       </article>
       <article class="prod" id="arm" aria-labelledby="arm-h">
@@ -326,14 +361,15 @@ body.cc-on .foot { padding-bottom: 12rem; }
         <div class="body">
           <h3 id="arm-h">INSANE ARM DAY</h3>
           <p class="for">Vyrams ir merginoms, kurie jau sportuoja salėje ir nori didesnių rankų. Pridedi prie savo savaitės plano.</p>
-          <ul class="specs"><li>1 kartas per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
+          <ul class="specs"><li>6 savaitės</li><li>1 kartas per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
           <ul class="inside">
-            <li>Sunkūs lenkimai ir spaudimai be supersetų</li>
-            <li>Bicepso ir tricepso supersetai, pump finišas</li>
-            <li>Presas apšilimui treniruotės pradžioje</li>
+            <li>6 savaičių kelias: LVL 1, LVL 2 ir lengvesnė 6-a savaitė</li>
+            <li>Sunkūs pratimai ir bicepso bei tricepso supersetai</li>
+            <li>Bonusai: INSANE ABS (12 min.) ir 10 min. pump finišas</li>
           </ul>
-          <p class="pr"><b><span data-price="a" data-after="55">15</span>&nbsp;€</b> <s data-promo="a"><span class="vh">kaina po akcijos </span>55&nbsp;€</s><small data-promo="a">Kalėdinė kaina iki gruodžio 23&nbsp;d. Nuo gruodžio 24&nbsp;d. kaina 55&nbsp;€.</small></p>
+          <p class="pr"><b><span data-price="a" data-after="29">15</span>&nbsp;€</b> <s data-promo="a"><span class="vh">kaina po akcijos </span>29&nbsp;€</s><small data-promo="a">Kalėdinė kaina iki gruodžio 23&nbsp;d. Nuo gruodžio 24&nbsp;d. kaina 29&nbsp;€.</small></p>
           <a class="btn btn-ink" href="../arm-day/" data-ev="program" data-item="insane_arm_day">Žiūrėti programą</a>
+          <p class="guar-s">14 dienų pinigų grąžinimo garantija · <a href="../dovanos/#arm">Dovanoti</a></p>
         </div>
       </article>
       <article class="prod" id="ppl" aria-labelledby="ppl-h">
@@ -357,9 +393,10 @@ body.cc-on .foot { padding-bottom: 12rem; }
 
     <h2 class="steps-h" id="kaip-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Kaip tai veikia</h2>
     <ol class="steps" aria-labelledby="kaip-h">
-      <li><h3>Pasirink ir apmokėk</h3><p>Paspaudęs „Žiūrėti programą“ susikuri paskyrą ir apmoki kortele per „Stripe“. Mokėjimas vienkartinis.</p></li>
-      <li><h3>Atsisiųsk programėlę</h3><p>„Insane Coaching PRO“ telefonui. Prisijunk tuo pačiu el. paštu.</p><p class="stores"><a href="https://apps.apple.com/app/id6756788962" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.insanepersona.coachpro" target="_blank" rel="noopener">Google Play</a></p></li>
-      <li><h3>Treniruokis</h3><p>Prie kiekvieno pratimo yra video, serijos ir kartojimai. Svorius žymiesi programėlėje ir matai, kaip auga jėga.</p></li>
+      <li><h3>Susikurk paskyrą</h3><p>Programos puslapyje paspausk pirkimo mygtuką. Atsidarys Insane Coaching: įrašyk el. paštą ir sugalvok slaptažodį. Jį įsimink, prisijungsi juo ir telefone.</p></li>
+      <li><h3>Apmokėk</h3><p>Kortele, „Apple Pay“ arba „Google Pay“ per „Stripe“. Mokėjimas vienkartinis, kvitas atkeliauja el. paštu.</p></li>
+      <li><h3>Atsisiųsk programėlę</h3><p>„Insane Coaching PRO“ telefonui. Prisijunk tuo pačiu el. paštu ir slaptažodžiu, ir nupirkta programa jau bus tavo planuose.</p><p class="stores"><a href="https://apps.apple.com/app/id6756788962" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.insanepersona.coachpro" target="_blank" rel="noopener">Google Play</a></p></li>
+      <li><h3>Treniruokis</h3><p>Prie kiekvieno pratimo yra video, serijos ir kartojimai. Svorius žymiesi programėlėje ir matai, kaip auga jėga. Nerandi programos? Parašyk @insane_lukas, sutvarkysim per kelias valandas.</p></li>
     </ol>
   </div>
 </section>
@@ -374,6 +411,20 @@ body.cc-on .foot { padding-bottom: 12rem; }
       <figure><picture><source type="image/webp" srcset="../img/arm/c-9.webp"><img src="../img/arm/c-9.jpg" width="720" height="403" alt="Kliento nuotraukos prieš ir po 12 savaičių" loading="lazy" decoding="async"></picture><figcaption>12 savaičių</figcaption></figure>
       <figure><picture><source type="image/webp" srcset="../img/arm/c-47.webp"><img src="../img/arm/c-47.jpg" width="720" height="719" alt="Kliento nuotraukos prieš ir po: numetė 47 kg" loading="lazy" decoding="async"></picture><figcaption>−47 kg</figcaption></figure>
     </div>
+    <div class="more-rez" role="region" aria-label="Daugiau klientų pokyčių" tabindex="0">
+      <figure><img src="../img/r-12.jpg" width="720" height="700" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>Kliento pokytis</figcaption></figure>
+      <figure><img src="../img/r-58.jpg" width="720" height="720" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>Tas pats svoris, 58&nbsp;kg</figcaption></figure>
+      <figure><img src="../img/r-15.jpg" width="720" height="700" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>−15&nbsp;kg</figcaption></figure>
+      <figure><img src="../img/r-her-side.jpg" width="720" height="721" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>Klientės pokytis</figcaption></figure>
+      <figure><img src="../img/r-7.jpg" width="720" height="774" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>Klientės pokytis</figcaption></figure>
+      <figure><img src="../img/r-medal.jpg" width="720" height="700" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>Kliento pokytis</figcaption></figure>
+      <figure><img src="../img/r-abs.jpg" width="720" height="719" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>Kliento pokytis</figcaption></figure>
+      <figure><img src="../img/r-4y.jpg" width="720" height="674" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>Kliento pokytis</figcaption></figure>
+      <figure><img src="../img/r-8-2.jpg" width="720" height="581" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>−8,2&nbsp;kg</figcaption></figure>
+      <figure><img src="../img/r-lean.jpg" width="720" height="771" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>Kliento pokytis</figcaption></figure>
+      <figure><img src="../img/r-9-5.jpg" width="720" height="737" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>−9,5&nbsp;kg</figcaption></figure>
+      <figure><img src="../img/r-16.jpg" width="720" height="572" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>Klientės pokytis</figcaption></figure>
+    </div>
     <div class="bio">
       <picture><source type="image/webp" srcset="../img/arm/coach2.webp"><img src="../img/arm/coach2.jpg" width="540" height="675" alt="Lukas taiso kliento pozą prieš varžybas" loading="lazy" decoding="async"></picture>
       <div>
@@ -381,6 +432,17 @@ body.cc-on .foot { padding-bottom: 12rem; }
         <p>IFBB Pro nuo 2026 m. lapkričio, kai laimėjo Marakešo Pro Qualifier varžybas. Dvejus metus Vankuveryje dirbo sporto klubo vadovo asistentu ir treneriu. Treneriu dirba 11 metų, su juo treniravosi daugiau nei 3&nbsp;000 klientų.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec dark gift-band" id="dovana" aria-labelledby="dovana-h">
+  <div class="wrap story-row">
+    <div>
+      <h2 id="dovana-h">Kalėdoms: dovanų kuponas</h2>
+      <p class="sub">Padovanok programą arba INSANE STACK: Pre-Workout, Creatine + Fiber guminukai, Protein ir INSANE ARM DAY už 119&nbsp;€. Kuponą PDF gauni iš karto po apmokėjimo.</p>
+      <a class="btn btn-ice" href="../dovanos/" data-ev="goal" data-item="dovanos">Rinktis dovaną</a>
+    </div>
+<div class="story" id="story" role="region" aria-roledescription="istorijos" aria-label="Luko istorijos"><div class="frm on" data-cap="Lapkričio 1&nbsp;d., Marakešas: laimėjau ir gavau IFBB Pro kortelę" data-s="5"><img src="../img/reel-1.jpg" alt="" loading="lazy" decoding="async"></div><div class="frm" data-cap="Greita bicepso treniruotė: 2 pratimai po 3 ratus" data-s="0"><video muted playsinline preload="none" poster="../img/story/s2.jpg"><source src="../img/story/s2.mp4" type="video/mp4"></video></div><div class="frm" data-cap="2012 metai, 60&nbsp;kg. Nuo čia pradėjau" data-s="4.5"><img src="../img/start-2012.jpg" alt="" loading="lazy" decoding="async"></div><div class="frm" data-cap="Jei galėčiau rinktis tik vieną pratimą bicepsui" data-s="0"><video muted playsinline preload="none" poster="../img/story/s1.jpg"><source src="../img/story/s1.mp4" type="video/mp4"></video></div><div class="frm" data-cap="Su Paulina treniruojamės kartu" data-s="4.5"><img src="../img/train-together.jpg" alt="" loading="lazy" decoding="async"></div><div class="frm" data-cap="Krūtinė: lynų suvedimas iš viršaus žemyn" data-s="0"><video muted playsinline preload="none" poster="../img/story/s3.jpg"><source src="../img/story/s3.mp4" type="video/mp4"></video></div><div class="frm" data-cap="Klientus ruošiu ir varžyboms" data-s="4.5"><img src="../img/about-coaching.jpg" alt="" loading="lazy" decoding="async"></div><div class="frm" data-cap="11 metų treneriu, 3&nbsp;000+ klientų pokyčių" data-s="4.5"><img src="../img/lukas-gym.jpg" alt="" loading="lazy" decoding="async"></div><div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><p class="who"><img src="../img/avatar.jpg" alt="">insane_lukas <span>IFBB Pro</span></p><button class="pp" type="button" aria-label="Sustabdyti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg></button><button class="tap prev" type="button" aria-label="Ankstesnė"></button><button class="tap next" type="button" aria-label="Kita"></button><p class="cap" aria-live="polite">Lapkričio 1&nbsp;d., Marakešas: laimėjau ir gavau IFBB Pro kortelę</p><a class="go" href="#programos" data-ev="program" data-item="story_planai">Rinktis programą</a></div>
   </div>
 </section>
 
@@ -431,6 +493,8 @@ body.cc-on .foot { padding-bottom: 12rem; }
       <details><summary>Ar reikia sporto salės?</summary><p>Taip, abi programos sudarytos sporto salei. Sėdmenų programoje yra namų treniruotė dienoms, kai į salę nueiti negali.</p></details>
       <details><summary>Ką daryti, jei salėje nėra kurio nors aparato?</summary><p>Prie kiekvieno pratimo parašyta, kuo jį pakeisti.</p></details>
       <details><summary>Kuo skiriasi programa ir narystė su Luku?</summary><p>Programa yra paruoštas planas, pagal kurį treniruojiesi pats. Narystėje Lukas sudaro planą ir mitybą tau, kas savaitę peržiūri progresą ir atsako į klausimus.</p></details>
+      <details><summary>O jei programa netiks?</summary><p>Per 14 dienų nuo pirkimo parašyk @insane_lukas arba lukas@insanecoaching.com ir grąžinsiu pinigus.</p></details>
+      <details><summary>Ar galiu padovanoti programą?</summary><p>Taip. <a href="../dovanos/">Dovanų puslapyje</a> apmoki ir iš karto gauni kuponą PDF su kodu.</p></details>
       <details><summary>Kur užduoti klausimą prieš perkant?</summary><p>Parašyk „Instagram“ žinute @insane_lukas arba @paulina.smag.</p></details>
     </div>
   </div>
@@ -441,8 +505,8 @@ body.cc-on .foot { padding-bottom: 12rem; }
     <h2 id="fin-h"><span data-anypromo>Kalėdinės kainos baigiasi</span><span data-nopromo hidden>Pradėk šiandien</span></h2>
     <p class="sub" data-anypromo><span data-promo="s">Sėdmenų programa už 45&nbsp;€ galioja iki gruodžio 20&nbsp;d. </span><span data-promo="a">INSANE ARM DAY už 15&nbsp;€ galioja iki gruodžio 23&nbsp;d.</span></p>
     <div class="row">
-      <a class="btn btn-ice" href="../sedmenys/" data-ev="program" data-item="final_sedmenys">Sėdmenų programa <span data-price="s" data-after="95">45</span>&nbsp;€</a>
-      <a class="btn btn-ice" href="../arm-day/" data-ev="program" data-item="final_arm">INSANE ARM DAY <span data-price="a" data-after="55">15</span>&nbsp;€</a>
+      <a class="btn btn-ice" href="../sedmenys/" data-ev="program" data-item="final_sedmenys">Sėdmenų programa&nbsp;·&nbsp;<span data-price="s" data-after="95">45</span>&nbsp;€</a>
+      <a class="btn btn-ice" href="../arm-day/" data-ev="program" data-item="final_arm">INSANE ARM DAY&nbsp;·&nbsp;<span data-price="a" data-after="29">15</span>&nbsp;€</a>
     </div>
     <p class="ask">Klausimų? Parašyk „Instagram“ žinute <a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a> arba <a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a>.</p>
   </div>
@@ -612,6 +676,59 @@ body.cc-on .foot { padding-bottom: 12rem; }
       .catch(function () { say("Nepavyko išsiųsti. Patikrink ryšį ir pabandyk dar kartą arba parašyk lukas@insanecoaching.com."); })
       .then(function () { clearTimeout(timer); busy = false; btn.disabled = false; btn.textContent = label; });
   });
+})();
+(function () {
+  /* Istorijos: keičiasi pačios, kai matosi ekrane. Paspaudimas kairėje grįžta, dešinėje eina toliau. */
+  var root = document.getElementById("story");
+  if (!root) return;
+  var fr = [].slice.call(root.querySelectorAll(".frm")), bars = [].slice.call(root.querySelectorAll(".bars b")),
+      cap = root.querySelector(".cap"), pp = root.querySelector(".pp"), i = 0, t0 = 0, dur = 4500, raf = 0,
+      visible = false, paused = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, elapsed = 0;
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg>';
+  function setPP() { pp.innerHTML = paused ? PLAY : PAUSE; pp.setAttribute("aria-label", paused ? "Leisti" : "Sustabdyti"); }
+  function vid() { return fr[i].querySelector("video"); }
+  function show(n) {
+    var v = vid(); if (v) { v.pause(); }
+    i = (n + fr.length) % fr.length; elapsed = 0;
+    fr.forEach(function (f, k) { f.classList.toggle("on", k === i); });
+    bars.forEach(function (b, k) { b.style.width = k < i ? "100%" : "0"; });
+    cap.innerHTML = fr[i].getAttribute("data-cap");
+    v = vid();
+    dur = (parseFloat(fr[i].getAttribute("data-s")) || 8) * 1000;
+    if (v) {
+      if (v.preload === "none") { v.preload = "auto"; v.load(); }
+      v.currentTime = 0;
+      v.onloadedmetadata = function () { if (v.duration) dur = Math.min(v.duration, 9) * 1000; };
+      if (v.duration) dur = Math.min(v.duration, 9) * 1000;
+      if (!paused && visible) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    t0 = performance.now();
+    var nx = fr[(i + 1) % fr.length].querySelector("video"); if (nx && nx.preload === "none") { nx.preload = "auto"; nx.load(); }
+  }
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (paused || !visible) { t0 = now - elapsed; return; }
+    elapsed = now - t0;
+    bars[i].style.width = Math.min(100, elapsed / dur * 100) + "%";
+    if (elapsed >= dur) show(i + 1);
+  }
+  function play(on) {
+    var v = vid();
+    if (v) { if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+  }
+  root.querySelector(".next").addEventListener("click", function () { show(i + 1); });
+  root.querySelector(".prev").addEventListener("click", function () { show(i - 1); });
+  pp.addEventListener("click", function () { paused = !paused; setPP(); play(!paused && visible); });
+  var hold = null, swallow = false;
+  root.addEventListener("pointerdown", function (e) { if (e.target.closest(".go, .pp")) return; hold = setTimeout(function () { hold = "held"; paused = true; play(false); }, 280); });
+  function release() { if (hold === "held") { paused = false; play(visible); swallow = true; } else clearTimeout(hold); hold = null; }
+  root.addEventListener("pointerup", release); root.addEventListener("pointercancel", release);
+  root.addEventListener("click", function (e) { if (swallow) { swallow = false; e.stopPropagation(); } }, true);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; play(visible && !paused); }, { threshold: .35 }).observe(root);
+  } else visible = true;
+  document.addEventListener("visibilitychange", function () { if (document.hidden) play(false); else play(visible && !paused); });
+  setPP(); show(0); raf = requestAnimationFrame(loop);
 })();
 </script>
 </body>
