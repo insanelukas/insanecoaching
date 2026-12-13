@@ -188,6 +188,7 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .save { font-weight: 600; }
 .pricebox .btn { width: 100%; margin-top: .4rem; }
 .pricebox small { font-size: .88rem; line-height: 1.5; color: #4A2A40; }
+.pricebox small a { color: inherit; font-weight: 700; }
 .market { margin-top: 1.9rem; font-size: .97rem; max-width: 40rem; }
 .strip { list-style: none; margin: 1.9rem calc(var(--gut-r) * -1) 0 calc(var(--gut-l) * -1); padding: 0 var(--gut-r) .5rem var(--gut-l); display: grid; grid-auto-flow: column; grid-auto-columns: min(58vw, 14.5rem); gap: .7rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .strip::-webkit-scrollbar { display: none; }
@@ -523,7 +524,9 @@ SEDMENYS_HTML = r"""<!doctype html>
         <p class="price"><span><span class="p-now">45</span>&nbsp;€</span> <s class="promo"><span class="vh">vietoj </span>95&nbsp;€</s></p>
         <p class="save promo">50&nbsp;€ pigiau nei nuo gruodžio 21&nbsp;d.</p>
         <a class="btn btn-hot" href="@@BUY@@" data-ev="buy" data-pos="kaina"><span>Gauti programą už <span class="p-now">45</span>&nbsp;€</span></a>
-        <small>Vienkartinis mokėjimas kortele, jokios prenumeratos. Prieiga visam laikui.</small>
+        <small>Vienkartinis mokėjimas kortele, „Apple Pay“ arba „Google Pay“, jokios prenumeratos. Prieiga visam laikui.</small>
+        <small><b>14 dienų garantija:</b> jei programa netiks, per 14 dienų parašyk ir grąžinsime pinigus.</small>
+        <small>Nori padovanoti? <a href="../dovanos/#sedmenys">Dovanų kuponas</a></small>
       </div>
     </div>
     <p class="market">Palyginimui: Lietuvoje sėdmenų planai PDF formatu kainuoja nuo 45 iki 100&nbsp;€. Čia gauni programėlę, video su paaiškinimais ir tris bonusus.</p>
@@ -693,3 +696,8 @@ if __name__ == "__main__":
     _m = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_m)
     _m.build(c)
+    # /dovanos/ ir /dovanos/kuponas/ surenka tools/build_gifts.py
+    _spec = importlib.util.spec_from_file_location("gifts_build", os.path.join(ROOT, "tools", "build_gifts.py"))
+    _g = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_g)
+    _g.build()

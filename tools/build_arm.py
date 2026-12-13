@@ -17,7 +17,7 @@ BUY = APP + "/workout-plans/45a1b605-496e-4533-abe4-c9f24309f659?utm_source=insa
 SITE = "https://insanecoaching.com/arm-day/"
 IOS = "https://apps.apple.com/app/id6756788962"
 ANDROID = "https://play.google.com/store/apps/details?id=com.insanepersona.coachpro"
-PROMO, REGULAR, END = 15, 55, "2026-12-23T23:59:59+02:00"
+PROMO, REGULAR, END = 15, 29, "2026-12-23T23:59:59+02:00"
 
 LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
 LATIN_EXT = "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
@@ -142,8 +142,10 @@ FAQ = [
     ("Ko reikės salėje?", "Trosų bloko, grifo (tinka ir EZ), hantelių, suolo ir lygiagrečių. Prie kiekvieno pratimo parašyta, kuo jį pakeisti, jei aparatas užimtas."),
     ("Ar tinka merginoms?", "Taip. Pratimai tie patys, svorius rinkiesi pagal save."),
     ("Kiek trunka treniruotė?", "Apie 50–60 minučių kartu su presu pradžioje."),
-    ("Kaip gausiu programą?", "Paspaudęs mygtuką susikuri paskyrą ir apmoki kortele. Programa iš karto atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android), prisijungi tuo pačiu el. paštu."),
+    ("Kaip gausiu programą?", "Paspaudęs mygtuką susikuri paskyrą (el. paštas ir slaptažodis) ir apmoki kortele, „Apple Pay“ arba „Google Pay“. Tada atsisiunti „Insane Coaching PRO“ (iPhone ir Android), prisijungi tuo pačiu el. paštu ir slaptažodžiu, ir programa jau būna tavo planuose."),
     ("Ar mokėsiu kas mėnesį?", "Ne. Mokėjimas vienkartinis, prieiga visam laikui."),
+    ("O jei programa netiks?", "Per 14 dienų nuo pirkimo parašyk @insane_lukas arba lukas@insanecoaching.com ir grąžinsiu pinigus."),
+    ("Ar galiu padovanoti?", "Taip. Dovanų puslapyje apmoki ir iš karto gauni kuponą PDF su kodu. Yra ir INSANE STACK rinkinys su papildais."),
 ]
 
 
@@ -339,6 +341,8 @@ h1 sup { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; vertical-align: t
 .foot .links a, .foot .links button { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 body.cc-on .foot { padding-bottom: 12rem; }
 /* lipni juosta */
+.price .guar { margin: .4rem 0 0; font-size: .88rem; opacity: .85; }
+.price .guar a { color: inherit; font-weight: 700; }
 .stick { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .55rem max(14px, env(safe-area-inset-right, 0px)) calc(.55rem + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); background: rgba(16, 25, 34, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; transition: transform .25s ease; }
 .stick.off { transform: translateY(115%); }
 .stick b { display: block; font: 800 1.7rem/1 var(--cond); }
@@ -420,7 +424,7 @@ body.cc-on .stick { display: none; }
 
 SCRIPT = r"""
 (function () {
-  /* Kalėdinė kaina 15 € galioja iki 2026-12-23 23:59 Lietuvos laiku, po to puslapis pats rodo 55 €. */
+  /* Kalėdinė kaina 15 € galioja iki 2026-12-23 23:59 Lietuvos laiku, po to puslapis pats rodo 29 €. */
   var ITEM = "insane_arm_day", END = new Date("@@END@@").getTime(), PROMO = @@PROMO@@, REGULAR = @@REGULAR@@;
   var after = Date.now() > END, VALUE = after ? REGULAR : PROMO;
   if (after) {
@@ -643,11 +647,11 @@ HTML = r"""<!doctype html>
 <section class="sec" aria-labelledby="kas-h">
   <div class="wrap">
     <h2 id="kas-h">Viena diena. Rankos, kurios matosi.</h2>
-    <p class="lead-in">Ne dar vienas pilnas planas. Tai viena stipri treniruotė, kurią įsidedi į savo savaitę ir darai 8 savaites: pirmas 4 LVL 1, kitas 4 LVL 2.</p>
+    <p class="lead-in">Ne dar vienas pilnas planas. Tai viena stipri treniruotė, kurią įsidedi į savo savaitę ir darai 6 savaites: 1–3 savaitę LVL 1, 4–5 savaitę LVL 2, o 6-a savaitė lengvesnė, kad kūnas atsigautų ir augtų.</p>
     <div class="stats">
       <div><b>1×</b><span>per savaitę prie tavo plano</span></div>
       <div><b>~55</b><span>minučių su presu pradžioje</span></div>
-      <div><b>2</b><span>lygiai po 4 savaites</span></div>
+      <div><b>6</b><span>savaitės: 2 lygiai ir lengvesnė savaitė</span></div>
       <div><b>3</b><span>bicepso ir tricepso supersetai</span></div>
     </div>
   </div>
@@ -678,8 +682,8 @@ HTML = r"""<!doctype html>
     <h2 id="plan-h">Visa treniruotė</h2>
     <p class="lead-in">Daroma iš eilės, nuo preso iki finišo. Sunkiuose pratimuose kas savaitę +2,5 kg arba +1 kartojimas.</p>
     <div class="plan-tabs" role="group" aria-label="Lygis">
-      <button type="button" data-lvl="1" aria-pressed="true">LVL 1<small>1–4 sav.</small></button>
-      <button type="button" data-lvl="2" aria-pressed="false">LVL 2<small>5–8 sav.</small></button>
+      <button type="button" data-lvl="1" aria-pressed="true">LVL 1<small>1–3 sav.</small></button>
+      <button type="button" data-lvl="2" aria-pressed="false">LVL 2<small>4–6 sav.</small></button>
     </div>
 @@PANELS@@
   </div>
@@ -732,10 +736,13 @@ HTML = r"""<!doctype html>
     <h2 id="kaina-h">Ką gauni</h2>
     <div class="offer-grid">
       <ul class="incl">
-        <li><b>2 lygiai:</b> LVL 1 (1–4 sav.) ir LVL 2 (5–8 sav.)</li>
+        <li><b>6 savaičių kelias:</b> LVL 1 (1–3 sav.), LVL 2 (4–5 sav.) ir lengvesnė 6-a savaitė</li>
         <li><b>Video prie kiekvieno pratimo</b> su Luko technika</li>
         <li><b>Prie sunkių pratimų:</b> apšilimo serijos, technika, dažnos klaidos ir kuo pakeisti aparatą</li>
         <li><b>Presas apšilimui</b> kiekvienos treniruotės pradžioje</li>
+        <li><b>Bonusas INSANE ABS:</b> 12 min. preso treniruotė, 3 ratai</li>
+        <li><b>Bonusas 10 min. pump finišas:</b> kai turi mažai laiko arba nori dar daugiau pump</li>
+        <li><b>Prieš ir po:</b> pradžioje ir po 6 savaičių pasimatuok rankos apimtį ir nusifotografuok</li>
         <li><b>Progresija:</b> kada didinti svorį ir kartojimus</li>
         <li><b>Viskas programėlėje</b> „Insane Coaching PRO“: žymi svorius ir kartojimus</li>
       </ul>
@@ -746,6 +753,8 @@ HTML = r"""<!doctype html>
         @@BUY_PRICE@@
         <small>Vienkartinis mokėjimas kortele, prieiga visam laikui. Prieš apmokant susikursi paskyrą, ja prisijungsi programėlėje.</small>
         <div class="stores"><a href="@@IOS@@" target="_blank" rel="noopener">App Store</a><a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></div>
+        <p class="guar"><b>14 dienų garantija.</b> Jei programa netiks, per 14 dienų parašyk ir grąžinsiu pinigus.</p>
+        <p class="guar">Dovana kam nors? <a href="../dovanos/#arm">Dovanų kuponas</a> arba <a href="../dovanos/#stack">INSANE STACK</a> su papildais.</p>
       </div>
     </div>
   </div>
@@ -766,7 +775,7 @@ HTML = r"""<!doctype html>
   <div class="wrap">
     <p class="mono">Insane mode · on</p>
     <h2 id="last-h">Rankos neauga savaime</h2>
-    <p>Viena treniruotė per savaitę, 8 savaitės, du lygiai. Pradėk šią savaitę.</p>
+    <p>Viena treniruotė per savaitę, 6 savaitės, du lygiai ir presas. Pradėk šią savaitę.</p>
     @@BUY_LAST@@
   </div>
 </section>
