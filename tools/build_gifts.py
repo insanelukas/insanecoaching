@@ -25,7 +25,7 @@ S = _load("story_build", "story.py")
 A, _b = P.A, P._b
 
 CDN = "https://cdn.shopify.com/s/files/1/0442/3093/4694/files/"
-STACK_PRICE = 119
+STACK_PRICE = 109
 # (pavadinimas, kas tai, kaina parduotuvėje, nuotrauka)
 STACK = [("Insane Labs Pre-Workout", "550&nbsp;g, citrinų skonis", 49.90, CDN + "protein1_1.jpg?v=1787306933&width=600"),
          ("Creatine + Fiber guminukai", "Rūgščių obuolių arba sultingo arbūzo skonis", 34.50, CDN + "Gemini_Generated_Image_7ztiug7ztiug7zti.jpg?v=1795332569&width=600"),
@@ -33,7 +33,7 @@ STACK = [("Insane Labs Pre-Workout", "550&nbsp;g, citrinų skonis", 49.90, CDN +
 
 # raktas: (pavadinimas, akcijos raktas PROMOS, Stripe nuoroda)
 GIFTS = {
-    "stack": ("INSANE STACK", None, "https://buy.stripe.com/8x2eVd5vu7lZ65b6Rw9R61b"),
+    "stack": ("INSANE STACK", None, "https://buy.stripe.com/9B6eVde20fSvfFLb7M9R61e"),
     "sedmenys": ("Paulinos sėdmenų programa", "s", "https://buy.stripe.com/14A7sL0baaybeBH3Fk9R61c"),
     "arm": ("INSANE ARM DAY", "a", "https://buy.stripe.com/00waEXf649u779fgs69R61d"),
 }
@@ -81,13 +81,14 @@ GIFT_CSS = r"""
 """
 
 STEPS = [("Apmokėk dovaną", "Kortele, „Apple Pay“ arba „Google Pay“ per „Stripe“. Sąskaitą gausi el. paštu."),
-         ("Gauk kuponą", "Po apmokėjimo iš karto atsidaro kuponas su kodu. Įrašyk vardą ir palinkėjimą, išsaugok PDF arba atsispausdink."),
+         ("Gauk kuponą", "Po apmokėjimo iš karto atsidaro kuponas su kodu, o nuoroda į jį ateina ir el. paštu. Įrašyk vardą ir palinkėjimą, išsaugok PDF arba atsispausdink."),
          ("Gavėjas pradeda", "Atsisiunčia „Insane Coaching PRO“, susikuria paskyrą ir atsiunčia kodą. Programą įjungiame tą pačią arba kitą dieną.")]
 
 GIFT_FAQ = [
     ("Kada atkeliaus INSANE STACK?", "Rinkinį siunčiame Lietuvoje jūsų nurodytu adresu. Kad spėtų iki Kalėdų, užsakyk iki gruodžio 20&nbsp;d. Kuponą su programa gauni iš karto po apmokėjimo, tad jį gali įteikti ir anksčiau."),
     ("Kaip gavėjas gaus programą?", "Atsisiunčia programėlę „Insane Coaching PRO“, susikuria paskyrą ir atsiunčia kupono kodą bei paskyros el. paštą „Instagram“ žinute @insane_lukas arba į lukas@insanecoaching.com. Programą priskiriame jo paskyrai, ir ji atsiranda programėlėje."),
     ("Ar galiu dovanoti, jei nežinau gavėjo el. pašto?", "Taip. Kuponas nepririštas prie el. pašto, gavėjas kodą panaudos su savo paskyra."),
+    ("Ar kuponą gausiu el. paštu?", "Taip. Kuponas atsidaro iš karto po apmokėjimo, o el. laiške su sąskaita yra nuoroda į jį. Atsidaręs nuorodą įrašyk sąskaitos numerį ir atsisiųsk kuponą PDF."),
     ("Iki kada galioja kuponas?", "12 mėnesių nuo apmokėjimo."),
     ("O jei programa netiks?", "Per 14 dienų nuo programos įjungimo parašyk mums ir grąžinsime pinigus už programą. Papildams galioja įprastos grąžinimo sąlygos, jei pakuotė neatidaryta."),
 ]
@@ -110,6 +111,7 @@ def page():
           <p class="sum"><b>%d&nbsp;€</b> <s><span class="vh">atskirai </span>%s&nbsp;€</s><small>Atskirai kainuotų %s&nbsp;€. Siuntimas Lietuvoje nemokamas. Baltymų ir guminukų skonį pasirinksi apmokėjimo metu.</small></p>
           <a class="btn btn-ink" href="%s" data-ev="gift" data-item="stack">Dovanoti INSANE STACK</a>
           <p class="note">Užsakyk iki gruodžio 20&nbsp;d., kad spėtų iki Kalėdų.</p>
+          <a class="more" href="kuponas/?d=stack">Peržiūrėti kuponą</a>
         </div>
       </article>''' % (stack_ph, stack_rows, STACK_PRICE, ("%.2f" % value).replace(".", ","), ("%.2f" % value).replace(".", ","), GIFTS["stack"][2])
     sed = '''      <article class="gift" id="sedmenys" aria-labelledby="sed-h" data-promo="s">
@@ -120,18 +122,18 @@ def page():
           <p class="note">8 savaitės, 2 treniruotės per savaitę, video prie kiekvieno pratimo ir 3 bonusai.</p>
           <p class="sum"><b>%d&nbsp;€</b> <s><span class="vh">įprasta kaina </span>%d&nbsp;€</s><small>Dovanų kaina iki %s</small></p>
           <a class="btn btn-ink" href="%s" data-ev="gift" data-item="sedmenys">Dovanoti programą</a>
-          <a class="more" href="../sedmenys/">Kas programoje</a>
+          <a class="more" href="kuponas/?d=sedmenys">Peržiūrėti kuponą</a>
         </div>
       </article>''' % (s[0], s[1], s[3], GIFTS["sedmenys"][2])
     arm = '''      <article class="gift" id="arm" aria-labelledby="arm-h" data-promo="a">
-        <div class="ph one"><video autoplay muted loop playsinline preload="metadata" poster="../img/arm/hero-poster.jpg" width="720" height="900"><source src="../img/arm/hero.mp4" type="video/mp4"></video></div>
+        <div class="ph one"><video autoplay muted loop playsinline preload="metadata" poster="../img/story/s2.jpg" width="720" height="1280"><source src="../img/story/s2.mp4" type="video/mp4"></video></div>
         <div class="bd">
           <p class="gtag">Jam (ar jai)</p>
           <h3 id="arm-h">INSANE ARM DAY</h3>
           <p class="note">6 savaičių rankų programa su dviem lygiais, presu ir 10 min. pump finišu.</p>
           <p class="sum"><b>%d&nbsp;€</b> <s><span class="vh">įprasta kaina </span>%d&nbsp;€</s><small>Dovanų kaina iki %s</small></p>
           <a class="btn btn-ink" href="%s" data-ev="gift" data-item="arm">Dovanoti programą</a>
-          <a class="more" href="../arm-day/">Kas programoje</a>
+          <a class="more" href="kuponas/?d=arm">Peržiūrėti kuponą</a>
         </div>
       </article>''' % (a[0], a[1], a[3], GIFTS["arm"][2])
     steps = "\n".join("      <li><h3>%s</h3><p>%s</p></li>" % x for x in STEPS)
@@ -358,7 +360,8 @@ input:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px s
   </section>
   <aside class="panel" aria-labelledby="p-h">
     <p class="ok" id="paid" hidden>Ačiū, apmokėjimas gautas. Sąskaitą ir kvitą atsiuntėme el. paštu. Kuponą su šiuo kodu gali atsidaryti bet kada iš šios nuorodos: išsaugok ją.</p>
-    <p class="demo" id="demo" hidden>Tai kupono pavyzdys. Tikras kodas atsiranda po apmokėjimo. <a href="../">Rinktis dovaną</a></p>
+    <p class="demo" id="demo" hidden>Tai kupono pavyzdys. Jei jau nupirkai dovaną, įrašyk sąskaitos numerį iš laiško ir kuponas bus su tavo kodu. Dar neturi? <a href="../">Rinktis dovaną</a></p>
+    <label id="inv-l" hidden>Sąskaitos numeris iš laiško<input id="f-inv" maxlength="30" autocomplete="off" placeholder="Pvz., A1B2C3D4-0001"></label>
     <h2 id="p-h">Kam dovana?</h2>
     <label>Kam dovanoji<input id="f-to" maxlength="40" autocomplete="off" placeholder="Pvz., Tomui"></label>
     <label>Kas dovanoja<input id="f-from" maxlength="40" autocomplete="off" placeholder="Pvz., Rūta"></label>
@@ -383,18 +386,20 @@ input:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px s
   var $ = function (id) { return document.getElementById(id); };
   $("c-title").textContent = D[key].t; $("c-what").textContent = D[key].w;
   $("c-code").textContent = real ? "IC-" + s.slice(-8).toUpperCase() : "IC-PAVYZDYS";
-  $(real ? "paid" : "demo").hidden = false;
+  $(real ? "paid" : "demo").hidden = false; $("inv-l").hidden = real;
+  function inv() { var v = $("f-inv").value.toUpperCase().replace(/[^A-Z0-9-]/g, ""); if (!real) $("c-code").textContent = v ? "IC-" + v : "IC-PAVYZDYS"; return v; }
+  $("f-inv").addEventListener("input", function () { inv(); draw(); });
   $("stack-note").hidden = key !== "stack";
-  var store = "ic-gift-" + (real ? s.slice(-8) : "demo");
+  var store = "ic-gift-" + (real ? s.slice(-8) : "inv-" + key);
   function load() { try { return JSON.parse(localStorage.getItem(store)) || {}; } catch (e) { return {}; } }
   function save(v) { try { localStorage.setItem(store, JSON.stringify(v)); } catch (e) {} }
-  var v = load(); $("f-to").value = v.to || ""; $("f-from").value = v.from || ""; $("f-msg").value = v.msg || "";
+  var v = load(); if (v.inv) $("f-inv").value = v.inv; inv(); $("f-to").value = v.to || ""; $("f-from").value = v.from || ""; $("f-msg").value = v.msg || "";
   function draw() {
     var to = $("f-to").value.trim(), fr = $("f-from").value.trim(), m = $("f-msg").value.trim();
     $("c-kind").textContent = to ? "Dovana " + to : "Dovana tau";
     $("c-who").hidden = !fr; $("c-who").textContent = fr ? "Dovanoja: " + fr : "";
     $("c-msg").hidden = !m; $("c-msg").textContent = m ? "„" + m + "“" : "";
-    save({ to: to, from: fr, msg: m });
+    save({ to: to, from: fr, msg: m, inv: $("f-inv").value });
   }
   ["f-to", "f-from", "f-msg"].forEach(function (id) { $(id).addEventListener("input", draw); });
   draw();

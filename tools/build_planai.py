@@ -175,7 +175,7 @@ h3 { font: 800 1.65rem/1 var(--display); text-transform: uppercase; }
 .light { background: radial-gradient(60rem 22rem at 50% 0, rgba(127, 196, 238, .18), transparent 70%), var(--frost); }
 .shop { margin-top: 2.4rem; display: grid; gap: 1.3rem; }
 @media (min-width: 46rem) { .shop { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 70rem) { .shop { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 86rem) { .shop { grid-template-columns: repeat(4, 1fr); } }
 .prod { position: relative; display: grid; grid-template-rows: auto 1fr; background: #fff; border-radius: var(--r); overflow: hidden; scroll-margin-top: 1.2rem;
   box-shadow: 0 0 0 1px var(--line), 0 20px 50px rgba(11, 22, 34, .08); transition: box-shadow .25s, transform .25s; }
 .prod::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s;
@@ -322,6 +322,32 @@ EXTRA_CSS = r"""
 .story-row { display: grid; gap: 2.4rem; align-items: center; }
 @media (min-width: 860px) { .story-row { grid-template-columns: 1fr 1fr; } }
 .gift-band .btn { margin-top: 1.2rem; }
+.gift-prod .media img { object-fit: contain; background: #0B1A28; padding: 6%; }
+.app-grid { display: grid; gap: 2.6rem; align-items: center; }
+@media (min-width: 860px) { .app-grid { grid-template-columns: 1.1fr 1fr; } }
+.app-pts { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .8rem; }
+.app-pts li { padding-left: 1.6rem; position: relative; color: var(--on-dark-2); }
+.app-pts li::before { content: ""; position: absolute; left: 0; top: .45rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--ice); }
+.app-pts b { color: #fff; }
+.app-pts a { color: var(--ice); }
+.phone { margin: 0 auto; width: min(100%, 20rem); }
+.phone .scr { border-radius: 2.4rem; padding: 1.6rem 1.2rem 1.4rem; background: #F4F7FA; color: #0B1622; box-shadow: 0 0 0 9px #0F1B27, 0 0 0 10px rgba(191, 230, 255, .3), 0 40px 90px rgba(0, 0, 0, .5); }
+.phone p { margin: 0; }
+.ph-top { font-size: .72rem; font-weight: 700; color: #47596B; letter-spacing: .04em; }
+.ph-ex { font: 800 1.55rem/1 var(--display); text-transform: uppercase; margin-top: .4rem !important; }
+.ph-meta { font-size: .8rem; color: #47596B; margin-top: .3rem !important; }
+.ph-last { margin-top: .9rem !important; padding: .55rem .7rem; border-radius: 12px; background: #E3EEF6; font-size: .82rem; }
+.ph-sets { width: 100%; border-collapse: collapse; margin-top: .7rem; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.ph-sets th { font-size: .68rem; color: #47596B; text-align: left; padding: .3rem .4rem; }
+.ph-sets td { padding: .5rem .4rem; border-top: 1px solid #D2DCE5; }
+.ph-sets tr.ok td:last-child { color: #1A7F45; font-weight: 700; }
+.ph-sets tr.now td { background: #fff; font-weight: 700; }
+.ph-pr { margin-top: .7rem !important; font-size: .8rem; font-weight: 700; color: #1A7F45; }
+.ph-hist { display: flex; align-items: end; gap: 6px; height: 3.6rem; margin-top: .9rem; }
+.ph-hist i { flex: 1; height: var(--h); border-radius: 4px; background: #B9CCDC; }
+.ph-hist i.cur { background: #0B1622; }
+.ph-cap { font-size: .7rem; color: #47596B; margin-top: .35rem !important; }
+.phone figcaption { text-align: center; font-size: .8rem; color: var(--on-dark-2); margin-top: 1.4rem; }
 """
 
 SCRIPT = r"""(function () {
@@ -455,7 +481,7 @@ HTML = r"""<!DOCTYPE html>
 <section class="hero" id="top" aria-labelledby="top-h">
   <div class="wrap hero-grid">
     <div>
-      <h1 id="top-h">IFBB Pro planai<span>tavo telefone</span></h1>
+      <h1 id="top-h">INSANE planai<span>tavo telefone</span></h1>
       <p class="lead">Paulinos sėdmenų programa, Luko rankų diena arba asmeninis planas su mityba ir savaitine priežiūra. Prie kiekvieno pratimo yra video, viskas programėlėje.</p>
       <nav class="goal" aria-label="Pasirink tikslą">
         <p>Ko nori?</p>
@@ -505,7 +531,7 @@ HTML = r"""<!DOCTYPE html>
         </div>
       </article>
       <article class="prod" id="arm" aria-labelledby="arm-h">
-        <a class="media" href="../arm-day/" tabindex="-1" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="../img/arm/hero-poster.jpg" width="720" height="900" style="--y: 30%"><source src="../img/arm/hero.mp4" type="video/mp4"></video><span class="timer" data-promo="a">Kalėdinė kaina, liko <i data-left="a">kelios dienos</i></span></a>
+        <a class="media" href="../arm-day/" tabindex="-1" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="../img/story/s2.jpg" width="720" height="1280" style="--y: 35%"><source src="../img/story/s2.mp4" type="video/mp4"></video><span class="timer" data-promo="a">Kalėdinė kaina, liko <i data-left="a">kelios dienos</i></span></a>
         <div class="body">
           <h3 id="arm-h">INSANE ARM DAY</h3>
           <p class="for">Vyrams ir merginoms, kurie jau sportuoja salėje ir nori didesnių rankų. Pridedi prie savo savaitės plano.</p>
@@ -518,6 +544,23 @@ HTML = r"""<!DOCTYPE html>
           <p class="pr"><b><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</b> <s data-promo="a"><span class="vh">kaina po akcijos </span>@@A_REG@@&nbsp;€</s><small data-promo="a">Kalėdinė kaina iki @@A_END@@ Nuo @@A_NEXT@@ kaina @@A_REG@@&nbsp;€.</small></p>
           <a class="btn btn-ink" href="../arm-day/" data-ev="program" data-item="insane_arm_day">Žiūrėti programą</a>
           <p class="guar-s">14 dienų pinigų grąžinimo garantija · <a href="../dovanos/#arm">Dovanoti</a></p>
+        </div>
+      </article>
+      <article class="prod gift-prod" id="stack" aria-labelledby="stack-h">
+        <a class="media" href="../dovanos/kuponas/?d=stack" tabindex="-1" aria-hidden="true"><img src="../img/dovanos/kuponas-stack.jpg" width="1200" height="846" alt="" loading="lazy" decoding="async" style="--y: 50%"><span class="timer">Dovana · kuponas PDF iš karto</span></a>
+        <div class="body">
+          <h3 id="stack-h">INSANE STACK dovana</h3>
+          <p class="for">Kalėdinė dovana sportuojančiam: papildai ir Luko rankų programa vienoje dėžėje.</p>
+          <ul class="specs"><li>4 produktai</li><li>Siuntimas LT nemokamas</li></ul>
+          <ul class="inside">
+            <li>Insane Labs Pre-Workout 550&nbsp;g ir Protein 448&nbsp;g</li>
+            <li>Creatine + Fiber guminukai</li>
+            <li>INSANE ARM DAY programa programėlėje</li>
+            <li>Dovanų kuponas PDF: iš karto po apmokėjimo ir el. paštu</li>
+          </ul>
+          <p class="pr"><b>109&nbsp;€</b> <s><span class="vh">atskirai </span>134,30&nbsp;€</s><small>Užsakyk iki gruodžio 20&nbsp;d., kad spėtų iki Kalėdų.</small></p>
+          <a class="btn btn-ink" href="https://buy.stripe.com/9B6eVde20fSvfFLb7M9R61e" data-ev="gift" data-item="stack">Pirkti dovaną</a>
+          <p class="guar-s"><a href="../dovanos/kuponas/?d=stack">Peržiūrėti kuponą</a> · <a href="../dovanos/">Visos dovanos</a></p>
         </div>
       </article>
       <article class="prod" id="ppl" aria-labelledby="ppl-h">
@@ -539,7 +582,43 @@ HTML = r"""<!DOCTYPE html>
       </article>
     </div>
 
-    <h2 class="steps-h" id="kaip-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Kaip tai veikia</h2>
+  </div>
+</section>
+
+<section class="sec dark" id="app" aria-labelledby="app-h">
+  <div class="wrap app-grid">
+    <div>
+      <h2 id="app-h">Viskas INSANE programėlėje</h2>
+      <p class="sub">Programa gyvena programėlėje „Insane Coaching PRO“, ne PDF faile. Salėje atsidarai telefoną ir žinai, ką daryti, su kokiu svoriu ir kiek kartų.</p>
+      <ul class="app-pts">
+        <li><b>Žymi kiekvieną seriją.</b> Įrašai svorį ir kartojimus, programėlė viską išsaugo.</li>
+        <li><b>Matai istoriją.</b> Prie pratimo rodoma, su kiek darei praeitą savaitę.</li>
+        <li><b>Įveiki save.</b> Kas savaitę bandai +2,5&nbsp;kg arba +1 kartojimą, ir matai, kaip auga jėga.</li>
+        <li><b>Video prie kiekvieno pratimo.</b> Technika, dažnos klaidos ir kuo pakeisti, jei aparatas užimtas.</li>
+        <li><b>Supersetai, giant setai ir dropsetai</b> sudėti eilės tvarka, nereikia nieko skaičiuoti.</li>
+        <li><b>iPhone ir Android.</b> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> · <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></li>
+      </ul>
+    </div>
+    <figure class="phone" aria-label="Svorių žymėjimo pavyzdys programėlėje">
+      <div class="scr">
+        <p class="ph-top">LVL 1 · INSANE ARM DAY</p>
+        <p class="ph-ex">Barbell standing biceps curl</p>
+        <p class="ph-meta">4 × 6–8 · poilsis 2 min.</p>
+        <p class="ph-last">Praeitą savaitę: <b>40 kg × 8, 8, 7, 7</b></p>
+        <table class="ph-sets"><thead><tr><th>Serija</th><th>kg</th><th>Kart.</th><th></th></tr></thead>
+          <tbody><tr class="ok"><td>1</td><td>42,5</td><td>8</td><td>✓</td></tr><tr class="ok"><td>2</td><td>42,5</td><td>8</td><td>✓</td></tr><tr class="now"><td>3</td><td>42,5</td><td>7</td><td></td></tr><tr><td>4</td><td>–</td><td>–</td><td></td></tr></tbody></table>
+        <p class="ph-pr">+2,5 kg nuo praeitos savaitės</p>
+        <div class="ph-hist" aria-hidden="true"><i style="--h: 55%"></i><i style="--h: 62%"></i><i style="--h: 70%"></i><i style="--h: 78%"></i><i style="--h: 88%"></i><i class="cur" style="--h: 96%"></i></div>
+        <p class="ph-cap">Svorio istorija, 6 savaitės</p>
+      </div>
+      <figcaption>Supaprastintas vaizdas, kaip žymimi svoriai</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec light" aria-labelledby="kaip-h">
+  <div class="wrap">
+    <h2 class="steps-h" id="kaip-h">Kaip tai veikia</h2>
     <ol class="steps" aria-labelledby="kaip-h">
       <li><h3>Susikurk paskyrą</h3><p>Programos puslapyje paspausk pirkimo mygtuką. Atsidarys Insane Coaching: įrašyk el. paštą ir sugalvok slaptažodį. Jį įsimink, prisijungsi juo ir telefone.</p></li>
       <li><h3>Apmokėk</h3><p>Kortele, „Apple Pay“ arba „Google Pay“ per „Stripe“. Mokėjimas vienkartinis, kvitas atkeliauja el. paštu.</p></li>
@@ -573,7 +652,7 @@ HTML = r"""<!DOCTYPE html>
   <div class="wrap story-row">
     <div>
       <h2 id="dovana-h">Kalėdoms: dovanų kuponas</h2>
-      <p class="sub">Padovanok programą arba INSANE STACK: Pre-Workout, Creatine + Fiber guminukai, Protein ir INSANE ARM DAY už 119&nbsp;€. Kuponą PDF gauni iš karto po apmokėjimo.</p>
+      <p class="sub">Padovanok programą arba INSANE STACK: Pre-Workout, Creatine + Fiber guminukai, Protein ir INSANE ARM DAY už 109&nbsp;€. Kuponą PDF gauni iš karto po apmokėjimo.</p>
       <a class="btn btn-ice" href="../dovanos/" data-ev="goal" data-item="dovanos">Rinktis dovaną</a>
     </div>
 @@STORY@@
