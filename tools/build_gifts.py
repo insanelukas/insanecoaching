@@ -101,7 +101,7 @@ def page():
     stack_rows += '\n            <li><span>INSANE ARM DAY programa<small>6 savaitės programėlėje, presas ir pump finišas</small></span><span>%d&nbsp;€</span></li>' % a[0]
     stack_ph = "".join('<img src="%s" width="600" height="600" alt="%s" loading="lazy" decoding="async">' % (u, n) for n, d, p, u in STACK)
     stack = '''      <article class="gift top" id="stack" aria-labelledby="stack-h">
-        <div class="ph">%s</div>
+        <div class="ph one"><img src="../img/dovanos/insane-stack-800.jpg" width="800" height="603" alt="Lukas komikso stiliumi su Insane Labs Pre-Workout, Creatine + Fiber guminukais ir Protein" loading="lazy" decoding="async" style="object-position: 50%% 30%%"></div>
         <div class="bd">
           <p class="gtag">Daugiausia dovanai</p>
           <h3 id="stack-h">INSANE STACK</h3>
@@ -113,7 +113,7 @@ def page():
           <p class="note">Užsakyk iki gruodžio 20&nbsp;d., kad spėtų iki Kalėdų.</p>
           <a class="more" href="kuponas/?d=stack">Peržiūrėti kuponą</a>
         </div>
-      </article>''' % (stack_ph, stack_rows, STACK_PRICE, ("%.2f" % value).replace(".", ","), ("%.2f" % value).replace(".", ","), GIFTS["stack"][2])
+      </article>''' % (stack_rows, STACK_PRICE, ("%.2f" % value).replace(".", ","), ("%.2f" % value).replace(".", ","), GIFTS["stack"][2])
     sed = '''      <article class="gift" id="sedmenys" aria-labelledby="sed-h" data-promo="s">
         <div class="ph one"><img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="Paulina ir Lukas sporto salėje" loading="lazy" decoding="async"></div>
         <div class="bd">

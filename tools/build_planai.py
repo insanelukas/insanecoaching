@@ -322,7 +322,7 @@ EXTRA_CSS = r"""
 .story-row { display: grid; gap: 2.4rem; align-items: center; }
 @media (min-width: 860px) { .story-row { grid-template-columns: 1fr 1fr; } }
 .gift-band .btn { margin-top: 1.2rem; }
-.gift-prod .media img { object-fit: contain; background: #0B1A28; padding: 6%; }
+
 .app-grid { display: grid; gap: 2.6rem; align-items: center; }
 @media (min-width: 860px) { .app-grid { grid-template-columns: 1.1fr 1fr; } }
 .app-pts { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .8rem; }
@@ -462,7 +462,7 @@ HTML = r"""<!DOCTYPE html>
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../img/arm/pro.webp" as="image" type="image/webp">
+<link rel="preload" href="../img/arm/pro.webp?v=c2" as="image" type="image/webp">
 <script>window.dataLayer = window.dataLayer || [];</script>
 <style>
 @@FONTS@@
@@ -547,7 +547,7 @@ HTML = r"""<!DOCTYPE html>
         </div>
       </article>
       <article class="prod gift-prod" id="stack" aria-labelledby="stack-h">
-        <a class="media" href="../dovanos/kuponas/?d=stack" tabindex="-1" aria-hidden="true"><img src="../img/dovanos/kuponas-stack.jpg" width="1200" height="846" alt="" loading="lazy" decoding="async" style="--y: 50%"><span class="timer">Dovana · kuponas PDF iš karto</span></a>
+        <a class="media" href="../dovanos/kuponas/?d=stack" tabindex="-1" aria-hidden="true"><img src="../img/dovanos/insane-stack-800.jpg" width="800" height="603" alt="" loading="lazy" decoding="async" style="--y: 50%"><span class="timer">Dovana · kuponas PDF iš karto</span></a>
         <div class="body">
           <h3 id="stack-h">INSANE STACK dovana</h3>
           <p class="for">Kalėdinė dovana sportuojančiam: papildai ir Luko rankų programa vienoje dėžėje.</p>
@@ -748,7 +748,7 @@ def build(consent=None):
         "@@IOS@@": IOS, "@@ANDROID@@": ANDROID,
         "@@SLAB@@": A.pic("pro", 720, 960, "Lukas scenoje su IFBB Pro kortele", lazy=False),
         "@@F1@@": '<img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="" decoding="async">',
-        "@@F2@@": '<img src="../img/arm/flex.jpg" width="720" height="960" alt="" decoding="async">',
+        "@@F2@@": '<img src="../img/arm/flex.jpg?v=c2" width="720" height="960" alt="" decoding="async">',
         "@@P1@@": _b.pic("k-selfie", 600, 900, "Paulina ir Lukas sporto salėje prie veidrodžio"),
         "@@P2@@": A.pic("gym", 720, 900, "Lukas sporto salėje"),
         "@@PROOF@@": proof, "@@BIO@@": A.pic("coach2", 540, 675, "Lukas taiso kliento pozą prieš varžybas"),
