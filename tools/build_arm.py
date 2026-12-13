@@ -42,8 +42,8 @@ FONTS = "\n".join([
 
 def pic(name, w, h, alt, lazy=True, cls=""):
     extra = ' loading="lazy" decoding="async"' if lazy else ' decoding="async" fetchpriority="high"'
-    return ('<picture%s><source type="image/webp" srcset="../img/arm/%s.webp">'
-            '<img src="../img/arm/%s.jpg" width="%d" height="%d" alt="%s"%s></picture>') % (
+    return ('<picture%s><source type="image/webp" srcset="../img/arm/%s.webp?v=c2">'
+            '<img src="../img/arm/%s.jpg?v=c2" width="%d" height="%d" alt="%s"%s></picture>') % (
         (' class="%s"' % cls) if cls else "", name, name, w, h, alt, extra)
 
 
