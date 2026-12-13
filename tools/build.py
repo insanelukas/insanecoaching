@@ -611,7 +611,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 <footer class="foot">
   <div class="wrap">
     <p><b>Insane Coaching, UAB</b><br>Įmonės kodas 305858689<br>Vilnius, Lietuva</p>
-    <p class="links"><a href="../planai/">Visi planai</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button><a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a><a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a></p>
+    <p class="links"><a href="../planai/">Visi planai</a><a href="../pradzia/">Jau nusipirkai? Pradėk čia</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button><a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a><a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a></p>
   </div>
 </footer>
 <div class="stick"><span><b><span><span class="p-now">45</span>&nbsp;€</span><s class="promo"><span class="vh"> vietoj </span>95&nbsp;€</s></b><span class="promo">iki gruodžio 20&nbsp;d.</span><span class="regular">vienkartinis mokėjimas</span></span><a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="juosta">Gauti programą</a></div>
@@ -701,3 +701,8 @@ if __name__ == "__main__":
     _g = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_g)
     _g.build()
+    # /app/ ir /pradzia/ surenka tools/build_start.py
+    _spec = importlib.util.spec_from_file_location("start_build", os.path.join(ROOT, "tools", "build_start.py"))
+    _st = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_st)
+    _st.build()

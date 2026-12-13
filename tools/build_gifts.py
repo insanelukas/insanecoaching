@@ -246,7 +246,7 @@ HTML = r"""<!DOCTYPE html>
 <footer class="foot">
   <div class="wrap">
     <p><b>Insane Coaching, UAB</b><br>Įmonės kodas 305858689<br>Vilnius, Lietuva</p>
-    <p class="links"><a href="../planai/">Visi planai</a><a href="../sedmenys/">Paulinos sėdmenų programa</a><a href="../arm-day/">INSANE ARM DAY</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button></p>
+    <p class="links"><a href="../planai/">Visi planai</a><a href="../sedmenys/">Paulinos sėdmenų programa</a><a href="../arm-day/">INSANE ARM DAY</a><a href="../pradzia/">Jau nusipirkai? Pradėk čia</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button></p>
   </div>
 </footer>
 <div class="cc" id="cc" role="region" aria-label="Slapukai" hidden>
@@ -350,7 +350,7 @@ input:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px s
       </div>
       <div class="foot">
         <ol>
-          <li>Atsisiųsk „Insane Coaching PRO“ (App Store / Google Play)</li>
+          <li>Atsisiųsk „Insane Coaching PRO“: insanecoaching.com/app</li>
           <li>Susikurk paskyrą</li>
           <li>Atsiųsk kodą ir paskyros el. paštą: IG @insane_lukas arba lukas@insanecoaching.com</li>
         </ol>
