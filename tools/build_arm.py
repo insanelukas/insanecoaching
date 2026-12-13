@@ -49,12 +49,12 @@ def pic(name, w, h, alt, lazy=True, cls=""):
 
 # Programėlės video (YouTube id), pavadinimas, serijos, lygis
 VIDEOS = [
-    ("eGipXCAIJ4k", "Lenkimai su grifu stovint", "4 × 6–8 · sunkus pratimas", "LVL 1"),
-    ("a4metNinP6g", "Spaudimas siauru griebimu", "4 × 6–8 · sunkus pratimas", "LVL 1"),
-    ("v6ftw0N0dcg", "Lenkimai ant pasvirusio suolo", "3 × 10–12 · supersetas A", "LVL 1"),
-    ("XX4khhgBsMw", "Tiesimas virš galvos", "3 × 10–12 · supersetas A", "LVL 1"),
-    ("vaz4nHNtdWU", "Plaktukas", "3 × 12–15 · supersetas B", "LVL 1"),
-    ("lTW3xZmFe6Y", "Spider lenkimai", "3 × 12 · supersetas B", "LVL 2"),
+    ("eGipXCAIJ4k", "Barbell standing biceps curl", "4 × 6–8 · sunkus pratimas", "LVL 1"),
+    ("a4metNinP6g", "Close grip bench press", "4 × 6–8 · sunkus pratimas", "LVL 1"),
+    ("v6ftw0N0dcg", "Incline seated biceps curl", "3 × 10–12 · supersetas A", "LVL 1"),
+    ("XX4khhgBsMw", "Overhead triceps extension", "3 × 10–12 · supersetas A", "LVL 1"),
+    ("vaz4nHNtdWU", "Hammer curl", "3 × 12–15 · supersetas B", "LVL 1"),
+    ("lTW3xZmFe6Y", "Spider curl", "3 × 12 · supersetas B", "LVL 2"),
 ]
 
 # Klientų nuotraukos: failas, plotis, aukštis, užrašas, alt
@@ -85,49 +85,58 @@ GALLERY = [
 MOVES = [
     ("flex", "Sunkūs lenkimai su grifu", "4 × 6–8 · 1 kartojimas atsargoje", "LVL 1", "Lukas įtempia bicepsą prie trosų"),
     ("bent", "Lenkimai pasilenkus", "3 × 12 · 2 sek. suspaudimas", "LVL 2", "Lukas daro lenkimus pasilenkęs"),
-    ("curl", "Supersetas: bicepsas + tricepsas", "3 × 10–12 · be poilsio tarp pratimų", "LVL 1–2", "Lukas lenkia rankas su trosu"),
-    ("hammer", "Plaktukas", "3 × 12–15 · dilbis ir rankos storis", "LVL 1", "Lukas daro plaktuko lenkimus"),
+    ("curl", "Supersetas: biceps + triceps", "3 × 10–12 · be poilsio tarp pratimų", "LVL 1–2", "Lukas lenkia rankas su trosu"),
+    ("hammer", "Hammer curl", "3 × 12–15 · dilbis ir rankos storis", "LVL 1", "Lukas daro plaktuko lenkimus"),
     ("pump", "Pump finišas", "2 × 20 + 20 · nuolatinis įtempimas", "LVL 1", "Lukas po serijos su pumpu"),
-    ("cable", "21 kartojimas", "7 + 7 + 7 · 2 ratai", "LVL 2", "Lukas lenkia ranką su trosu"),
+    ("cable", "Biceps curl 21s", "7 + 7 + 7 · 2 ratai", "LVL 2", "Lukas lenkia ranką su trosu"),
 ]
 
 LVL = {
     "1": [
         ("Presas apšilimui", "Pradžioje, kad įšiltum ir dirbtų pilvas", [
-            ("Kojų pakėlimai kabant", "2 × 12–15"),
-            ("Atvirkštiniai atsilenkimai", "2 × 15"),
+            ("Hanging leg raise", "2 × 12–15"),
+            ("Reverse crunch", "2 × 15"),
         ]),
         ("Sunkūs pratimai", "Be supersetų, poilsis 2 min.", [
-            ("Lenkimai su grifu stovint", "4 × 6–8"),
-            ("Spaudimas siauru griebimu", "4 × 6–8"),
+            ("Barbell standing biceps curl", "4 × 6–8"),
+            ("Close grip bench press", "4 × 6–8"),
         ]),
         ("Supersetai", "Du pratimai iš eilės, poilsis tik po antrojo", [
-            ("A · Lenkimai ant pasvirusio suolo + tiesimas virš galvos", "3 × 10–12"),
-            ("B · Plaktukas + spaudimas žemyn su trosu", "3 × 12–15"),
+            ("A · Incline seated biceps curl + Overhead triceps extension", "3 × 10–12"),
+            ("B · Hammer curl + Cable triceps pushdown", "3 × 12–15"),
+            ("Dropset: paskutinė pushdown serija", "−30 % ir iki galo"),
         ]),
         ("Pump finišas", "Lengvas svoris, be sustojimo", [
-            ("Lenkimai su trosu + tiesimas su virve", "2 × 20"),
+            ("Cable biceps curl + Rope triceps extension", "2 × 20"),
         ]),
     ],
     "2": [
         ("Presas apšilimui", "Pradžioje, kad įšiltum ir dirbtų pilvas", [
-            ("Kojų kėlimai ant pasvirusio suolo", "3 × 12–15"),
-            ("Atsilenkimai siekiant pėdas", "2 × 20"),
+            ("Incline leg raise", "3 × 12–15"),
+            ("Toe touch crunch", "2 × 20"),
         ]),
-        ("Sunkūs pratimai", "Paskutinėje serijoje papildomi kartojimai ir lėtas nuleidimas", [
-            ("Lenkimai su hanteliais", "4 × 6–8"),
-            ("Atsispaudimai lygiagretėse", "4 × 6–10"),
+        ("Sunkūs pratimai", "Paskutinėje serijoje dropsetas", [
+            ("Dumbbell biceps curl + dropset", "4 × 6–8"),
+            ("Triceps dips", "4 × 6–10"),
         ]),
-        ("Supersetai", "Paskutinė C serija lašelinė", [
-            ("A · Lenkimai ant Scott suolo + skull crusher", "3 × 10–12"),
-            ("B · Spider lenkimai + tiesimas sėdint su hanteliu", "3 × 12"),
-            ("C · Lenkimai su virve + tiesimas dviguba virve", "3 × 15"),
+        ("Supersetai", "Du pratimai iš eilės", [
+            ("A · Barbell preacher curl + Barbell skull crusher", "3 × 10–12"),
+            ("B · Spider curl + Seated dumbbell triceps extension", "3 × 12"),
         ]),
-        ("Finišas: 21", "7 viršuje, 7 apačioje, 7 pilni, tada 30 sek. tempimas", [
-            ("Lenkimai su trosu", "2 × 21"),
+        ("Giant set", "Trys pratimai iš eilės, poilsis tik po trečio", [
+            ("1 · Cable rope biceps curl", "3 × 15"),
+            ("2 · Double rope triceps extension", "3 × 15"),
+            ("3 · Cable biceps curl 21s (7 + 7 + 7)", "3 × 21"),
         ]),
     ],
 }
+
+# Serijų tipai, aiškinami prieš pavyzdinę treniruotę
+SET_TYPES = [
+    ("Supersetas", "Du pratimai iš eilės be poilsio, dažniausiai bicepsas ir tricepsas. Kol vienas raumuo dirba, kitas ilsisi, todėl per tą patį laiką padarai daugiau darbo ir gauni didesnį pumpą."),
+    ("Giant set", "Trys pratimai iš eilės be poilsio, ilsiesi tik po trečio. Ranka gauna daug kraujo ir įtampos per trumpą laiką. LVL 2 programoje tai bicepso ir tricepso ratas su trosais."),
+    ("Dropset", "Paskutinę seriją padaręs iki galo, iškart sumažini svorį maždaug 30 % ir darai dar, kol nebegali. Taip raumuo pavargsta visiškai. Programoje dropsetas yra paskutinėse kai kurių pratimų serijose."),
+]
 
 DAYS = ["Pr", "A", "T", "K", "Pn", "Š", "S"]
 SPLITS = [
@@ -180,6 +189,12 @@ h2 { font: 800 clamp(2.6rem, 10vw, 5rem)/.88 var(--cond); text-transform: upperc
 h3 { font: 700 1.45rem/1.05 var(--cond); text-transform: uppercase; letter-spacing: .01em; }
 .sec { padding-block: clamp(3.5rem, 9vw, 6.5rem); position: relative; }
 .lead-in { margin-top: 1rem; max-width: 36rem; color: #4A5968; }
+.example-tag { display: inline-block; margin: 0 0 .8rem; padding: .35rem .8rem; border-radius: 999px; background: #0B1622; color: #fff; font-size: .85rem; font-weight: 700; }
+.settypes { display: grid; gap: .8rem; margin: 1.6rem 0 2rem; }
+@media (min-width: 760px) { .settypes { grid-template-columns: repeat(3, 1fr); } }
+.settypes .st { background: #fff; border-radius: 18px; padding: 1.1rem 1.2rem; box-shadow: 0 1px 0 #D2DCE5; }
+.settypes h3 { margin: 0 0 .4rem; font: 800 1.6rem/1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; }
+.settypes p { margin: 0; color: #4A5968; font-size: .95rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.6rem; padding: .85rem 1.8rem; font: 800 1.2rem/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 0; border-radius: 999px; cursor: pointer; transition: transform .15s ease, background-color .15s ease; }
 .btn:active { transform: scale(.98); }
 .btn-ice { background: #fff; color: var(--night); box-shadow: 0 10px 30px rgba(10, 20, 30, .28); }
@@ -559,7 +574,7 @@ def build():
 
     html = HTML
     rep = {
-        "@@FONTS@@": FONTS, "@@CSS@@": CSS, "@@PANELS@@": panels.rstrip(), "@@WEEKS@@": weeks, "@@FAQ@@": faq,
+        "@@FONTS@@": FONTS, "@@CSS@@": CSS, "@@PANELS@@": panels.rstrip(), "@@SETTYPES@@": "".join('<div class="st"><h3>%s</h3><p>%s</p></div>' % x for x in SET_TYPES), "@@WEEKS@@": weeks, "@@FAQ@@": faq,
         "@@TICK@@": tick, "@@VIDS@@": vids, "@@WALL@@": wall, "@@GAL@@": gal,
         "@@P_2012@@": pic("y2012", 450, 900, "Lukas 2012 metais, 60 kg"), "@@P_PROF@@": pic("pro", 720, 960, "Lukas scenoje su IFBB Pro kortele 2026 metais"), "@@CLOCK@@": clock(), "@@MTN_HERO@@": mountains("mtn", ("#EEF3F7", "#C9D6E0", "#93A8BA"), "h"),
         "@@MTN_LAST@@": mountains("mtn", ("#F4F7FA", "#DCE5EC", "#AFC3D3"), "l"), "@@MTN_ABOUT@@": mountains("mtn", ("#AFC3D3", "#5A6F82", "#33465A"), "b"),
@@ -679,8 +694,10 @@ HTML = r"""<!doctype html>
 
 <section class="sec" aria-labelledby="plan-h">
   <div class="wrap">
-    <h2 id="plan-h">Visa treniruotė</h2>
-    <p class="lead-in">Daroma iš eilės, nuo preso iki finišo. Sunkiuose pratimuose kas savaitę +2,5 kg arba +1 kartojimas.</p>
+    <p class="example-tag">Pavyzdys iš programos</p>
+    <h2 id="plan-h">Kas tavęs laukia</h2>
+    <p class="lead-in">Taip atrodo viena rankų treniruotė: daroma iš eilės, nuo preso iki finišo. Sunkiuose pratimuose kas savaitę +2,5 kg arba +1 kartojimas. Programėlėje prie kiekvieno pratimo yra video, technika ir tavo praeitos savaitės svoriai.</p>
+    <div class="settypes">@@SETTYPES@@</div>
     <div class="plan-tabs" role="group" aria-label="Lygis">
       <button type="button" data-lvl="1" aria-pressed="true">LVL 1<small>1–3 sav.</small></button>
       <button type="button" data-lvl="2" aria-pressed="false">LVL 2<small>4–6 sav.</small></button>
@@ -740,6 +757,7 @@ HTML = r"""<!doctype html>
         <li><b>Video prie kiekvieno pratimo</b> su Luko technika</li>
         <li><b>Prie sunkių pratimų:</b> apšilimo serijos, technika, dažnos klaidos ir kuo pakeisti aparatą</li>
         <li><b>Presas apšilimui</b> kiekvienos treniruotės pradžioje</li>
+        <li><b>Supersetai, giant setai ir dropsetai:</b> daugiau darbo per trumpesnį laiką ir didžiausias pump</li>
         <li><b>Bonusas INSANE ABS:</b> 12 min. preso treniruotė, 3 ratai</li>
         <li><b>Bonusas 10 min. pump finišas:</b> kai turi mažai laiko arba nori dar daugiau pump</li>
         <li><b>Prieš ir po:</b> pradžioje ir po 6 savaičių pasimatuok rankos apimtį ir nusifotografuok</li>
