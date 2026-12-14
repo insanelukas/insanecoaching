@@ -540,6 +540,7 @@ HTML = r"""<!DOCTYPE html>
             <li>6 savaičių kelias: LVL 1, LVL 2 ir lengvesnė 6-a savaitė</li>
             <li>Sunkūs pratimai ir bicepso bei tricepso supersetai</li>
             <li>Bonusai: INSANE ABS (12 min.) ir 10 min. pump finišas</li>
+            <li>Dovanų PDF: „3 valgymų sistema“ ir „6–12–25 metodas“</li>
           </ul>
           <p class="pr"><b><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</b> <s data-promo="a"><span class="vh">kaina po akcijos </span>@@A_REG@@&nbsp;€</s><small data-promo="a">Kalėdinė kaina iki @@A_END@@ Nuo @@A_NEXT@@ kaina @@A_REG@@&nbsp;€.</small></p>
           <a class="btn btn-ink" href="../arm-day/" data-ev="program" data-item="insane_arm_day">Žiūrėti programą</a>

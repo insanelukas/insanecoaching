@@ -376,6 +376,7 @@ input:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px s
   </aside>
 </main>
 <script>
+@@PURCHASE_JS@@
 (function () {
   var D = {
     stack: { t: "INSANE STACK", w: "INSANE ARM DAY programa programėlėje + Pre-Workout, Creatine + Fiber guminukai ir Protein. Papildai atkeliaus paštu." },
@@ -404,7 +405,7 @@ input:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px s
   ["f-to", "f-from", "f-msg"].forEach(function (id) { $(id).addEventListener("input", draw); });
   draw();
   $("print").addEventListener("click", function () { window.print(); });
-  if (real) { try { window.dataLayer.push({ event: "gift_purchase", item: key }); } catch (e) {} }
+  if (real) { try { icPurchase({ value: { stack: 109, sedmenys: 45, arm: 15 }[key], item: "gift_" + key, order: s }); } catch (e) {} }
 })();
 </script>
 </body>
@@ -413,7 +414,8 @@ input:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px s
 
 
 def coupon():
-    _b.write("dovanos/kuponas/index.html", COUPON.replace("@@FONTS@@", A.FONTS.replace("../fonts/", "../../fonts/")))
+    T = _load("thanks_build", "build_thanks.py")
+    _b.write("dovanos/kuponas/index.html", COUPON.replace("@@FONTS@@", A.FONTS.replace("../fonts/", "../../fonts/")).replace("@@PURCHASE_JS@@", T.PURCHASE_JS.strip()))
 
 
 def build():

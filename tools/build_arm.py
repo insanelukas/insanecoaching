@@ -152,6 +152,7 @@ FAQ = [
     ("Ar tinka merginoms?", "Taip. Pratimai tie patys, svorius rinkiesi pagal save."),
     ("Kiek trunka treniruotė?", "Apie 50–60 minučių kartu su presu pradžioje."),
     ("Kaip gausiu programą?", "Paspaudęs mygtuką susikuri paskyrą (el. paštas ir slaptažodis) ir apmoki kortele, „Apple Pay“ arba „Google Pay“. Tada atsisiunti „Insane Coaching PRO“ (iPhone ir Android), prisijungi tuo pačiu el. paštu ir slaptažodžiu, ir programa jau būna tavo planuose. Visi žingsniai: insanecoaching.com/pradzia."),
+    ("Kaip gausiu dovanų PDF?", "Iš karto po apmokėjimo, padėkos puslapyje, galėsi atsisiųsti abu gidus: „3 valgymų sistema“ ir „6–12–25 metodas“. Nuorodas rasi ir programos aprašyme programėlėje."),
     ("Ar mokėsiu kas mėnesį?", "Ne. Mokėjimas vienkartinis, prieiga visam laikui."),
     ("O jei programa netiks?", "Per 14 dienų nuo pirkimo parašyk @insane_lukas arba lukas@insanecoaching.com ir grąžinsiu pinigus."),
     ("Ar galiu padovanoti?", "Taip. Dovanų puslapyje apmoki ir iš karto gauni kuponą PDF su kodu. Yra ir INSANE STACK rinkinys su papildais."),
@@ -327,6 +328,11 @@ h1 sup { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; vertical-align: t
 .incl li { padding: .95rem 0 .95rem 2.2rem; border-bottom: 1px solid #E2E9EF; position: relative; }
 .incl li:last-child { border-bottom: 0; }
 .incl li::before { content: "✓"; position: absolute; left: 0; top: .9rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; font: 700 .8rem/1 var(--sans); background: var(--night); color: #fff; }
+.gifts { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.gifts figure { margin: 0; background: rgba(255,255,255,.08); border-radius: 14px; padding: .5rem; }
+.gifts img { border-radius: 9px; width: 100%; height: auto; aspect-ratio: 600/751; object-fit: cover; }
+.gifts figcaption { font: 800 1.05rem/1.05 var(--cond); text-transform: uppercase; margin-top: .45rem; }
+.gifts figcaption span { display: block; font: 500 .66rem/1.3 var(--mono); letter-spacing: .06em; opacity: .75; margin-top: .2rem; }
 .price { background: linear-gradient(160deg, #5A6F82, #33465A); color: #fff; border-radius: 26px; padding: 1.5rem 1.3rem; display: grid; gap: .9rem; position: relative; overflow: hidden; }
 @media (min-width: 56rem) { .price { position: sticky; top: 1rem; } }
 .price .now { font: 800 6rem/.8 var(--cond); }
@@ -758,6 +764,8 @@ HTML = r"""<!doctype html>
         <li><b>Prie sunkių pratimų:</b> apšilimo serijos, technika, dažnos klaidos ir kuo pakeisti aparatą</li>
         <li><b>Presas apšilimui</b> kiekvienos treniruotės pradžioje</li>
         <li><b>Supersetai, giant setai ir dropsetai:</b> daugiau darbo per trumpesnį laiką ir didžiausias pump</li>
+        <li><b>Dovana: „3 valgymų sistema“ (PDF):</b> kaip valgau, kai noriu numesti riebalų ir išlaikyti raumenis. Tikslūs gramai ir 10 receptų</li>
+        <li><b>Dovana: „6–12–25 metodas“ (PDF):</b> 4 savaičių planas, 3 pratimai vienam raumeniui, 43 kartojimai per ratą</li>
         <li><b>Bonusas INSANE ABS:</b> 12 min. preso treniruotė, 3 ratai</li>
         <li><b>Bonusas 10 min. pump finišas:</b> kai turi mažai laiko arba nori dar daugiau pump</li>
         <li><b>Prieš ir po:</b> pradžioje ir po 6 savaičių pasimatuok rankos apimtį ir nusifotografuok</li>
@@ -765,6 +773,7 @@ HTML = r"""<!doctype html>
         <li><b>Viskas programėlėje</b> „Insane Coaching PRO“: žymi svorius ir kartojimus</li>
       </ul>
       <div class="price">
+        <div class="gifts"><figure><img src="../img/arm/bonus-3valgymai.jpg" width="600" height="751" alt="PDF gido „3 valgymų sistema“ viršelis" loading="lazy" decoding="async"><figcaption>3 valgymų sistema<span>PDF · dovana</span></figcaption></figure><figure><img src="../img/arm/bonus-61225.jpg" width="600" height="751" alt="PDF gido „6–12–25 metodas“ viršelis" loading="lazy" decoding="async"><figcaption>6–12–25 metodas<span>PDF · dovana</span></figcaption></figure></div>
         <p class="mono promo">Winter arc kaina iki gruodžio 23 d.</p>
         <div class="row"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s></div>
         @@CLOCK@@

@@ -706,3 +706,8 @@ if __name__ == "__main__":
     _st = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_st)
     _st.build()
+    # /aciu/ (padėka po apmokėjimo) surenka tools/build_thanks.py
+    _spec = importlib.util.spec_from_file_location("thanks_build", os.path.join(ROOT, "tools", "build_thanks.py"))
+    _th = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_th)
+    _th.build()
