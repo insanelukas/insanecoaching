@@ -719,6 +719,7 @@ body.cc-on .foot { padding-bottom: 12rem; }
       try { window.dataLayer.push({ event: kind === "talk" ? "talk_click" : (kind === "goal" ? "goal_click" : "program_click"), item: item }); } catch (e) {}
       if (consent() !== "all") return;
       try { if (window.gtag) window.gtag("event", "select_item", { items: [{ item_name: item }] }); } catch (e) {}
+      try { if (window.fbq) { if (kind === "gift") { window.fbq("track", "InitiateCheckout", { content_name: "gift_" + item, value: 109, currency: "EUR" }); if (window.gtag) window.gtag("event", "begin_checkout", { value: 109, currency: "EUR", items: [{ item_name: "gift_" + item }] }); } else if (kind === "program") window.fbq("trackCustom", "ProgramClick", { content_name: item }); } } catch (e) {}
     });
   });
 
