@@ -156,6 +156,7 @@ HTML = r"""<!doctype html>
       <video id="vid" muted playsinline preload="auto" poster="@@POSTER@@" aria-label="Lukas komikso stiliumi eina link kameros">
         <source src="@@VIDEO@@" type="video/mp4">
       </video>
+      <script>(function(){try{if(new URLSearchParams(location.search).get("plan")==="sedmenys"){var v=document.getElementById("vid");v.poster="";v.setAttribute("aria-label","Paulina komikso stiliumi su katinais eina link kameros");v.querySelector("source").src="@@VID_SED@@";v.load();}}catch(e){}})();</script>
       <p class="cap top">Ačiū, kad prisijungei prie <b>INSANE</b> komandos!</p>
       <p class="cap bot" id="cap-bot">Laikas <b>INSANE ARM DAY</b>: winter edition</p>
       <button class="replay" type="button" id="replay" aria-label="Paleisti video iš naujo">↻</button>
@@ -215,7 +216,7 @@ HTML = r"""<!doctype html>
 (function () {
   var P = {
     arm: { v: 15, h: "Sveikas komandoje", ed: "INSANE ARM DAY · winter edition", plan: "INSANE ARM DAY", cap: "Laikas <b>INSANE ARM DAY</b>: winter edition", gifts: true },
-    sedmenys: { v: 45, h: "Sveika komandoje", ed: "Paulinos sėdmenų programa", plan: "Paulinos sėdmenų programą", cap: "Laikas <b>INSANE</b> sėdmenų treniruotei", gifts: false },
+    sedmenys: { v: 45, h: "Sveika komandoje", ed: "Paulinos sėdmenų programa", plan: "Paulinos sėdmenų programą", cap: "Laikas <b>tavo sėdmenų programai</b>", gifts: false },
     ppl: { v: 49, h: "Sveikas komandoje", ed: "INSANE PPL", plan: "PPL programą", cap: "Laikas <b>INSANE PPL</b>", gifts: false }
   };
   var q = new URLSearchParams(location.search), key = P[q.get("plan")] ? q.get("plan") : "arm", c = P[key];
@@ -259,7 +260,7 @@ HTML = r"""<!doctype html>
 def build(vid="", poster=""):
     html = HTML
     rep = {"@@FONTS@@": A.FONTS, "@@CSS@@": CSS, "@@PURCHASE_JS@@": PURCHASE_JS.strip(),
-           "@@VIDEO@@": VIDEO.replace("@@VID@@", vid or VID), "@@POSTER@@": poster or POSTER, "@@BONUS@@": BONUS,
+           "@@VIDEO@@": VIDEO.replace("@@VID@@", vid or VID), "@@POSTER@@": poster or POSTER, "@@BONUS@@": BONUS, "@@VID_SED@@": VIDEO.replace("@@VID@@", VID_SED),
            "@@IOS@@": A.IOS, "@@ANDROID@@": A.ANDROID}
     for k, v in rep.items():
         assert k in html, k
@@ -270,6 +271,7 @@ def build(vid="", poster=""):
 
 VID = "hf_20261214_070821_059568f1-5bb8-4164-9c89-00bdbcbe01a4.mp4"
 POSTER = "../img/aciu/poster.jpg"
+VID_SED = "hf_20261214_160615_d4eb2f68-0a63-4df5-b6ba-a7409b78aa4b.mp4"
 
 if __name__ == "__main__":
     build()
