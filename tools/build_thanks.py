@@ -157,7 +157,6 @@ HTML = r"""<!doctype html>
         <source src="@@VIDEO@@" type="video/mp4">
       </video>
       <p class="cap top">Ačiū, kad prisijungei prie <b>INSANE</b> komandos!</p>
-      <div class="boom" aria-hidden="true">@@STAR@@<span>Insane!</span></div>
       <p class="cap bot" id="cap-bot">Laikas <b>INSANE ARM DAY</b>: winter edition</p>
       <button class="replay" type="button" id="replay" aria-label="Paleisti video iš naujo">↻</button>
     </figure>
@@ -259,7 +258,7 @@ HTML = r"""<!doctype html>
 
 def build(vid="", poster=""):
     html = HTML
-    rep = {"@@FONTS@@": A.FONTS, "@@CSS@@": CSS, "@@STAR@@": STAR, "@@PURCHASE_JS@@": PURCHASE_JS.strip(),
+    rep = {"@@FONTS@@": A.FONTS, "@@CSS@@": CSS, "@@PURCHASE_JS@@": PURCHASE_JS.strip(),
            "@@VIDEO@@": VIDEO.replace("@@VID@@", vid or VID), "@@POSTER@@": poster or POSTER, "@@BONUS@@": BONUS,
            "@@IOS@@": A.IOS, "@@ANDROID@@": A.ANDROID}
     for k, v in rep.items():
