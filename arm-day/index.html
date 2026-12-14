@@ -189,6 +189,11 @@ h1 sup { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; vertical-align: t
 .incl li { padding: .95rem 0 .95rem 2.2rem; border-bottom: 1px solid #E2E9EF; position: relative; }
 .incl li:last-child { border-bottom: 0; }
 .incl li::before { content: "✓"; position: absolute; left: 0; top: .9rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; font: 700 .8rem/1 var(--sans); background: var(--night); color: #fff; }
+.gifts { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.gifts figure { margin: 0; background: rgba(255,255,255,.08); border-radius: 14px; padding: .5rem; }
+.gifts img { border-radius: 9px; width: 100%; height: auto; aspect-ratio: 600/751; object-fit: cover; }
+.gifts figcaption { font: 800 1.05rem/1.05 var(--cond); text-transform: uppercase; margin-top: .45rem; }
+.gifts figcaption span { display: block; font: 500 .66rem/1.3 var(--mono); letter-spacing: .06em; opacity: .75; margin-top: .2rem; }
 .price { background: linear-gradient(160deg, #5A6F82, #33465A); color: #fff; border-radius: 26px; padding: 1.5rem 1.3rem; display: grid; gap: .9rem; position: relative; overflow: hidden; }
 @media (min-width: 56rem) { .price { position: sticky; top: 1rem; } }
 .price .now { font: 800 6rem/.8 var(--cond); }
@@ -449,6 +454,8 @@ body.cc-on .stick { display: none; }
         <li><b>Prie sunkių pratimų:</b> apšilimo serijos, technika, dažnos klaidos ir kuo pakeisti aparatą</li>
         <li><b>Presas apšilimui</b> kiekvienos treniruotės pradžioje</li>
         <li><b>Supersetai, giant setai ir dropsetai:</b> daugiau darbo per trumpesnį laiką ir didžiausias pump</li>
+        <li><b>Dovana: „3 valgymų sistema“ (PDF):</b> kaip valgau, kai noriu numesti riebalų ir išlaikyti raumenis. Tikslūs gramai ir 10 receptų</li>
+        <li><b>Dovana: „6–12–25 metodas“ (PDF):</b> 4 savaičių planas, 3 pratimai vienam raumeniui, 43 kartojimai per ratą</li>
         <li><b>Bonusas INSANE ABS:</b> 12 min. preso treniruotė, 3 ratai</li>
         <li><b>Bonusas 10 min. pump finišas:</b> kai turi mažai laiko arba nori dar daugiau pump</li>
         <li><b>Prieš ir po:</b> pradžioje ir po 6 savaičių pasimatuok rankos apimtį ir nusifotografuok</li>
@@ -456,6 +463,7 @@ body.cc-on .stick { display: none; }
         <li><b>Viskas programėlėje</b> „Insane Coaching PRO“: žymi svorius ir kartojimus</li>
       </ul>
       <div class="price">
+        <div class="gifts"><figure><img src="../img/arm/bonus-3valgymai.jpg" width="600" height="751" alt="PDF gido „3 valgymų sistema“ viršelis" loading="lazy" decoding="async"><figcaption>3 valgymų sistema<span>PDF · dovana</span></figcaption></figure><figure><img src="../img/arm/bonus-61225.jpg" width="600" height="751" alt="PDF gido „6–12–25 metodas“ viršelis" loading="lazy" decoding="async"><figcaption>6–12–25 metodas<span>PDF · dovana</span></figcaption></figure></div>
         <p class="mono promo">Winter arc kaina iki gruodžio 23 d.</p>
         <div class="row"><span class="now"><span class="p-now">15</span> €</span><s class="promo"><span class="vh">vietoj </span>29 €</s></div>
         <div class="clock promo" data-clock aria-label="Iki akcijos pabaigos"><div><b data-u="d">00</b><span>d.</span></div><div><b data-u="h">00</b><span>val.</span></div><div><b data-u="m">00</b><span>min.</span></div><div><b data-u="s">00</b><span>sek.</span></div></div>
@@ -479,6 +487,7 @@ body.cc-on .stick { display: none; }
       <details><summary>Ar tinka merginoms?</summary><p>Taip. Pratimai tie patys, svorius rinkiesi pagal save.</p></details>
       <details><summary>Kiek trunka treniruotė?</summary><p>Apie 50–60 minučių kartu su presu pradžioje.</p></details>
       <details><summary>Kaip gausiu programą?</summary><p>Paspaudęs mygtuką susikuri paskyrą (el. paštas ir slaptažodis) ir apmoki kortele, „Apple Pay“ arba „Google Pay“. Tada atsisiunti „Insane Coaching PRO“ (iPhone ir Android), prisijungi tuo pačiu el. paštu ir slaptažodžiu, ir programa jau būna tavo planuose. Visi žingsniai: insanecoaching.com/pradzia.</p></details>
+      <details><summary>Kaip gausiu dovanų PDF?</summary><p>Iš karto po apmokėjimo, padėkos puslapyje, galėsi atsisiųsti abu gidus: „3 valgymų sistema“ ir „6–12–25 metodas“. Nuorodas rasi ir programos aprašyme programėlėje.</p></details>
       <details><summary>Ar mokėsiu kas mėnesį?</summary><p>Ne. Mokėjimas vienkartinis, prieiga visam laikui.</p></details>
       <details><summary>O jei programa netiks?</summary><p>Per 14 dienų nuo pirkimo parašyk @insane_lukas arba lukas@insanecoaching.com ir grąžinsiu pinigus.</p></details>
       <details><summary>Ar galiu padovanoti?</summary><p>Taip. Dovanų puslapyje apmoki ir iš karto gauni kuponą PDF su kodu. Yra ir INSANE STACK rinkinys su papildais.</p></details>

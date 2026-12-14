@@ -117,6 +117,26 @@ input:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px s
   </aside>
 </main>
 <script>
+function icPurchase(o) {
+  /* o = { value: 15, item: "arm", order: "cs_live_..." } */
+  var c; try { c = localStorage.getItem("ic-consent"); } catch (e) {}
+  if (c !== "all" || !o.order) return false;
+  var k = "ic-buy-" + o.order.slice(-24);
+  try { if (localStorage.getItem(k)) return false; localStorage.setItem(k, "1"); } catch (e) {}
+  var PIXEL = "487235582379743", GA4 = "G-WPXGFQC5H6";
+  function add(src) { var el = document.createElement("script"); el.async = true; el.src = src; document.head.appendChild(el); }
+  if (!window.fbq) {
+    var f = window.fbq = function () { if (f.callMethod) f.callMethod.apply(f, arguments); else f.queue.push(arguments); };
+    if (!window._fbq) window._fbq = f; f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
+    add("https://connect.facebook.net/en_US/fbevents.js");
+    f("init", PIXEL); f("track", "PageView");
+  }
+  window.fbq("trackSingle", PIXEL, "Purchase", { value: o.value, currency: "EUR", content_name: o.item, content_type: "product", content_ids: [o.item] }, { eventID: o.order });
+  window.dataLayer = window.dataLayer || [];
+  if (!window.gtag) { window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag("js", new Date()); window.gtag("config", GA4); add("https://www.googletagmanager.com/gtag/js?id=" + GA4); }
+  window.gtag("event", "purchase", { transaction_id: o.order, value: o.value, currency: "EUR", items: [{ item_id: o.item, item_name: o.item, price: o.value, quantity: 1 }] });
+  return true;
+}
 (function () {
   var D = {
     stack: { t: "INSANE STACK", w: "INSANE ARM DAY programa programėlėje + Pre-Workout, Creatine + Fiber guminukai ir Protein. Papildai atkeliaus paštu." },
@@ -145,7 +165,7 @@ input:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 3px s
   ["f-to", "f-from", "f-msg"].forEach(function (id) { $(id).addEventListener("input", draw); });
   draw();
   $("print").addEventListener("click", function () { window.print(); });
-  if (real) { try { window.dataLayer.push({ event: "gift_purchase", item: key }); } catch (e) {} }
+  if (real) { try { icPurchase({ value: { stack: 109, sedmenys: 45, arm: 15 }[key], item: "gift_" + key, order: s }); } catch (e) {} }
 })();
 </script>
 </body>
