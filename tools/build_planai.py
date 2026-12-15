@@ -683,7 +683,7 @@ HTML = r"""<!DOCTYPE html>
 @@TIERS@@
       </div>
     </div>
-    <div class="talk"><a class="btn btn-ink" href="../#lt" data-ev="talk" data-item="naryste">Registruokis nemokamam pokalbiui</a><small>Kuo ilgesnė narystė, tuo mažesnė mėnesio kaina. Paketą išsirinksim per pokalbį.</small></div>
+    <div class="talk"><a class="btn btn-ink" href="../?go=quiz#lt" data-ev="talk" data-item="naryste">Registruokis nemokamam pokalbiui</a><small>Kuo ilgesnė narystė, tuo mažesnė mėnesio kaina. Paketą išsirinksim per pokalbį.</small></div>
 
     <h2 id="cmp-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Programa ar narystė?</h2>
     <div class="cmp" role="region" aria-labelledby="cmp-h" tabindex="0">
