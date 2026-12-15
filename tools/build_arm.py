@@ -601,7 +601,7 @@ def build():
     rep = {
         "@@FONTS@@": FONTS, "@@CSS@@": CSS, "@@PANELS@@": panels.rstrip(), "@@SETTYPES@@": "".join('<div class="st"><h3>%s</h3><p>%s</p></div>' % x for x in SET_TYPES), "@@WEEKS@@": weeks, "@@FAQ@@": faq,
         "@@TICK@@": tick, "@@VIDS@@": vids, "@@WALL@@": wall, "@@GAL@@": gal,
-        "@@P_2012@@": pic("y2012", 450, 900, "Lukas 2012 metais, 60 kg"), "@@P_PROF@@": pic("pro", 720, 960, "Lukas scenoje su IFBB Pro kortele 2026 metais"), "@@CLOCK@@": clock(), "@@MTN_HERO@@": mountains("mtn", ("#EEF3F7", "#C9D6E0", "#93A8BA"), "h"),
+        "@@P_2012@@": pic("y2012", 450, 900, "Lukas 2012 metais, 60 kg"), "@@P_PROF@@": pic("pro", 720, 960, "Lukas scenoje su IFBB PRO korta 2026 metais"), "@@CLOCK@@": clock(), "@@MTN_HERO@@": mountains("mtn", ("#EEF3F7", "#C9D6E0", "#93A8BA"), "h"),
         "@@MTN_LAST@@": mountains("mtn", ("#F4F7FA", "#DCE5EC", "#AFC3D3"), "l"), "@@MTN_ABOUT@@": mountains("mtn", ("#AFC3D3", "#5A6F82", "#33465A"), "b"),
         "@@BUY_HERO@@": buy("hero"), "@@BUY_PRICE@@": buy("price"), "@@BUY_LAST@@": buy("last"),
         "@@BUY_STICK@@": '<a class="btn btn-ice" href="@@BUY@@" data-ev="buy" data-pos="stick">Įsigyti</a>',
@@ -765,14 +765,14 @@ HTML = r"""<!doctype html>
     <h2 id="kelias-h">Iš 60 kg į IFBB Pro</h2>
     <div class="road">
       <figure class="yr">@@P_2012@@<span class="big" aria-hidden="true">2012</span><p class="mono">60 kg. Pradžia.</p></figure>
-      <figure class="yr">@@P_PROF@@<span class="big" aria-hidden="true">2026</span><p class="mono">IFBB Pro kortelė, Marakešas.</p></figure>
+      <figure class="yr">@@P_PROF@@<span class="big" aria-hidden="true">2026</span><p class="mono">IFBB PRO korta, Marakešas.</p></figure>
       <div>
         <p class="quote">Viską pasiekiau nuosekliu darbu.</p>
         <ul class="timeline">
           <li><b>2012</b><span>Pradėjau sportuoti, svėriau 60 kg.</span></li>
           <li><b>Vankuveris, Kanada</b><span>Dveji metai sporto klube: vadovo asistentas ir treneris.</span></li>
           <li><b>11+ metų treneriu</b><span>3 000+ klientų transformacijų: 1:1 koučingas ir Insane Challenge.</span></li>
-          <li><b>2026 m. lapkritis</b><span>Laimėjau Marakešo Pro Qualifier ir gavau IFBB Pro kortelę.</span></li>
+          <li><b>2026 m. lapkritis</b><span>Laimėjau Marakešo Pro Qualifier ir gavau IFBB PRO kortą.</span></li>
         </ul>
         <p class="lead-in">Šią rankų treniruotę sudariau iš to, ką pats darau ir ką duodu savo klientams.</p>
       </div>
