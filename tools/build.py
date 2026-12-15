@@ -546,9 +546,9 @@ SEDMENYS_HTML = r"""<!doctype html>
         <li>{{ic:play}}<b>Vaizdo instrukcija prie kiekvieno pratimo</b><span>Paulina parodo, Lukas paaiškina techniką</span></li>
         <li>{{ic:check}}<b>Instrukcija prie kiekvieno pratimo</b><span>Serijos, svoris, kur turėtum jausti krūvį, dažnos klaidos</span></li>
         <li>{{ic:steps}}<b>Programos pradžios vadovas</b><span>Savaitės planas, baltymai ir kas po 8 savaičių</span></li>
-        <li>{{ic:dumbbell}}<b><i class="tag">Bonusas</i>Viršaus treniruotė</b><span>Nugara ir pečiai, trečia diena, jei nori</span></li>
-        <li>{{ic:fork}}<b><i class="tag">Bonusas</i>Receptų knyga</b><span>Skanūs receptai prie programos</span></li>
-        <li>{{ic:bolt}}<b><i class="tag">Bonusas</i>Preso finišeris</b><span>10 minučių pilvo presui, 2–3 kartus per savaitę</span></li>
+        <li>{{ic:dumbbell}}<b><i class="tag">Bonusas</i>Nugaros treniruotė</b><span>Nugara ir pečiai, trečia diena, jei nori</span></li>
+        <li>{{ic:fork}}<b><i class="tag">Bonusas</i>Receptų rekomendacijos</b><span>Ką gamintis sportuojant pagal programą</span></li>
+        <li>{{ic:heart}}<b><i class="tag">Bonusas</i>Mitybos patarimai</b><span>Kaip maitintis, kad matytum rezultatą</span></li>
         <li>{{ic:phone}}<b>Programėlė „Insane Coaching PRO“</b><span>Žymi svorius ir matai progresą, prieiga visam laikui</span></li>
       </ul>
       <div class="pricebox">
