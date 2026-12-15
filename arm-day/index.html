@@ -189,6 +189,16 @@ h1 sup { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; vertical-align: t
 .incl li { padding: .95rem 0 .95rem 2.2rem; border-bottom: 1px solid #E2E9EF; position: relative; }
 .incl li:last-child { border-bottom: 0; }
 .incl li::before { content: "✓"; position: absolute; left: 0; top: .9rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; font: 700 .8rem/1 var(--sans); background: var(--night); color: #fff; }
+.sec.appx { background: #0B131B; color: #E8EEF3; }
+.sec.appx h2 { color: #fff; }
+.appx-sub { margin: 1rem 0 0; max-width: 36rem; color: #D5DDE6; }
+.appx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; align-items: start; max-width: 62rem; }
+.appx-grid figure { margin: 0; scroll-snap-align: start; }
+.appx-grid img { display: block; width: 100%; height: auto; border-radius: 1.5rem; box-shadow: 0 0 0 5px #1A2836, 0 20px 50px rgba(0, 0, 0, .5); }
+.appx-grid figcaption { margin-top: .9rem; font-size: .88rem; line-height: 1.4; color: #C3CEDA; }
+.appx-grid figcaption b { display: block; color: #fff; font-size: 1rem; margin-bottom: .2rem; }
+.appx-note { margin: 1.6rem 0 0; font-size: .92rem; color: #C3CEDA; max-width: 40rem; }
+@media (max-width: 52rem) { .appx-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(60%, 15rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 6px 1rem; margin-inline: -6px; } }
 .gifts { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
 .gifts figure { margin: 0; background: rgba(255,255,255,.08); border-radius: 14px; padding: .5rem; }
 .gifts img { border-radius: 9px; width: 100%; height: auto; aspect-ratio: 600/751; object-fit: cover; }
@@ -400,6 +410,20 @@ body.cc-on .stick { display: none; }
     <p class="lead-in">Trys dažniausi planai ir vieta rankų dienai.</p>
     <div class="weeks"><div class="week"><h3>Push / Pull / Legs</h3><ul class="days"><li class=""><span class="d">Pr</span><span class="w">Push</span></li><li class=""><span class="d">A</span><span class="w">Pull</span></li><li class=""><span class="d">T</span><span class="w">Kojos</span></li><li class="arm"><span class="d">K</span><span class="w">ARM</span></li><li class=""><span class="d">Pn</span><span class="w">Push</span></li><li class=""><span class="d">Š</span><span class="w">Pull</span></li><li class="off"><span class="d">S</span><span class="w">–</span></li></ul></div><div class="week"><h3>Viršus / apačia</h3><ul class="days"><li class=""><span class="d">Pr</span><span class="w">Viršus</span></li><li class=""><span class="d">A</span><span class="w">Apačia</span></li><li class="off"><span class="d">T</span><span class="w">–</span></li><li class=""><span class="d">K</span><span class="w">Viršus</span></li><li class=""><span class="d">Pn</span><span class="w">Apačia</span></li><li class="arm"><span class="d">Š</span><span class="w">ARM</span></li><li class="off"><span class="d">S</span><span class="w">–</span></li></ul></div><div class="week"><h3>3 × viso kūno</h3><ul class="days"><li class=""><span class="d">Pr</span><span class="w">Visas</span></li><li class="off"><span class="d">A</span><span class="w">–</span></li><li class=""><span class="d">T</span><span class="w">Visas</span></li><li class="off"><span class="d">K</span><span class="w">–</span></li><li class=""><span class="d">Pn</span><span class="w">Visas</span></li><li class="arm"><span class="d">Š</span><span class="w">ARM</span></li><li class="off"><span class="d">S</span><span class="w">–</span></li></ul></div></div>
     <p class="rule">Taisyklė paprasta: rankų dienos nedaryk dieną prieš krūtinės ar nugaros treniruotę. Jei rankas jau treniruoji su krūtine ar nugara, tą dieną palik po 1–2 pratimus rankoms.</p>
+  </div>
+</section>
+
+<section class="sec appx" id="programele" aria-labelledby="appx-h">
+  <div class="wrap">
+    <h2 id="appx-h">Programa tavo telefone</h2>
+    <p class="appx-sub">Ne PDF failas. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android): salėje atsidarai telefoną ir žinai, ką daryti.</p>
+    <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
+      <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas" loading="lazy" decoding="async"><figcaption><b>Tavo planas</b>Atsidarai dienos treniruotę ir spaudi „Pradėti“.</figcaption></figure>
+      <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su video" loading="lazy" decoding="async"><figcaption><b>Video prie kiekvieno pratimo</b>Atsidarai pratimą ir matai, kaip jį atlikti.</figcaption></figure>
+      <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, su kiek darei, ir bandai daugiau.</figcaption></figure>
+      <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai" loading="lazy" decoding="async"><figcaption><b>Pasiekimai ir serijos</b>Ženkliukai už savaitės, 10 dienų ir mėnesio seriją.</figcaption></figure>
+    </div>
+    <p class="appx-note">Susijungia su Apple Health ir Android sveikatos duomenimis: žingsniai įsirašo patys. Ekranai iš programėlės, pratimai juose iš kitos programos.</p>
   </div>
 </section>
 
