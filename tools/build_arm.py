@@ -734,14 +734,14 @@ HTML = r"""<!doctype html>
 <section class="sec appx" id="programele" aria-labelledby="appx-h">
   <div class="wrap">
     <h2 id="appx-h">Programa tavo telefone</h2>
-    <p class="appx-sub">Ne PDF failas. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android): salėje atsidarai telefoną ir žinai, ką daryti.</p>
+    <p class="appx-sub">Ne PDF failas. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android): salėje atsidarai telefoną ir žinai, ką daryti. Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
     <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
       <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas" loading="lazy" decoding="async"><figcaption><b>Tavo planas</b>Atsidarai dienos treniruotę ir spaudi „Pradėti“.</figcaption></figure>
       <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su video" loading="lazy" decoding="async"><figcaption><b>Video prie kiekvieno pratimo</b>Atsidarai pratimą ir matai, kaip jį atlikti.</figcaption></figure>
       <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, su kiek darei, ir bandai daugiau.</figcaption></figure>
       <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai" loading="lazy" decoding="async"><figcaption><b>Pasiekimai ir serijos</b>Ženkliukai už savaitės, 10 dienų ir mėnesio seriją.</figcaption></figure>
     </div>
-    <p class="appx-note">Susijungia su Apple Health ir Android sveikatos duomenimis: žingsniai įsirašo patys. Ekranai iš programėlės, pratimai juose iš kitos programos.</p>
+    <p class="appx-note">Susijungia su Apple Health ir Android Health Connect: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys. Ekranai iš programėlės, pratimai juose iš kitos programos.</p>
   </div>
 </section>
 

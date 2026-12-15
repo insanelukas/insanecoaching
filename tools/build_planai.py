@@ -607,14 +607,14 @@ HTML = r"""<!DOCTYPE html>
 <section class="sec dark" id="app" aria-labelledby="app-h">
   <div class="wrap">
     <h2 id="app-h">Programa gyvena tavo telefone</h2>
-    <p class="sub">Ne PDF failas. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“: salėje atsidarai telefoną ir žinai, ką daryti, su kokiu svoriu ir kiek kartų.</p>
+    <p class="sub">Ne PDF failas. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“: salėje atsidarai telefoną ir žinai, ką daryti, su kokiu svoriu ir kiek kartų. Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
     <ul class="app-pts">
       <li><b>Žymi kiekvieną seriją.</b> Įrašai svorį ir kartojimus, programėlė viską išsaugo.</li>
       <li><b>Matai savo progresą.</b> Prie pratimo rodoma istorija: su kiek darei praeitą kartą ir kiek pakilo jėga.</li>
       <li><b>Video prie kiekvieno pratimo.</b> Technika, dažnos klaidos ir kuo pakeisti, jei aparatas užimtas.</li>
       <li><b>Pasiekimai ir serijos.</b> Ženkliukai už savaitės, 10 dienų ir mėnesio seriją, kad norėtųsi nepraleisti.</li>
       <li><b>Su asmeniniu planu:</b> mitybos planas su pakaitalais, dienos ataskaitos ir pokalbis su Luku programėlėje.</li>
-      <li><b>Apple Health ir Android.</b> Programėlė susijungia su telefono sveikatos duomenimis, žingsniai įsirašo patys.</li>
+      <li><b>Apple Health ir Health Connect.</b> Programėlė susijungia su iPhone ir Android sveikatos duomenimis: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys.</li>
       <li><b>iPhone ir Android.</b> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> · <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></li>
     </ul>
     <div class="shots" role="region" aria-label="Programėlės ekranai" tabindex="0">
