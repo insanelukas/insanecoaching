@@ -96,6 +96,12 @@ h3 { font: 800 1.65rem/1 var(--display); text-transform: uppercase; }
   background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .38); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .2s, box-shadow .2s; }
 .chips a:hover { background: rgba(191, 230, 255, .16); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .8); }
 .chips small { font-size: .8rem; font-weight: 500; color: var(--ice); }
+.visual { position: relative; }
+.hero-phone { position: absolute; z-index: 3; right: -4%; top: 8%; width: 34%; max-width: 11.5rem; height: auto; border-radius: 1.3rem; box-shadow: 0 0 0 5px #0F1B27, 0 0 0 6px rgba(191, 230, 255, .35), 0 24px 60px rgba(0, 0, 0, .55); transform: rotate(4deg); }
+.pers { margin: 1.1rem 0 0; font-size: .95rem; color: var(--on-dark-2); max-width: 34rem; }
+.pers b { color: #fff; }
+.pers a { color: var(--ice); font-weight: 700; white-space: nowrap; }
+@media (max-width: 859px) { .hero .stats { display: none; } }
 .stats { list-style: none; padding: 1.4rem 0 0; margin: 2rem 0 0; border-top: 1px solid rgba(191, 230, 255, .2); display: flex; flex-wrap: wrap; gap: 1.1rem 2.6rem; }
 .stats b { display: block; font: 800 2rem/1 var(--display); color: #fff; text-transform: uppercase; }
 .stats span { display: block; margin-top: .3rem; font-size: .86rem; color: var(--on-dark-2); }
@@ -271,6 +277,12 @@ body.cc-on .foot { padding-bottom: 12rem; }
 @media (min-width: 860px) { .story-row { grid-template-columns: 1fr 1fr; } }
 .gift-band .btn { margin-top: 1.2rem; }
 
+.prod .tag { margin: .25rem 0 0; font: 800 1.15rem/1.1 var(--display); text-transform: uppercase; color: #1474B8; }
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: min(62%, 15rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 2rem; padding-bottom: .8rem; }
+.shots figure { margin: 0; scroll-snap-align: start; }
+.shots img { width: 100%; height: auto; border-radius: 1.6rem; box-shadow: 0 0 0 6px #0F1B27, 0 0 0 7px rgba(191, 230, 255, .25), 0 24px 60px rgba(0, 0, 0, .45); }
+.shots figcaption { margin-top: .9rem; text-align: center; font-size: .85rem; color: var(--on-dark-2); }
+@media (min-width: 1000px) { .shots { grid-auto-columns: calc((100% - 5rem) / 6); overflow: visible; } }
 .app-grid { display: grid; gap: 2.6rem; align-items: center; }
 @media (min-width: 860px) { .app-grid { grid-template-columns: 1.1fr 1fr; } }
 .app-pts { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .8rem; }
@@ -333,16 +345,16 @@ body.cc-on .foot { padding-bottom: 12rem; }
 <section class="hero" id="top" aria-labelledby="top-h">
   <div class="wrap hero-grid">
     <div>
-      <h1 id="top-h">INSANE planai<span>tavo telefone</span></h1>
-      <p class="lead">Paulinos sėdmenų programa, Luko rankų diena arba asmeninis planas su mityba ir savaitine priežiūra. Prie kiekvieno pratimo yra video, viskas programėlėje.</p>
+      <h1 id="top-h">Atėjęs į salę<span>žinok, ką daryti</span></h1>
+      <p class="lead">Pasirink Luko arba Paulinos programą programėlėje „Insane Coaching PRO“. Telefone matai pratimus, serijas ir kartojimus, prie kiekvieno pratimo yra video, o kitą kartą matai, kokį svorį kėlei.</p>
       <nav class="goal" aria-label="Pasirink tikslą">
-        <p>Ko nori?</p>
+        <p>Ką nori treniruoti?</p>
         <ul class="chips">
-          <li><a href="#sedmenys" data-ev="goal" data-item="sedmenys">Sėdmenų <small><span data-price="s" data-after="95">45</span>&nbsp;€</small></a></li>
-          <li><a href="#arm" data-ev="goal" data-item="arm">Didesnių rankų <small><span data-price="a" data-after="29">15</span>&nbsp;€</small></a></li>
-          <li><a href="#ppl" data-ev="goal" data-item="ppl">Viso kūno plano</a></li>
-          <li><a href="#naryste" data-ev="goal" data-item="naryste">Asmeninio plano su Luku</a></li>
+          <li><a href="#sedmenys" data-ev="goal" data-item="sedmenys">Sėdmenis <small><span data-price="s" data-after="95">45</span>&nbsp;€</small></a></li>
+          <li><a href="#arm" data-ev="goal" data-item="arm">Rankas <small><span data-price="a" data-after="29">15</span>&nbsp;€</small></a></li>
+          <li><a href="#ppl" data-ev="goal" data-item="ppl">Visą kūną <small>jau greitai</small></a></li>
         </ul>
+        <p class="pers"><b>Nori, kad planą sudaryčiau tau?</b> Suderinsiu treniruotes ir mitybą, kas savaitę peržiūrėsim progresą. <a href="#naryste" data-ev="goal" data-item="naryste">Asmeninis planas su Luku</a></p>
       </nav>
       <ul class="stats">
         <li><b>IFBB Pro</b><span>nuo 2026 m. lapkričio</span></li>
@@ -352,6 +364,7 @@ body.cc-on .foot { padding-bottom: 12rem; }
     </div>
     <div class="visual">
       <figure class="slab"><picture><source type="image/webp" srcset="../img/arm/pro.webp?v=c2"><img src="../img/arm/pro.jpg?v=c2" width="720" height="960" alt="Lukas scenoje su IFBB Pro kortele" decoding="async" fetchpriority="high"></picture></figure>
+      <img class="hero-phone" src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlės ekranas: pratimas su video ir svorių žymėjimu" decoding="async" fetchpriority="low">
       <div class="floats">
         <a class="float" href="#sedmenys" data-ev="goal" data-item="float_sedmenys"><img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="" decoding="async"><span><b>Sėdmenų programa</b><span class="meta"><span data-price="s" data-after="95">45</span>&nbsp;€ <s data-promo="s">95&nbsp;€</s> <span data-promo="s">iki gruodžio 20&nbsp;d.</span></span></span></a>
         <a class="float" href="#arm" data-ev="goal" data-item="float_arm"><img src="../img/arm/flex.jpg?v=c2" width="720" height="960" alt="" decoding="async"><span><b>INSANE ARM DAY</b><span class="meta"><span data-price="a" data-after="29">15</span>&nbsp;€ <s data-promo="a">29&nbsp;€</s> <span data-promo="a">iki gruodžio 23&nbsp;d.</span></span></span></a>
@@ -364,13 +377,14 @@ body.cc-on .foot { padding-bottom: 12rem; }
 <section class="sec light" id="programos" aria-labelledby="programos-h">
   <div class="wrap">
     <h2 id="programos-h">Paruoštos programos</h2>
-    <p class="sub">Moki vieną kartą, programa lieka tau visam laikui. Ji iš karto atsiranda programėlėje „Insane Coaching PRO“.</p>
+    <p class="sub">Sumoki vieną kartą. Programa iškart atsiranda tavo paskyroje programėlėje „Insane Coaching PRO“ ir lieka tau visam laikui.</p>
     <div class="shop">
       <article class="prod" id="sedmenys" aria-labelledby="sedmenys-h">
         <a class="media" href="../sedmenys/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../img/sedmenys/k-selfie.webp"><img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="Paulina ir Lukas sporto salėje prie veidrodžio" loading="lazy" decoding="async"></picture><span class="timer" data-promo="s">Kalėdinė kaina, liko <i data-left="s">kelios dienos</i></span></a>
         <div class="body">
           <h3 id="sedmenys-h">Paulinos sėdmenų programa</h3>
-          <p class="for">Merginoms, kurios nori stipresnių ir apvalesnių sėdmenų, treniruojantis tik du kartus per savaitę.</p>
+          <p class="tag">8 savaitės stipresniems ir apvalesniems sėdmenims</p>
+          <p class="for">Jei kojų dieną vis ieškai naujų pratimų sėdmenims, Paulina jau sudėliojo visas 16 treniruočių. Sportuosi du kartus per savaitę, prie kiekvieno pratimo matysi, kaip jį atlikti ir kokių klaidų vengti.</p>
           <ul class="specs"><li>8 savaitės</li><li>2 kartai per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
           <ul class="inside">
             <li>16 treniruočių: kojų ir sėdmenų diena</li>
@@ -386,10 +400,11 @@ body.cc-on .foot { padding-bottom: 12rem; }
         <a class="media" href="../arm-day/" tabindex="-1" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="../img/story/s2.jpg" width="720" height="1280" style="--y: 35%"><source src="../img/story/s2.mp4" type="video/mp4"></video><span class="timer" data-promo="a">Kalėdinė kaina, liko <i data-left="a">kelios dienos</i></span></a>
         <div class="body">
           <h3 id="arm-h">INSANE ARM DAY</h3>
-          <p class="for">Vyrams ir merginoms, kurie jau sportuoja salėje ir nori didesnių rankų. Pridedi prie savo savaitės plano.</p>
+          <p class="tag">6 savaičių rankų programa, ne viena treniruotė</p>
+          <p class="for">Jau sportuoji salėje, bet bicepsui ir tricepsui lieka keli pratimai treniruotės gale? Pridėk prie savo plano vieną rankų dieną per savaitę: 6 savaitės, 2 lygiai, sunkūs pratimai, supersetai, giant setai ir mano 10 min. pump finišas.</p>
           <ul class="specs"><li>6 savaitės</li><li>1 kartas per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
           <ul class="inside">
-            <li>6 savaičių kelias: LVL 1, LVL 2 ir lengvesnė 6-a savaitė</li>
+            <li>Ne viena treniruotė, o 6 savaičių programa: LVL 1, LVL 2 ir lengvesnė 6-a savaitė</li>
             <li>Sunkūs pratimai ir bicepso bei tricepso supersetai</li>
             <li>Bonusai: INSANE ABS (12 min.) ir 10 min. pump finišas</li>
             <li>Dovanų PDF: „3 valgymų sistema“ ir „6–12–25 metodas“</li>
@@ -420,7 +435,8 @@ body.cc-on .foot { padding-bottom: 12rem; }
         <div class="media" style="--y: 6%"><picture><source type="image/webp" srcset="../img/arm/gym.webp?v=c2"><img src="../img/arm/gym.jpg?v=c2" width="720" height="900" alt="Lukas sporto salėje" loading="lazy" decoding="async"></picture><span class="timer">Jau greitai</span></div>
         <div class="body">
           <h3 id="ppl-h">INSANE Push / Pull / Legs / Full Body</h3>
-          <p class="for">Pilnas Luko planas visam kūnui sporto salėje.</p>
+          <p class="tag">4 treniruotės per savaitę visam kūnui</p>
+          <p class="for">Kas savaitę stūmimo, traukimo ir kojų diena, o ketvirta treniruotė visam kūnui. Programa ruošiama: palik el. paštą ir parašysiu, kai galėsi pradėti.</p>
           <ul class="specs"><li>4 savaitės</li><li>4 kartai per savaitę</li></ul>
           <form class="wait" id="wl" novalidate>
             <label for="wl-email">Sužinok pirmas, kada galėsi įsigyti</label>
@@ -439,33 +455,25 @@ body.cc-on .foot { padding-bottom: 12rem; }
 </section>
 
 <section class="sec dark" id="app" aria-labelledby="app-h">
-  <div class="wrap app-grid">
-    <div>
-      <h2 id="app-h">Viskas INSANE programėlėje</h2>
-      <p class="sub">Programa gyvena programėlėje „Insane Coaching PRO“, ne PDF faile. Salėje atsidarai telefoną ir žinai, ką daryti, su kokiu svoriu ir kiek kartų.</p>
-      <ul class="app-pts">
-        <li><b>Žymi kiekvieną seriją.</b> Įrašai svorį ir kartojimus, programėlė viską išsaugo.</li>
-        <li><b>Matai istoriją.</b> Prie pratimo rodoma, su kiek darei praeitą savaitę.</li>
-        <li><b>Įveiki save.</b> Kas savaitę bandai +2,5&nbsp;kg arba +1 kartojimą, ir matai, kaip auga jėga.</li>
-        <li><b>Video prie kiekvieno pratimo.</b> Technika, dažnos klaidos ir kuo pakeisti, jei aparatas užimtas.</li>
-        <li><b>Supersetai, giant setai ir dropsetai</b> sudėti eilės tvarka, nereikia nieko skaičiuoti.</li>
-        <li><b>iPhone ir Android.</b> <a href="https://apps.apple.com/app/id6756788962" target="_blank" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.insanepersona.coachpro" target="_blank" rel="noopener">Google Play</a></li>
-      </ul>
+  <div class="wrap">
+    <h2 id="app-h">Programa gyvena tavo telefone</h2>
+    <p class="sub">Ne PDF failas. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“: salėje atsidarai telefoną ir žinai, ką daryti, su kokiu svoriu ir kiek kartų.</p>
+    <ul class="app-pts">
+      <li><b>Žymi kiekvieną seriją.</b> Įrašai svorį ir kartojimus, programėlė viską išsaugo.</li>
+      <li><b>Matai savo progresą.</b> Prie pratimo rodoma istorija: su kiek darei praeitą kartą ir kiek pakilo jėga.</li>
+      <li><b>Video prie kiekvieno pratimo.</b> Technika, dažnos klaidos ir kuo pakeisti, jei aparatas užimtas.</li>
+      <li><b>Pasiekimai ir serijos.</b> Ženkliukai už savaitės, 10 dienų ir mėnesio seriją, kad norėtųsi nepraleisti.</li>
+      <li><b>Su asmeniniu planu:</b> mitybos planas su pakaitalais, dienos ataskaitos ir pokalbis su Luku programėlėje.</li>
+      <li><b>iPhone ir Android.</b> <a href="https://apps.apple.com/app/id6756788962" target="_blank" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.insanepersona.coachpro" target="_blank" rel="noopener">Google Play</a></li>
+    </ul>
+    <div class="shots" role="region" aria-label="Programėlės ekranai" tabindex="0">
+      <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas su dienomis" loading="lazy" decoding="async"><figcaption>Tavo planas</figcaption></figure>
+      <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su video ir serijomis" loading="lazy" decoding="async"><figcaption>Video prie pratimo</figcaption></figure>
+      <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption>Žymi svorius</figcaption></figure>
+      <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai ir greiti veiksmai" loading="lazy" decoding="async"><figcaption>Pasiekimai</figcaption></figure>
+      <figure><img src="../img/app/mityba.webp" width="620" height="1129" alt="Programėlė: mitybos planas su makroelementais" loading="lazy" decoding="async"><figcaption>Mityba (asmeninis planas)</figcaption></figure>
+      <figure><img src="../img/app/dashboard.webp" width="620" height="999" alt="Programėlė: dienos ataskaita, vanduo ir žingsniai" loading="lazy" decoding="async"><figcaption>Dienos ataskaita</figcaption></figure>
     </div>
-    <figure class="phone" aria-label="Svorių žymėjimo pavyzdys programėlėje">
-      <div class="scr">
-        <p class="ph-top">LVL 1 · INSANE ARM DAY</p>
-        <p class="ph-ex">Barbell standing biceps curl</p>
-        <p class="ph-meta">4 × 6–8 · poilsis 2 min.</p>
-        <p class="ph-last">Praeitą savaitę: <b>40 kg × 8, 8, 7, 7</b></p>
-        <table class="ph-sets"><thead><tr><th>Serija</th><th>kg</th><th>Kart.</th><th></th></tr></thead>
-          <tbody><tr class="ok"><td>1</td><td>42,5</td><td>8</td><td>✓</td></tr><tr class="ok"><td>2</td><td>42,5</td><td>8</td><td>✓</td></tr><tr class="now"><td>3</td><td>42,5</td><td>7</td><td></td></tr><tr><td>4</td><td>–</td><td>–</td><td></td></tr></tbody></table>
-        <p class="ph-pr">+2,5 kg nuo praeitos savaitės</p>
-        <div class="ph-hist" aria-hidden="true"><i style="--h: 55%"></i><i style="--h: 62%"></i><i style="--h: 70%"></i><i style="--h: 78%"></i><i style="--h: 88%"></i><i class="cur" style="--h: 96%"></i></div>
-        <p class="ph-cap">Svorio istorija, 6 savaitės</p>
-      </div>
-      <figcaption>Supaprastintas vaizdas, kaip žymimi svoriai</figcaption>
-    </figure>
   </div>
 </section>
 
