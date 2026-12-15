@@ -146,7 +146,8 @@ h3 { font: 800 1.65rem/1 var(--display); text-transform: uppercase; }
 .chips a:hover { background: rgba(191, 230, 255, .16); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .8); }
 .chips small { font-size: .8rem; font-weight: 500; color: var(--ice); }
 .visual { position: relative; }
-.hero-phone { position: absolute; z-index: 3; right: -4%; top: 8%; width: 34%; max-width: 11.5rem; height: auto; border-radius: 1.3rem; box-shadow: 0 0 0 5px #0F1B27, 0 0 0 6px rgba(191, 230, 255, .35), 0 24px 60px rgba(0, 0, 0, .55); transform: rotate(4deg); }
+.hero-phone { position: absolute; z-index: 3; left: -1%; top: 30%; width: 32%; max-width: 11rem; height: auto; border-radius: 1.3rem; box-shadow: 0 0 0 5px #0F1B27, 0 0 0 6px rgba(191, 230, 255, .35), 0 24px 60px rgba(0, 0, 0, .55); transform: rotate(-4deg); }
+@media (min-width: 60rem) { .hero-phone { left: -13%; top: 7%; } }
 .pers { margin: 1.1rem 0 0; font-size: .95rem; color: var(--on-dark-2); max-width: 34rem; }
 .pers b { color: #fff; }
 .pers a { color: var(--ice); font-weight: 700; white-space: nowrap; }
@@ -613,6 +614,7 @@ HTML = r"""<!DOCTYPE html>
       <li><b>Video prie kiekvieno pratimo.</b> Technika, dažnos klaidos ir kuo pakeisti, jei aparatas užimtas.</li>
       <li><b>Pasiekimai ir serijos.</b> Ženkliukai už savaitės, 10 dienų ir mėnesio seriją, kad norėtųsi nepraleisti.</li>
       <li><b>Su asmeniniu planu:</b> mitybos planas su pakaitalais, dienos ataskaitos ir pokalbis su Luku programėlėje.</li>
+      <li><b>Apple Health ir Android.</b> Programėlė susijungia su telefono sveikatos duomenimis, žingsniai įsirašo patys.</li>
       <li><b>iPhone ir Android.</b> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> · <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></li>
     </ul>
     <div class="shots" role="region" aria-label="Programėlės ekranai" tabindex="0">
