@@ -151,10 +151,12 @@ h3 { font: 800 1.65rem/1 var(--display); text-transform: uppercase; }
 .pers { margin: 1.1rem 0 0; font-size: .95rem; color: var(--on-dark-2); max-width: 34rem; }
 .pers b { color: #fff; }
 .pers a { color: var(--ice); font-weight: 700; white-space: nowrap; }
-@media (max-width: 859px) { .hero .stats { display: none; } }
-.stats { list-style: none; padding: 1.4rem 0 0; margin: 2rem 0 0; border-top: 1px solid rgba(191, 230, 255, .2); display: flex; flex-wrap: wrap; gap: 1.1rem 2.6rem; }
-.stats b { display: block; font: 800 2rem/1 var(--display); color: #fff; text-transform: uppercase; }
-.stats span { display: block; margin-top: .3rem; font-size: .86rem; color: var(--on-dark-2); }
+.auth { list-style: none; padding: 0; margin: 1.3rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; max-width: 34rem; }
+.auth li { display: grid; align-content: start; gap: .2rem; padding: .75rem .6rem .8rem; border-radius: 14px; background: rgba(191, 230, 255, .07); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .22); }
+.auth .ic { width: 1.5rem; height: 1.5rem; color: var(--ice); margin-bottom: .3rem; }
+.auth b { font: 800 clamp(1.1rem, 5vw, 1.45rem)/1 var(--display); text-transform: uppercase; color: #fff; white-space: nowrap; }
+.auth span { font-size: .74rem; line-height: 1.25; color: var(--on-dark-2); }
+@media (min-width: 600px) { .auth { gap: .8rem; } .auth li { padding: 1rem 1rem 1.05rem; } .auth span { font-size: .84rem; } }
 
 .visual { position: relative; width: min(100%, 27rem); margin-inline: auto; padding-bottom: 5.5rem; }
 @media (min-width: 60rem) { .visual { padding-bottom: 0; margin-right: 0; } }
@@ -338,11 +340,15 @@ EXTRA_CSS = r"""
 @media (min-width: 1000px) { .shots { grid-auto-columns: calc((100% - 5rem) / 6); overflow: visible; } }
 .app-grid { display: grid; gap: 2.6rem; align-items: center; }
 @media (min-width: 860px) { .app-grid { grid-template-columns: 1.1fr 1fr; } }
-.app-pts { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .8rem; }
-.app-pts li { padding-left: 1.6rem; position: relative; color: var(--on-dark-2); }
-.app-pts li::before { content: ""; position: absolute; left: 0; top: .45rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--ice); }
-.app-pts b { color: #fff; }
-.app-pts a { color: var(--ice); }
+.feat { list-style: none; padding: 0; margin: 1.9rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; max-width: 54rem; }
+@media (min-width: 760px) { .feat { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.1rem 1.8rem; } }
+.feat li { display: grid; align-content: start; gap: .3rem; }
+.feat .ic { box-sizing: border-box; width: 2.7rem; height: 2.7rem; padding: .62rem; border-radius: 12px; background: rgba(191, 230, 255, .1); color: var(--ice); margin-bottom: .45rem; }
+.feat b { color: #fff; font-size: 1rem; line-height: 1.25; }
+.feat span { color: var(--on-dark-2); font-size: .88rem; line-height: 1.35; }
+.get-app { margin: 1.7rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; font-size: .92rem; color: var(--on-dark-2); }
+.get-app a { font-size: .9rem; font-weight: 600; padding: .5rem .9rem; border-radius: 999px; color: #fff; text-decoration: none; box-shadow: inset 0 0 0 1.5px rgba(191, 230, 255, .5); }
+.get-app a:hover { background: rgba(191, 230, 255, .14); }
 .phone { margin: 0 auto; width: min(100%, 20rem); }
 .phone .scr { border-radius: 2.4rem; padding: 1.6rem 1.2rem 1.4rem; background: #F4F7FA; color: #0B1622; box-shadow: 0 0 0 9px #0F1B27, 0 0 0 10px rgba(191, 230, 255, .3), 0 40px 90px rgba(0, 0, 0, .5); }
 .phone p { margin: 0; }
@@ -488,7 +494,7 @@ HTML = r"""<!DOCTYPE html>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="../#lt" aria-label="Insane Coaching, pagrindinis puslapis"><b>INSANE COACHING</b><span>Lukas Smagurauskas</span></a>
-    <a class="bar-link" href="#naryste">Narystė su Luku</a>
+    <a class="bar-link" href="#naryste">1:1 su Luku</a>
   </div>
 </header>
 <main>
@@ -496,7 +502,8 @@ HTML = r"""<!DOCTYPE html>
   <div class="wrap hero-grid">
     <div>
       <h1 id="top-h">Atėjęs į salę<span>žinok, ką daryti</span></h1>
-      <p class="lead">Pasirink Luko arba Paulinos programą programėlėje „Insane Coaching PRO“. Telefone matai pratimus, serijas ir kartojimus, prie kiekvieno pratimo yra video, o kitą kartą matai, kokį svorį kėlei.</p>
+      {{auth}}
+      <p class="lead">Luko ir Paulinos programos tavo telefone: video prie kiekvieno pratimo, serijos, kartojimai ir tavo svorių istorija.</p>
       <nav class="goal" aria-label="Pasirink tikslą">
         <p>Ką nori treniruoti?</p>
         <ul class="chips">
@@ -504,13 +511,8 @@ HTML = r"""<!DOCTYPE html>
           <li><a href="#arm" data-ev="goal" data-item="arm">Rankas <small><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</small></a></li>
           <li><a href="#ppl" data-ev="goal" data-item="ppl">Visą kūną <small>jau greitai</small></a></li>
         </ul>
-        <p class="pers"><b>Nori, kad planą sudaryčiau tau?</b> Suderinsiu treniruotes ir mitybą, kas savaitę peržiūrėsim progresą. <a href="#naryste" data-ev="goal" data-item="naryste">Asmeninis planas su Luku</a></p>
+        <p class="pers"><b>Nori asmeninio plano?</b> Treniruotės, mityba ir savaitinė peržiūra. <a href="#naryste" data-ev="goal" data-item="naryste">1:1 su Luku</a></p>
       </nav>
-      <ul class="stats">
-        <li><b>IFBB Pro</b><span>nuo 2026 m. lapkričio</span></li>
-        <li><b>11+ metų</b><span>treneriu</span></li>
-        <li><b>3&nbsp;000+</b><span>klientų pokyčių</span></li>
-      </ul>
     </div>
     <div class="visual">
       <figure class="slab">@@SLAB@@</figure>
@@ -527,14 +529,14 @@ HTML = r"""<!DOCTYPE html>
 <section class="sec light" id="programos" aria-labelledby="programos-h">
   <div class="wrap">
     <h2 id="programos-h">Paruoštos programos</h2>
-    <p class="sub">Sumoki vieną kartą. Programa iškart atsiranda tavo paskyroje programėlėje „Insane Coaching PRO“ ir lieka tau visam laikui.</p>
+    <p class="sub">Sumoki vieną kartą. Programa iškart atsiranda programėlėje ir lieka tau visam laikui.</p>
     <div class="shop">
       <article class="prod" id="sedmenys" aria-labelledby="sedmenys-h">
         <a class="media" href="../sedmenys/" tabindex="-1" aria-hidden="true">@@P1@@<span class="timer" data-promo="s">Kalėdinė kaina, liko <i data-left="s">kelios dienos</i></span></a>
         <div class="body">
           <h3 id="sedmenys-h">Paulinos sėdmenų programa</h3>
           <p class="tag">8 savaitės stipresniems ir apvalesniems sėdmenims</p>
-          <p class="for">Jei kojų dieną vis ieškai naujų pratimų sėdmenims, Paulina jau sudėliojo visas 16 treniruočių. Sportuosi du kartus per savaitę, prie kiekvieno pratimo matysi, kaip jį atlikti ir kokių klaidų vengti.</p>
+          <p class="for">Kojų dieną vis ieškai naujų pratimų sėdmenims? Paulina jau sudėliojo visas 16 treniruočių.</p>
           <ul class="specs"><li>8 savaitės</li><li>2 kartai per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
           <ul class="inside">
             <li>16 treniruočių: kojų ir sėdmenų diena</li>
@@ -551,7 +553,7 @@ HTML = r"""<!DOCTYPE html>
         <div class="body">
           <h3 id="arm-h">INSANE ARM DAY</h3>
           <p class="tag">6 savaičių rankų programa, ne viena treniruotė</p>
-          <p class="for">Jau sportuoji salėje, bet bicepsui ir tricepsui lieka keli pratimai treniruotės gale? Pridėk prie savo plano vieną rankų dieną per savaitę: 6 savaitės, 2 lygiai, sunkūs pratimai, supersetai, giant setai ir mano 10 min. pump finišas.</p>
+          <p class="for">Bicepsui ir tricepsui lieka keli pratimai treniruotės gale? Pridėk prie savo plano vieną rankų dieną per savaitę.</p>
           <ul class="specs"><li>6 savaitės</li><li>1 kartas per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
           <ul class="inside">
             <li>Ne viena treniruotė, o 6 savaičių programa: LVL 1, LVL 2 ir lengvesnė 6-a savaitė</li>
@@ -607,16 +609,16 @@ HTML = r"""<!DOCTYPE html>
 <section class="sec dark" id="app" aria-labelledby="app-h">
   <div class="wrap">
     <h2 id="app-h">Programa gyvena tavo telefone</h2>
-    <p class="sub">Ne PDF failas. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“: salėje atsidarai telefoną ir žinai, ką daryti, su kokiu svoriu ir kiek kartų. Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
-    <ul class="app-pts">
-      <li><b>Žymi kiekvieną seriją.</b> Įrašai svorį ir kartojimus, programėlė viską išsaugo.</li>
-      <li><b>Matai savo progresą.</b> Prie pratimo rodoma istorija: su kiek darei praeitą kartą ir kiek pakilo jėga.</li>
-      <li><b>Video prie kiekvieno pratimo.</b> Technika, dažnos klaidos ir kuo pakeisti, jei aparatas užimtas.</li>
-      <li><b>Pasiekimai ir serijos.</b> Ženkliukai už savaitės, 10 dienų ir mėnesio seriją, kad norėtųsi nepraleisti.</li>
-      <li><b>Su asmeniniu planu:</b> mitybos planas su pakaitalais, dienos ataskaitos ir pokalbis su Luku programėlėje.</li>
-      <li><b>Apple Health ir Health Connect.</b> Programėlė susijungia su iPhone ir Android sveikatos duomenimis: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys.</li>
-      <li><b>iPhone ir Android.</b> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> · <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></li>
+    <p class="sub">Ne PDF. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“. Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
+    <ul class="feat">
+      <li>{{ic:check}}<b>Žymi kiekvieną seriją</b><span>Svoris ir kartojimai išsaugomi</span></li>
+      <li>{{ic:chart}}<b>Matai progresą</b><span>Istorija prie kiekvieno pratimo</span></li>
+      <li>{{ic:play}}<b>Video prie pratimo</b><span>Technika ir dažnos klaidos</span></li>
+      <li>{{ic:trophy}}<b>Pasiekimai</b><span>Ženkliukai už savaitės ir mėnesio serijas</span></li>
+      <li>{{ic:heart}}<b>Apple Health ir Health Connect</b><span>Treniruotės, kalorijos ir žingsniai įsirašo patys</span></li>
+      <li>{{ic:chat}}<b>Su 1:1 planu</b><span>Mityba, ataskaitos ir pokalbis su Luku</span></li>
     </ul>
+    <p class="get-app"><span>iPhone ir Android:</span> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p>
     <div class="shots" role="region" aria-label="Programėlės ekranai" tabindex="0">
       <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas su dienomis" loading="lazy" decoding="async"><figcaption>Tavo planas</figcaption></figure>
       <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su video ir serijomis" loading="lazy" decoding="async"><figcaption>Video prie pratimo</figcaption></figure>
@@ -769,7 +771,7 @@ def build(consent=None):
         "@@MORE@@": "\n".join('      <figure><img src="../img/%s.jpg" width="%d" height="%d" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % m for m in MORE),
         "@@STORY@@": ST.html("../", "#programos", "Rinktis programą", "story_planai"),
     }
-    _b.write("planai/index.html", _b.fill(HTML, rep))
+    _b.write("planai/index.html", _b.fill(_load("icons", "icons.py").expand(HTML), rep))
 
 
 if __name__ == "__main__":

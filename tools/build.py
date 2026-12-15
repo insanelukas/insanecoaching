@@ -127,10 +127,11 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .ticker span { padding-right: 1.6rem; }
 .ticker span::after { content: "✦"; font-style: normal; font-size: .7em; margin-left: 1.6rem; color: var(--pink); vertical-align: .12em; }
 @keyframes slide { to { transform: translateX(-50%); } }
-.proof { list-style: none; padding: 0; display: grid; gap: 1.2rem; color: var(--mute); font-size: .95rem; line-height: 1.45; }
-.proof li { border-top: 1px solid var(--ink); padding-top: .8rem; }
-.proof b { display: block; color: var(--ink); font: 400 2.3rem/1.05 var(--serif); margin-bottom: .25rem; }
-@media (min-width: 36rem) { .proof { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; } }
+.proof { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.1rem; color: var(--mute); font-size: .9rem; line-height: 1.4; }
+.proof li { border-top: 1px solid var(--ink); padding-top: .85rem; }
+.proof .ic { display: block; width: 1.7rem; height: 1.7rem; color: var(--hot); margin-bottom: .55rem; }
+.proof b { display: block; color: var(--ink); font: 400 clamp(1.7rem, 7.4vw, 2.3rem)/1.05 var(--serif); margin-bottom: .25rem; white-space: nowrap; }
+@media (min-width: 46rem) { .proof { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; font-size: .95rem; } }
 .proof + h2 { margin-top: clamp(2.75rem, 7vw, 4.5rem); }
 .pains { list-style: none; margin: 1.6rem 0 0; padding: 0; max-width: 44rem; border-top: 1px solid var(--line); }
 .pains li { padding: .95rem 0 .95rem 2.4rem; border-bottom: 1px solid var(--line); font-size: 1.08rem; line-height: 1.45; position: relative; }
@@ -189,6 +190,11 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .incl li::before { content: ""; position: absolute; left: 0; top: 1.15rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--ink) @@CHECK@@ center / 64% no-repeat; }
 .incl b { font-weight: 600; font-size: 1.06rem; line-height: 1.35; }
 .incl span { color: var(--mute); font-size: .95rem; }
+.incl.ico li { padding: .95rem 0; grid-template-columns: 2.7rem minmax(0, 1fr); column-gap: .95rem; row-gap: .1rem; align-items: center; }
+.incl.ico li::before { content: none; }
+.incl.ico .ic { grid-row: span 2; box-sizing: border-box; width: 2.7rem; height: 2.7rem; padding: .62rem; border-radius: 50%; background: var(--blush); color: var(--hot); }
+.incl.ico b { align-self: end; }
+.incl.ico span { grid-column: 2; align-self: start; font-size: .92rem; line-height: 1.35; }
 .tag { display: inline-block; font: 600 .64rem/1 var(--sans); font-style: normal; letter-spacing: .1em; text-transform: uppercase; background: var(--pink); color: var(--ink); padding: .34rem .6rem; border-radius: 99px; margin-right: .55rem; vertical-align: 2px; }
 .pricebox { background: var(--pink); border-radius: 28px; padding: 1.6rem 1.4rem 1.7rem; display: grid; gap: .8rem; }
 @media (min-width: 56rem) { .pricebox { position: sticky; top: 1rem; } }
@@ -418,7 +424,7 @@ SEDMENYS_HTML = r"""<!doctype html>
     <div class="hero-copy">
       <p class="kicker">8 savaičių programa sporto salei</p>
       <h1><i>Paulinos</i> <span class="up">sėdmenų</span> <i>programa</i></h1>
-      <p class="lead">Dvi treniruotės per savaitę ir video prie kiekvieno pratimo: Paulina rodo, jos treneris Lukas paaiškina.</p>
+      <p class="lead">Dvi treniruotės per savaitę ir video prie kiekvieno pratimo: Paulina rodo, jos treneris IFBB PRO Lukas Smagurauskas paaiškina.</p>
       <div class="buy">
         <a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="hero"><span>Gauti programą už <span class="p-now">45</span>&nbsp;€</span></a>
         <small><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d., vėliau 95&nbsp;€. <span class="js-left"></span> </span>Vienkartinis mokėjimas, prieiga visam laikui.</small>
@@ -431,9 +437,10 @@ SEDMENYS_HTML = r"""<!doctype html>
 <section class="sec cream" aria-labelledby="kodel-h">
   <div class="wrap">
     <ul class="proof">
-      <li><b>Beveik 12 metų</b>Lukas dirba treneriu. IFBB Pro atletas.</li>
-      <li><b>3&nbsp;000+</b>klientų transformacijų.</li>
-      <li><b>120+</b>iššūkio dalyvių šiemet gavo Luko sėdmenų planus šioje programėlėje.</li>
+      <li>{{ic:medal}}<b>IFBB PRO</b>Lukas Smagurauskas, Paulinos treneris</li>
+      <li>{{ic:clock}}<b>11+ metų</b>trenerio patirties</li>
+      <li>{{ic:people}}<b>3&nbsp;000+</b>transformacijų</li>
+      <li>{{ic:phone}}<b>120+</b>iššūkio dalyvių šiemet gavo Luko sėdmenų planus šioje programėlėje</li>
     </ul>
     <h2 id="kodel-h"><i>Jei sportuoji,</i> <span class="up">bet sėdmenys</span> <i>nesikeičia</i></h2>
     <ul class="pains">
@@ -519,7 +526,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 <section class="sec appx" id="programele" aria-labelledby="appx-h">
   <div class="wrap">
     <h2 id="appx-h"><i>Programa</i> <span class="up">tavo telefone</span></h2>
-    <p class="appx-sub">Ne PDF failas. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android): salėje atsidarai telefoną ir žinai, ką daryti. Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
+    <p class="appx-sub">Ne PDF. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
     <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
       <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas" loading="lazy" decoding="async"><figcaption><b>Tavo planas</b>Atsidarai dienos treniruotę ir spaudi „Pradėti“.</figcaption></figure>
       <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su video" loading="lazy" decoding="async"><figcaption><b>Video prie kiekvieno pratimo</b>Atsidarai pratimą ir matai, kaip jį atlikti.</figcaption></figure>
@@ -534,15 +541,15 @@ SEDMENYS_HTML = r"""<!doctype html>
   <div class="wrap">
     <h2 id="kaina-h"><span class="up">Viskas,</span> <i>ką gauni</i></h2>
     <div class="offer">
-      <ul class="incl">
-        <li><b>8 savaičių sėdmenų programa</b><span>LVL 1 ir LVL 2, iš viso 16 treniruočių.</span></li>
-        <li><b>Video prie kiekvieno pratimo</b><span>Paulina atlieka, Lukas paaiškina techniką.</span></li>
-        <li><b>Instrukcija prie kiekvieno pratimo</b><span>Apšilimo ir darbinės serijos, svorio parinkimas, kur turi jausti, dažnos klaidos, kuo pakeisti aparatą ir progresija.</span></li>
-        <li><b>Starto gidas</b><span>Kaip susidėlioti savaitę, kiek baltymų valgyti ir ką daryti po 8 savaičių.</span></li>
-        <li><b><i class="tag">Bonusas</i>Viršaus treniruotė: nugara ir pečiai</b><span>Trečia savaitės diena, jei nori. Su Paulinos ir Luko video.</span></li>
-        <li><b><i class="tag">Bonusas</i>Namų ir kelionių treniruotė</b><span>Kai negali nueiti į salę.</span></li>
-        <li><b><i class="tag">Bonusas</i>Preso finišeris</b><span>10 minučių, 2–3 kartus per savaitę.</span></li>
-        <li><b>Programėlė „Insane Coaching PRO“</b><span>Žymi svorius ir matai progresą. Prieiga visam laikui.</span></li>
+      <ul class="incl ico">
+        <li>{{ic:calendar}}<b>8 savaičių sėdmenų programa</b><span>LVL 1 ir LVL 2, iš viso 16 treniruočių</span></li>
+        <li>{{ic:play}}<b>Video prie kiekvieno pratimo</b><span>Paulina atlieka, Lukas paaiškina techniką</span></li>
+        <li>{{ic:check}}<b>Instrukcija prie kiekvieno pratimo</b><span>Serijos, svoris, kur turi jausti, dažnos klaidos</span></li>
+        <li>{{ic:steps}}<b>Starto gidas</b><span>Savaitės planas, baltymai ir kas po 8 savaičių</span></li>
+        <li>{{ic:dumbbell}}<b><i class="tag">Bonusas</i>Viršaus treniruotė</b><span>Nugara ir pečiai, trečia diena, jei nori</span></li>
+        <li>{{ic:home}}<b><i class="tag">Bonusas</i>Namų ir kelionių treniruotė</b><span>Kai negali nueiti į salę</span></li>
+        <li>{{ic:bolt}}<b><i class="tag">Bonusas</i>Preso finišeris</b><span>10 minučių, 2–3 kartus per savaitę</span></li>
+        <li>{{ic:phone}}<b>Programėlė „Insane Coaching PRO“</b><span>Žymi svorius ir matai progresą, prieiga visam laikui</span></li>
       </ul>
       <div class="pricebox">
         <p class="label"><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d.</span><b class="left promo js-left"></b><span class="regular">Programos kaina</span></p>
@@ -710,7 +717,9 @@ def build_sedmenys(consent):
         "@@MINIS@@": "<i></i>" * 16,
         "@@CONSENT@@": consent, "@@TRACK@@": TRACK.strip(),
     }
-    write("sedmenys/index.html", fill(SEDMENYS_HTML, rep))
+    _ispec = importlib.util.spec_from_file_location("icons", os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons.py"))
+    _icons = importlib.util.module_from_spec(_ispec); _ispec.loader.exec_module(_icons)
+    write("sedmenys/index.html", fill(_icons.expand(SEDMENYS_HTML), rep))
 
 
 if __name__ == "__main__":
