@@ -290,15 +290,15 @@ body.cc-on .stick { display: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }"""
 
 # ---------- /sedmenys/ ----------
-VIDS = [('BE--wBCccJo', 'Hip thrust'),
+VIDS = [('BE--wBCccJo', 'Dubens kėlimas (hip thrust)'),
  ('2P5t_bWBuTE', 'Pritūpimai „Smith“ aparate'),
- ('FbbnnSdOWf4', 'RDL nuslenkimai'),
+ ('FbbnnSdOWf4', 'Rumuniška trauka (RDL)'),
  ('YoBKzaocIqI', 'Bulgariški pritūpimai'),
  ('tEVNNfVQ-ZQ', 'Įtūpstai atgal'),
  ('pvs0Sze2lxU', 'Užlipimai ant dėžės'),
  ('CdPgAENxDEM', 'Užlipimai „Smith“ aparate'),
- ('fUpzLUyobps', '„Leg press“ sėdmenims'),
- ('T7DE3jkxkM0', 'Hip thrust viena koja'),
+ ('fUpzLUyobps', 'Kojų spaudimas sėdmenims (leg press)'),
+ ('T7DE3jkxkM0', 'Dubens kėlimas viena koja'),
  ('pHrEbw4m-KI', 'Kojų lenkimai sėdint'),
  ('VinYpnumNW4', 'Kojų lenkimai pasilenkus'),
  ('o5fpALBhpqg', 'Kojų lenkimai gulint'),
@@ -313,13 +313,13 @@ DAY1 = [('Spyris į šoną, aktyvacija', '2 × 15'),
  ('Kojų lenkimai sėdint', '3 × 12–15'),
  ('Sėdmenų išvedimai', '3 × 15–20')]
 DAY2 = [('Spyriai su trosu, aktyvacija', '2 × 15'),
- ('Hip thrust', '4 × 10–12'),
- ('RDL nuslenkimai', '4 × 10–12'),
+ ('Dubens kėlimas (hip thrust)', '4 × 10–12'),
+ ('Rumuniška trauka (RDL)', '4 × 10–12'),
  ('Užlipimai „Smith“ aparate', '3 × 10'),
- ('„Leg press“ sėdmenims', '3 × 12–15'),
+ ('Kojų spaudimas sėdmenims (leg press)', '3 × 12–15'),
  ('Kojų lenkimai gulint', '3 × 12'),
  ('Sėdmenų išvedimai', '3 × 20')]
-TICK_SEDMENYS = ('8 savaitės', '16 treniruočių', 'Video prie kiekvieno pratimo', '3 bonusai', 'Viskas tavo telefone')
+TICK_SEDMENYS = ('8 savaitės', '16 treniruočių', 'Vaizdo instrukcija prie kiekvieno pratimo', '3 bonusai', 'Viskas tavo telefone')
 TRACK = r"""(function () {
   /* Paspaudimai ir video: Google ir Meta gauna tik įvykio pavadinimą ir tik po „Sutinku“. */
   /* Kalėdinė kaina galioja iki 2026-12-20 23:59 Lietuvos laiku. Po to puslapis pats rodo įprastą kainą. */
@@ -363,7 +363,7 @@ TRACK = r"""(function () {
       if (b.classList.contains("on")) return;
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1";
-      f.title = b.getAttribute("data-title") || "Video";
+      f.title = b.getAttribute("data-title") || "Vaizdo įrašas";
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
       b.classList.add("on"); b.appendChild(f);
@@ -378,7 +378,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>Paulinos sėdmenų programa: 8 savaitės | Insane Coaching</title>
-<meta name="description" content="8 savaičių sėdmenų programa sporto salei: dvi treniruotės per savaitę, video prie kiekvieno pratimo ir trys bonusai. Paulina rodo, Lukas paaiškina.">
+<meta name="description" content="8 savaičių sėdmenų programa sporto salei: dvi treniruotės per savaitę, vaizdo instrukcija prie kiekvieno pratimo ir trys bonusai. Paulina parodo, Lukas paaiškina.">
 <link rel="canonical" href="@@SITE@@">
 <meta property="og:url" content="@@SITE@@">
 <meta property="og:type" content="website">
@@ -404,11 +404,11 @@ SEDMENYS_HTML = r"""<!doctype html>
 </style>
 </head>
 <body>
-<p class="ribbon promo">Kalėdinė kaina: <b>45&nbsp;€</b> vietoj <s>95&nbsp;€</s> iki gruodžio 20&nbsp;d.</p>
+<p class="ribbon promo">Kalėdinė kaina: <b>45&nbsp;€</b> vietoj <s>95&nbsp;€</s> iki gruodžio 20&nbsp;d. imtinai</p>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="../#lt" aria-label="Insane Coaching, pagrindinis puslapis"><b>INSANE COACHING</b><span>Lukas Smagurauskas</span></a>
-    <a class="bar-link" href="#kaina">Gauti programą</a>
+    <a class="bar-link" href="#kaina">Įsigyti programą</a>
   </div>
 </header>
 
@@ -424,10 +424,10 @@ SEDMENYS_HTML = r"""<!doctype html>
     <div class="hero-copy">
       <p class="kicker">8 savaičių programa sporto salei</p>
       <h1><i>Paulinos</i> <span class="up">sėdmenų</span> <i>programa</i></h1>
-      <p class="lead">Dvi treniruotės per savaitę ir video prie kiekvieno pratimo: Paulina rodo, jos treneris IFBB PRO Lukas Smagurauskas paaiškina.</p>
+      <p class="lead">Dvi treniruotės per savaitę ir vaizdo instrukcija prie kiekvieno pratimo: Paulina parodo, jos treneris IFBB PRO Lukas Smagurauskas paaiškina.</p>
       <div class="buy">
-        <a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="hero"><span>Gauti programą už <span class="p-now">45</span>&nbsp;€</span></a>
-        <small><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d., vėliau 95&nbsp;€. <span class="js-left"></span> </span>Vienkartinis mokėjimas, prieiga visam laikui.</small>
+        <a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="hero"><span>Įsigyti programą už <span class="p-now">45</span>&nbsp;€</span></a>
+        <small><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d. imtinai, vėliau 95&nbsp;€. <span class="js-left"></span> </span>Vienkartinis mokėjimas, 14 dienų pinigų grąžinimo garantija.</small>
       </div>
     </div>
   </div>
@@ -450,22 +450,22 @@ SEDMENYS_HTML = r"""<!doctype html>
       <li>Po treniruotės jauti nugarą ar kelius, bet ne sėdmenis.</li>
       <li>Penkioms treniruotėms per savaitę neturi laiko.</li>
     </ul>
-    <p class="turn">Tai ne genetika ir ne pastangų trūkumas. Trūksta sistemos: tinkamų pratimų, aiškios progresijos ir technikos, kuri apkrauna sėdmenis, o ne viską aplink.</p>
+    <p class="turn">Dažniausiai trūksta ne pastangų, o sistemos: tinkamų pratimų, aiškios progresijos ir technikos, kuri apkrauna sėdmenis.</p>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="sistema-h">
   <div class="wrap">
     <h2 id="sistema-h"><span class="up">16 treniruočių.</span> <i>8 savaitės.</i> <span class="up">Du lygiai.</span></h2>
-    <p class="sub">Kiekvieną savaitę darai dvi treniruotes: vieną kojų ir vieną sėdmenų. Keturias savaites LVL&nbsp;1, tada keturias LVL&nbsp;2.</p>
+    <p class="sub">Kiekvieną savaitę darai dvi treniruotes: vieną kojų ir vieną sėdmenų. Keturias savaites LVL&nbsp;1, tada keturias LVL&nbsp;2. Programėlėje matysi 4 treniruotes, kiekvieną kartoji 4 savaites: iš viso 16 treniruočių.</p>
     <div class="board" role="img" aria-label="16 treniruočių per 8 savaites. 1–4 savaitę LVL 1, 5–8 savaitę LVL 2. Kiekvieną savaitę viena kojų ir viena sėdmenų treniruotė.">
       <div class="lvl lvl1"><p class="lvl-name">LVL 1 <span>pagrindas ir technika</span></p>@@G1@@</div>
       <div class="lvl lvl2"><p class="lvl-name">LVL 2 <span>sunkiau ir intensyviau</span></p>@@G2@@</div>
     </div>
     <p class="peachline">16 treniruočių. Pažymėk kiekvieną.</p>
     <div class="days">
-      <div><h3>Kojų diena</h3><p>Pritūpimai, bulgariški, įtūpstai, užlipimai. Sėdmenys dirba ištempti, o tai vienas stipriausių signalų jiems augti.</p></div>
-      <div><h3>Sėdmenų diena</h3><p>Hip thrust, RDL, „leg press“ sėdmenims. Sunkūs svoriai ir stiprus susitraukimas viršuje.</p></div>
+      <div><h3>Kojų diena</h3><p>Pritūpimai, bulgariški pritūpimai, įtūpstai, užlipimai ant dėžės. Sėdmenys dirba ištempti, o tai stiprus signalas jiems augti.</p></div>
+      <div><h3>Sėdmenų diena</h3><p>Dubens kėlimas (hip thrust), rumuniška trauka (RDL), kojų spaudimas sėdmenims. Sunkūs svoriai ir stiprus susitraukimas viršuje.</p></div>
       <div><h3>Tarp jų 2–3 dienos</h3><p>Raumenys auga ilsėdamiesi, ne salėje. Todėl treniruotės tik dvi, bet kiekviena turi tikslą.</p></div>
     </div>
   </div>
@@ -474,27 +474,27 @@ SEDMENYS_HTML = r"""<!doctype html>
 <section class="sec cream" aria-labelledby="video-h">
   <div class="wrap">
     <h2 id="video-h"><span class="up">Kiekvienas pratimas,</span> <i>lyg treneris stovėtų šalia</i></h2>
-    <p class="sub">Prie kiekvieno pratimo yra video ir instrukcija. Čia tikras pavyzdys iš programos.</p>
+    <p class="sub">Prie kiekvieno pratimo yra vaizdo instrukcija: Paulina parodo judesį, Lukas paaiškina techniką. Čia tikras pavyzdys iš programos.</p>
     <div class="coach">
       <div>
-        <button class="yt" type="button" data-yt="BE--wBCccJo" data-title="Hip thrust: Paulina atlieka, Lukas paaiškina" aria-label="Paleisti video: hip thrust">
+        <button class="yt" type="button" data-yt="BE--wBCccJo" data-title="Dubens kėlimas (hip thrust): Paulina atlieka, Lukas paaiškina" aria-label="Paleisti vaizdo įrašą: dubens kėlimas (hip thrust)">
           <picture><source type="image/webp" srcset="../img/sedmenys/v/BE--wBCccJo.webp"><img src="../img/sedmenys/v/BE--wBCccJo.jpg" width="480" height="270" alt="Paulina atlieka hip thrust, šalia stovi Lukas" loading="lazy" decoding="async"></picture>
         </button>
-        <p class="cap">Vienas iš programos video. Paspaudus jis įkeliamas iš „YouTube“.</p>
+        <p class="cap">Vienas iš programos vaizdo įrašų. Paspaudus jis įkeliamas iš „YouTube“.</p>
       </div>
       <div class="note">
-        <h3>Hip thrust, LVL 1</h3>
+        <h3>Dubens kėlimas (hip thrust), LVL 1</h3>
         <dl>
           <div><dt>Apšilimo serijos</dt><dd>~50 % darbinio svorio × 10–12, tada ~70 % × 5–6. Į darbines serijas jos neįskaičiuojamos.</dd></div>
           <div><dt>Darbinės serijos: 4 × 10–12</dt><dd>Svorį rinkis taip, kad serijos gale dar galėtum padaryti 2 kartojimus su gera technika.</dd></div>
-          <div><dt>Kur turi jausti</dt><dd>Sėdmenys. Jauti šlaunies galą – statyk pėdas arčiau. Jauti priekinę šlaunį – statyk toliau.</dd></div>
+          <div><dt>Kur turėtum jausti krūvį</dt><dd>Sėdmenyse. Jei labiau jauti užpakalinę šlaunies dalį, statyk pėdas arčiau. Jei priekinę – toliau.</dd></div>
           <div><dt>Dažnos klaidos</dt><dd>Išlenktas juosmuo viršuje; pėdos per toli arba per arti; kilimas iš nugaros, ne iš sėdmenų.</dd></div>
-          <div><dt>Jei aparatas užimtas</dt><dd>Hip thrust su štanga prie suolo arba „Smith“ aparate.</dd></div>
-          <div><dt>Progresija</dt><dd>Kas savaitę +2,5–5 kg arba +1 kartojimas kiekvienoje serijoje.</dd></div>
+          <div><dt>Jei aparatas užimtas</dt><dd>Dubens kėlimas su štanga prie suolo arba „Smith“ aparate.</dd></div>
+          <div><dt>Kada didinti svorį</dt><dd>Kai visose 4 serijose padarai 12 kartojimų su gera technika, kitą kartą pridėk 2,5–5 kg.</dd></div>
         </dl>
       </div>
     </div>
-    <h3 class="vids-h">15 kojų ir sėdmenų pratimų, kiekvienas su video</h3>
+    <h3 class="vids-h">15 kojų ir sėdmenų pratimų, kiekvienas su vaizdo instrukcija</h3>
     <ul class="vids">
 @@VIDS@@
     </ul>
@@ -503,8 +503,8 @@ SEDMENYS_HTML = r"""<!doctype html>
 
 <section class="sec" aria-labelledby="planas-h">
   <div class="wrap">
-    <h2 id="planas-h"><i>Ką darysi</i> <span class="up">pirmas keturias</span> <i>savaites</i></h2>
-    <p class="sub">Visa LVL&nbsp;1 programa, be paslapčių.</p>
+    <h2 id="planas-h"><i>Pirmųjų</i> <span class="up">4 savaičių</span> <i>treniruotės</i></h2>
+    <p class="sub">Visa LVL&nbsp;1 programa: pratimai, serijos ir kartojimai.</p>
     <div class="plan">
       <div class="day">
         <h3>Kojų diena</h3>
@@ -519,18 +519,18 @@ SEDMENYS_HTML = r"""<!doctype html>
         </ol>
       </div>
     </div>
-    <p class="lvl2-note">LVL&nbsp;2 – tie patys judesiai, tik sunkiau: hip thrust 5 serijos po 6–10 kartojimų, lėtas nusileidimas su pauze apačioje, lašelinės serijos ir superserija.</p>
+    <p class="lvl2-note">LVL&nbsp;2 – tie patys judesiai, tik sunkiau: dubens kėlimas 5 serijos po 6–10 kartojimų, lėtas nusileidimas su pauze apačioje, dropsetai (serijos mažinant svorį) ir supersetas.</p>
   </div>
 </section>
 
 <section class="sec appx" id="programele" aria-labelledby="appx-h">
   <div class="wrap">
     <h2 id="appx-h"><i>Programa</i> <span class="up">tavo telefone</span></h2>
-    <p class="appx-sub">Ne PDF. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
+    <p class="appx-sub">Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
     <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
       <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas" loading="lazy" decoding="async"><figcaption><b>Tavo planas</b>Atsidarai dienos treniruotę ir spaudi „Pradėti“.</figcaption></figure>
-      <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su video" loading="lazy" decoding="async"><figcaption><b>Video prie kiekvieno pratimo</b>Atsidarai pratimą ir matai, kaip jį atlikti.</figcaption></figure>
-      <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, su kiek darei, ir bandai daugiau.</figcaption></figure>
+      <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su vaizdo instrukcija" loading="lazy" decoding="async"><figcaption><b>Vaizdo instrukcija prie kiekvieno pratimo</b>Atsidarai pratimą ir matai, kaip jį atlikti.</figcaption></figure>
+      <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, kokį svorį naudojai, ir bandai daugiau.</figcaption></figure>
       <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai" loading="lazy" decoding="async"><figcaption><b>Pasiekimai ir serijos</b>Ženkliukai už savaitės, 10 dienų ir mėnesio seriją.</figcaption></figure>
     </div>
     <p class="appx-note">Susijungia su Apple Health ir Android Health Connect: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys.</p>
@@ -543,31 +543,31 @@ SEDMENYS_HTML = r"""<!doctype html>
     <div class="offer">
       <ul class="incl ico">
         <li>{{ic:calendar}}<b>8 savaičių sėdmenų programa</b><span>LVL 1 ir LVL 2, iš viso 16 treniruočių</span></li>
-        <li>{{ic:play}}<b>Video prie kiekvieno pratimo</b><span>Paulina atlieka, Lukas paaiškina techniką</span></li>
-        <li>{{ic:check}}<b>Instrukcija prie kiekvieno pratimo</b><span>Serijos, svoris, kur turi jausti, dažnos klaidos</span></li>
-        <li>{{ic:steps}}<b>Starto gidas</b><span>Savaitės planas, baltymai ir kas po 8 savaičių</span></li>
+        <li>{{ic:play}}<b>Vaizdo instrukcija prie kiekvieno pratimo</b><span>Paulina parodo, Lukas paaiškina techniką</span></li>
+        <li>{{ic:check}}<b>Instrukcija prie kiekvieno pratimo</b><span>Serijos, svoris, kur turėtum jausti krūvį, dažnos klaidos</span></li>
+        <li>{{ic:steps}}<b>Programos pradžios vadovas</b><span>Savaitės planas, baltymai ir kas po 8 savaičių</span></li>
         <li>{{ic:dumbbell}}<b><i class="tag">Bonusas</i>Viršaus treniruotė</b><span>Nugara ir pečiai, trečia diena, jei nori</span></li>
         <li>{{ic:fork}}<b><i class="tag">Bonusas</i>Receptų knyga</b><span>Skanūs receptai prie programos</span></li>
-        <li>{{ic:bolt}}<b><i class="tag">Bonusas</i>Preso finišeris</b><span>10 minučių, 2–3 kartus per savaitę</span></li>
+        <li>{{ic:bolt}}<b><i class="tag">Bonusas</i>Preso finišeris</b><span>10 minučių pilvo presui, 2–3 kartus per savaitę</span></li>
         <li>{{ic:phone}}<b>Programėlė „Insane Coaching PRO“</b><span>Žymi svorius ir matai progresą, prieiga visam laikui</span></li>
       </ul>
       <div class="pricebox">
-        <p class="label"><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d.</span><b class="left promo js-left"></b><span class="regular">Programos kaina</span></p>
+        <p class="label"><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d. imtinai</span><b class="left promo js-left"></b><span class="regular">Programos kaina</span></p>
         <p class="price"><span><span class="p-now">45</span>&nbsp;€</span> <s class="promo"><span class="vh">vietoj </span>95&nbsp;€</s></p>
-        <p class="save promo">50&nbsp;€ pigiau nei nuo gruodžio 21&nbsp;d.</p>
-        <a class="btn btn-hot" href="@@BUY@@" data-ev="buy" data-pos="kaina"><span>Gauti programą už <span class="p-now">45</span>&nbsp;€</span></a>
+        <p class="save promo">Sutaupai 50&nbsp;€</p>
+        <a class="btn btn-hot" href="@@BUY@@" data-ev="buy" data-pos="kaina"><span>Įsigyti už <span class="p-now">45</span>&nbsp;€</span></a>
         <small>Vienkartinis mokėjimas kortele, „Apple Pay“ arba „Google Pay“, jokios prenumeratos. Prieiga visam laikui.</small>
         <small><b>14 dienų garantija:</b> jei programa netiks, per 14 dienų parašyk ir grąžinsime pinigus.</small>
         <small>Nori padovanoti? <a href="../dovanos/#sedmenys">Dovanų kuponas</a></small>
       </div>
     </div>
-    <p class="market">Palyginimui: Lietuvoje sėdmenų planai PDF formatu kainuoja nuo 45 iki 100&nbsp;€. Čia gauni programėlę, video su paaiškinimais ir tris bonusus.</p>
+    <p class="market">Palyginimui: Lietuvoje sėdmenų planai PDF formatu kainuoja nuo 45 iki 100&nbsp;€. Čia gauni programėlę, vaizdo instrukcijas su paaiškinimais ir tris bonusus.</p>
   </div>
 </section>
 
 <section class="sec cream" aria-labelledby="fit-h">
   <div class="wrap">
-    <h2 id="fit-h"><span class="up">Fit</span> <i>visus metus,</i> <span class="up">ne tik</span> <i>prieš vasarą</i></h2>
+    <h2 id="fit-h"><span class="up">Gera forma</span> <i>visus metus,</i> <span class="up">ne tik</span> <i>prieš vasarą</i></h2>
     <p class="sub">Paulina formą išlaiko ištisus metus ir skaniai valgo. Šioje programoje ji rodo kiekvieną sėdmenų ir kojų pratimą.</p>
     <ul class="strip" aria-label="Paulinos nuotraukos">
       <li>@@S1@@</li>
@@ -589,11 +589,11 @@ SEDMENYS_HTML = r"""<!doctype html>
       <div class="bios">
         <div>
           <h3>Paulina Smagurauskė</h3>
-          <p>Visus programos pratimus video atlieka ji. Savo paskyroje @paulina.smag moko gyvenimo būdo: kaip išlikti fit ir mėgautis gyvenimu.</p>
+          <p>Visus programos pratimus vaizdo įrašuose atlieka ji. Savo paskyroje @paulina.smag dalijasi, kaip išlaikyti formą ir mėgautis gyvenimu.</p>
         </div>
         <div>
           <h3>Lukas Smagurauskas</h3>
-          <p>IFBB Pro atletas, treneris beveik 12 metų, 3&nbsp;000+ klientų transformacijų. Jis yra Paulinos treneris: sudaro jos treniruotes ir prižiūri progresą. Kiekviename video paaiškina, kaip atlikti pratimą ir kur jį turi jausti.</p>
+          <p>IFBB Pro atletas, treneris 11+ metų, 3&nbsp;000+ klientų transformacijų. Jis yra Paulinos treneris: sudaro jos treniruotes ir prižiūri progresą. Kiekviename vaizdo įraše paaiškina, kaip atlikti pratimą ir kur turėtum jausti krūvį.</p>
         </div>
       </div>
     </div>
@@ -604,7 +604,7 @@ SEDMENYS_HTML = r"""<!doctype html>
   <div class="wrap">
     <h2 id="kaip-h"><i>Kaip tai</i> <span class="up">veikia</span></h2>
     <ol class="steps">
-      <li><h3>Paspaudi „Gauti programą“</h3><p>Atsidaro programos puslapis. Ten paspaudi „Įsigyti planą“, susikuri paskyrą ir apmoki kortele. Užtrunka porą minučių.</p></li>
+      <li><h3>Paspaudi „Įsigyti programą“</h3><p>Atsidaro programos puslapis. Ten paspaudi „Įsigyti planą“, susikuri paskyrą ir apmoki kortele. Užtrunka porą minučių.</p></li>
       <li><h3>Atsisiunti programėlę</h3><p>„Insane Coaching PRO“ yra nemokama. Prisijungi tuo pačiu el. paštu, kuriuo pirkai.</p><p class="stores"><a href="@@IOS@@" target="_blank" rel="noopener">App Store</a><a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p></li>
       <li><h3>Atidarai planą ir pradedi</h3><p>Pirmoji treniruotė – „LVL 1 · Kojos“. Viskas, ko reikia, parašyta po kiekvienu pratimu.</p></li>
     </ol>
@@ -615,12 +615,12 @@ SEDMENYS_HTML = r"""<!doctype html>
   <div class="wrap">
     <h2 id="duk-h"><span class="up">Dažni</span> <i>klausimai</i></h2>
     <div class="faq">
-      <details><summary>Ar programa tinka pradedančiajai?</summary><p>Taip. LVL 1 prasideda nuo saugių svorių, o prie kiekvieno pratimo yra video ir apšilimo serijos. Jei salėje esi pirmą kartą, pirmas dvi savaites svorius rinkis labai atsargiai.</p></details>
+      <details><summary>Ar programa tinka pradedančiajai?</summary><p>Taip. LVL 1 prasideda nuo saugių svorių, o prie kiekvieno pratimo yra vaizdo instrukcija ir apšilimo serijos. Jei salėje esi pirmą kartą, pirmas dvi savaites svorius rinkis labai atsargiai.</p></details>
       <details><summary>Kiek trunka viena treniruotė?</summary><p>Apie 60 minučių: 7–8 pratimai su poilsiu tarp serijų.</p></details>
       <details><summary>Ar reikia sporto salės?</summary><p>Taip, programa sudaryta sporto salei su treniruokliais.</p></details>
       <details><summary>Ką daryti, jei mano salėje nėra kurio nors aparato?</summary><p>Prie kiekvieno pratimo parašyta, kuo jį pakeisti.</p></details>
       <details><summary>Ar galiu derinti su savo dabartinėmis treniruotėmis?</summary><p>Taip. Šios dvi dienos pakeičia tavo kojų treniruotes. Kitomis dienomis gali treniruoti viršų, lankyti pilates ar daryti kardio, tik ne iškart po kojų ar sėdmenų dienos.</p></details>
-      <details><summary>Ar reikės laikytis dietos?</summary><p>Ne. Griežtų dietų čia nėra. Gausi paprastas gaires, kiek baltymų valgyti ir iš ko. Paulina pati valgo skaniai ir išlieka fit visus metus.</p></details>
+      <details><summary>Ar reikės laikytis dietos?</summary><p>Ne. Griežtų dietų čia nėra. Gausi paprastas gaires, kiek baltymų valgyti ir iš ko. Paulina pati valgo skaniai ir išlaiko formą visus metus.</p></details>
       <details><summary>Ar gausiu mitybos planą?</summary><p>Ne. Gausi aiškias gaires: kiek baltymų valgyti ir iš ko. Mitybos planas ir asmeninė priežiūra yra 1:1 koučingo dalis.</p></details>
       <details><summary>Kada pamatysiu rezultatą?</summary><p>Jėga pradeda augti jau pirmomis savaitėmis. Matomam pokyčiui reikia laiko, pakankamai baltymų ir visų 16 treniruočių. Stebuklų per savaitę nežadam.</p></details>
       <details><summary>Kiek laiko galioja prieiga?</summary><p>Visam laikui. Programą gali kartoti, kiek nori.</p></details>
@@ -633,9 +633,9 @@ SEDMENYS_HTML = r"""<!doctype html>
   <div class="wrap">
     <div class="minis" aria-hidden="true">@@MINIS@@</div>
     <h2 id="pabaiga-h"><i>Pirmoji treniruotė</i> <span class="up">gali būti</span> <i>jau šią savaitę</i></h2>
-    <p>16 treniruočių per 8 savaites. Pradėk nuo pirmos.<span class="promo"> Kalėdinė kaina galioja iki gruodžio 20&nbsp;d.</span></p>
-    <a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="pabaiga"><span>Gauti programą už <span class="p-now">45</span>&nbsp;€</span></a>
-    <p class="more">Nori asmeninio plano ir tiesioginio darbo su Luku? <a href="../planai/#naryste">Narystė su Luku</a></p>
+    <p>16 treniruočių per 8 savaites. Pradėk nuo pirmos.<span class="promo"> Kalėdinė kaina galioja iki gruodžio 20&nbsp;d. imtinai.</span></p>
+    <a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="pabaiga"><span>Įsigyti programą už <span class="p-now">45</span>&nbsp;€</span></a>
+    <p class="more">Nori asmeninio plano ir tiesioginio darbo su Luku? <a href="../planai/#naryste">1:1 koučingas su Luku</a></p>
   </div>
 </section>
 </main>
@@ -646,7 +646,7 @@ SEDMENYS_HTML = r"""<!doctype html>
     <p class="links"><a href="../planai/">Visi planai</a><a href="../pradzia/">Jau nusipirkai? Pradėk čia</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button><a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a><a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a></p>
   </div>
 </footer>
-<div class="stick"><span><b><span><span class="p-now">45</span>&nbsp;€</span><s class="promo"><span class="vh"> vietoj </span>95&nbsp;€</s></b><span class="promo">iki gruodžio 20&nbsp;d.</span><span class="regular">vienkartinis mokėjimas</span></span><a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="juosta">Gauti programą</a></div>
+<div class="stick"><span><b><span><span class="p-now">45</span>&nbsp;€</span><s class="promo"><span class="vh"> vietoj </span>95&nbsp;€</s></b><span class="promo">iki gruodžio 20&nbsp;d.</span><span class="regular">vienkartinis mokėjimas</span></span><a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="juosta">Įsigyti programą</a></div>
 <div class="cc" id="cc" role="region" aria-label="Slapukai" hidden>
   <div class="cc-in">
     <p><b>Slapukai.</b> Analitikos ir reklamos slapukus (Google, Meta) įjungiu tik tau sutikus. <a href="../privatumas/#lt">Privatumas</a></p>

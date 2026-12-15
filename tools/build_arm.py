@@ -93,7 +93,7 @@ MOVES = [
 
 LVL = {
     "1": [
-        ("Presas apšilimui", "Pradžioje, kad įšiltum ir dirbtų pilvas", [
+        ("Pilvo presas apšilimui", "Pradžioje, kad įšiltum", [
             ("Hanging leg raise", "2 × 12–15"),
             ("Reverse crunch", "2 × 15"),
         ]),
@@ -104,14 +104,14 @@ LVL = {
         ("Supersetai", "Du pratimai iš eilės, poilsis tik po antrojo", [
             ("A · Incline seated biceps curl + Overhead triceps extension", "3 × 10–12"),
             ("B · Hammer curl + Cable triceps pushdown", "3 × 12–15"),
-            ("Dropset: paskutinė pushdown serija", "−30 % ir iki galo"),
+            ("Dropsetas: paskutinė pushdown serija", "−30 % ir iki galo"),
         ]),
         ("Pump finišas", "Lengvas svoris, be sustojimo", [
             ("Cable biceps curl + Rope triceps extension", "2 × 20"),
         ]),
     ],
     "2": [
-        ("Presas apšilimui", "Pradžioje, kad įšiltum ir dirbtų pilvas", [
+        ("Pilvo presas apšilimui", "Pradžioje, kad įšiltum", [
             ("Incline leg raise", "3 × 12–15"),
             ("Toe touch crunch", "2 × 20"),
         ]),
@@ -123,7 +123,7 @@ LVL = {
             ("A · Barbell preacher curl + Barbell skull crusher", "3 × 10–12"),
             ("B · Spider curl + Seated dumbbell triceps extension", "3 × 12"),
         ]),
-        ("Giant set", "Trys pratimai iš eilės, poilsis tik po trečio", [
+        ("Giant setas", "Trys pratimai iš eilės, poilsis tik po trečio", [
             ("1 · Cable rope biceps curl", "3 × 15"),
             ("2 · Double rope triceps extension", "3 × 15"),
             ("3 · Cable biceps curl 21s (7 + 7 + 7)", "3 × 21"),
@@ -133,14 +133,14 @@ LVL = {
 
 # Serijų tipai, aiškinami prieš pavyzdinę treniruotę
 SET_TYPES = [
-    ("Supersetas", "Du pratimai iš eilės be poilsio, dažniausiai bicepsas ir tricepsas. Kol vienas raumuo dirba, kitas ilsisi, todėl per tą patį laiką padarai daugiau darbo ir gauni didesnį pumpą."),
-    ("Giant set", "Trys pratimai iš eilės be poilsio, ilsiesi tik po trečio. Ranka gauna daug kraujo ir įtampos per trumpą laiką. LVL 2 programoje tai bicepso ir tricepso ratas su trosais."),
-    ("Dropset", "Paskutinę seriją padaręs iki galo, iškart sumažini svorį maždaug 30 % ir darai dar, kol nebegali. Taip raumuo pavargsta visiškai. Programoje dropsetas yra paskutinėse kai kurių pratimų serijose."),
+    ("Supersetas", "Du pratimai iš eilės be poilsio, dažniausiai bicepsui ir tricepsui. Ilsiesi tik po antrojo."),
+    ("Giant setas", "Trys pratimai iš eilės, ilsiesi tik po trečio. LVL 2 tai bicepso ir tricepso ratas su trosais."),
+    ("Dropsetas", "Paskutinę seriją padaręs iki galo, sumažini svorį maždaug 30 % ir tęsi be poilsio."),
 ]
 
 DAYS = ["Pr", "A", "T", "K", "Pn", "Š", "S"]
 SPLITS = [
-    ("Push / Pull / Legs", ["Push", "Pull", "Kojos", "ARM", "Push", "Pull", "–"]),
+    ("Push / Pull / Legs", ["Push", "Pull", "ARM", "Kojos", "Push", "Pull", "–"]),
     ("Viršus / apačia", ["Viršus", "Apačia", "–", "Viršus", "Apačia", "ARM", "–"]),
     ("3 × viso kūno", ["Visas", "–", "Visas", "–", "Visas", "ARM", "–"]),
 ]
@@ -150,10 +150,11 @@ FAQ = [
     ("Kaip pridėti prie savo plano?", "Daryk kaip atskirą dieną, geriausia ne dieną prieš krūtinės ar nugaros treniruotę. Jei rankas jau treniruoji su krūtine ar nugara, tą dieną palik po 1–2 pratimus rankoms."),
     ("Ko reikės salėje?", "Trosų bloko, grifo (tinka ir EZ), hantelių, suolo ir lygiagrečių. Prie kiekvieno pratimo parašyta, kuo jį pakeisti, jei aparatas užimtas."),
     ("Ar tinka merginoms?", "Taip. Pratimai tie patys, svorius rinkiesi pagal save."),
-    ("Kiek trunka treniruotė?", "Apie 50–60 minučių kartu su presu pradžioje."),
-    ("Kaip gausiu programą?", "Paspaudęs mygtuką susikuri paskyrą (el. paštas ir slaptažodis) ir apmoki kortele, „Apple Pay“ arba „Google Pay“. Tada atsisiunti „Insane Coaching PRO“ (iPhone ir Android), prisijungi tuo pačiu el. paštu ir slaptažodžiu, ir programa jau būna tavo planuose. Visi žingsniai: insanecoaching.com/pradzia."),
+    ("Kiek trunka treniruotė?", "Apie 50–60 minučių kartu su pilvo presu pradžioje."),
+    ("Kaip gausiu programą?", "Paspaudi mygtuką, susikuri paskyrą (el. paštas ir slaptažodis) ir apmoki kortele, „Apple Pay“ arba „Google Pay“. Tada atsisiunti „Insane Coaching PRO“ (iPhone ir Android), prisijungi tuo pačiu el. paštu ir slaptažodžiu, ir programa jau būna tavo planuose. Visi žingsniai: insanecoaching.com/pradzia."),
     ("Kaip gausiu dovanų PDF?", "Iš karto po apmokėjimo, padėkos puslapyje, galėsi atsisiųsti abu gidus: „3 valgymų sistema“ ir „6–12–25 metodas“. Nuorodas rasi ir programos aprašyme programėlėje."),
     ("Ar mokėsiu kas mėnesį?", "Ne. Mokėjimas vienkartinis, prieiga visam laikui."),
+    ("Ar Lukas prižiūrės mano progresą?", "Ne, tai programa savarankiškoms treniruotėms. Asmeninis sporto ir mitybos planas su savaitine Luko peržiūra yra 1:1 koučingas."),
     ("O jei programa netiks?", "Per 14 dienų nuo pirkimo parašyk @insane_lukas arba lukas@insanecoaching.com ir grąžinsiu pinigus."),
     ("Ar galiu padovanoti?", "Taip. Dovanų puslapyje apmoki ir iš karto gauni kuponą PDF su kodu. Yra ir INSANE STACK rinkinys su papildais."),
 ]
@@ -568,7 +569,7 @@ def clock():
         '<div><b data-u="%s">00</b><span>%s</span></div>' % u for u in units) + "</div>"
 
 
-def buy(pos, cls="btn-ice", label="Gauti INSANE ARM DAY"):
+def buy(pos, cls="btn-ice", label='<span>Įsigyti už <span class="p-now">@@PROMO@@</span>&nbsp;€</span>'):
     return '<a class="btn %s" href="@@BUY@@" data-ev="buy" data-pos="%s">%s <span class="arr" aria-hidden="true">→</span></a>' % (cls, pos, label)
 
 
@@ -590,11 +591,11 @@ def build():
         weeks += '<div class="week"><h3>%s</h3><ul class="days">%s</ul></div>' % (name, cells)
     faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % q for q in FAQ)
     vids = "\n".join(
-        '      <li class="vcard"><button class="yt" type="button" data-yt="%s" data-title="%s" aria-label="Žiūrėti video: %s"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">%s</span><span class="play" aria-hidden="true"></span></button><h3>%s</h3><p class="mono">%s</p></li>' % (
+        '      <li class="vcard"><button class="yt" type="button" data-yt="%s" data-title="%s" aria-label="Žiūrėti vaizdo instrukciją: %s"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">%s</span><span class="play" aria-hidden="true"></span></button><h3>%s</h3><p class="mono">%s</p></li>' % (
             y, n, n, y, lv, n, sp) for y, n, sp, lv in VIDEOS)
     wall = "\n".join('      <figure>%s<figcaption><b>%s</b><span class="mono">Klientas</span></figcaption></figure>' % (pic(f, w, h, alt), cap) for f, w, h, cap, alt in CLIENTS)
     gal = "".join(pic(f, w, h, alt) for f, w, h, alt in GALLERY)
-    tick = "".join("<span>%s</span>" % t for t in ("Max pump", "Heavy curls", "Supersetai", "2 lygiai", "Presas apšilimui", "Winter arc", "Insane mode"))
+    tick = "".join("<span>%s</span>" % t for t in ("6 savaitės", "Max pump", "Heavy curls", "Supersetai", "2 lygiai", "Pilvo presas", "Insane mode"))
 
     html = _icons().expand(HTML)
     rep = {
@@ -603,7 +604,7 @@ def build():
         "@@P_2012@@": pic("y2012", 450, 900, "Lukas 2012 metais, 60 kg"), "@@P_PROF@@": pic("pro", 720, 960, "Lukas scenoje su IFBB Pro kortele 2026 metais"), "@@CLOCK@@": clock(), "@@MTN_HERO@@": mountains("mtn", ("#EEF3F7", "#C9D6E0", "#93A8BA"), "h"),
         "@@MTN_LAST@@": mountains("mtn", ("#F4F7FA", "#DCE5EC", "#AFC3D3"), "l"), "@@MTN_ABOUT@@": mountains("mtn", ("#AFC3D3", "#5A6F82", "#33465A"), "b"),
         "@@BUY_HERO@@": buy("hero"), "@@BUY_PRICE@@": buy("price"), "@@BUY_LAST@@": buy("last"),
-        "@@BUY_STICK@@": '<a class="btn btn-ice" href="@@BUY@@" data-ev="buy" data-pos="stick">Gauti</a>',
+        "@@BUY_STICK@@": '<a class="btn btn-ice" href="@@BUY@@" data-ev="buy" data-pos="stick">Įsigyti</a>',
                 "@@CONSENT@@": _b.consent_script(), "@@SCRIPT@@": SCRIPT.replace("@@END@@", END).replace("@@PROMO@@", str(PROMO)).replace("@@REGULAR@@", str(REGULAR)),
     }
     for k, v in rep.items():
@@ -628,13 +629,13 @@ HTML = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>INSANE ARM DAY: Luko rankų treniruotė | Insane Coaching</title>
-<meta name="description" content="Luko Smagurausko rankų treniruotė, kurią pridedi prie savo savaitės plano: sunkūs lenkimai, bicepso ir tricepso supersetai, 2 lygiai, video prie kiekvieno pratimo. Kalėdinė kaina @@PROMO@@ € iki gruodžio 23 d.">
+<title>INSANE ARM DAY: 6 savaičių rankų programa | Insane Coaching</title>
+<meta name="description" content="Luko Smagurausko 6 savaičių rankų programa: viena treniruotė per savaitę, kurią pridedi prie savo plano. 2 lygiai, vaizdo instrukcija prie kiekvieno pratimo. Kalėdinė kaina @@PROMO@@ € iki gruodžio 23 d.">
 <link rel="canonical" href="@@SITE@@">
 <meta property="og:url" content="@@SITE@@">
 <meta property="og:type" content="product">
 <meta property="og:title" content="INSANE ARM DAY: rankų treniruotė su Luku">
-<meta property="og:description" content="Sunkūs lenkimai, supersetai ir pump. 2 lygiai, video prie kiekvieno pratimo.">
+<meta property="og:description" content="6 savaičių bicepso ir tricepso programa. 2 lygiai, vaizdo instrukcija prie kiekvieno pratimo.">
 <meta property="og:image" content="https://insanecoaching.com/img/arm/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -653,7 +654,7 @@ HTML = r"""<!doctype html>
 </style>
 </head>
 <body>
-<p class="ribbon promo">Winter arc kaina: <b>@@PROMO@@ € vietoj @@REGULAR@@ €</b> iki gruodžio 23 d.</p>
+<p class="ribbon promo">Kalėdinė kaina: <b>@@PROMO@@ € vietoj @@REGULAR@@ €</b> iki gruodžio 23 d. imtinai</p>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="../#lt" aria-label="Insane Coaching, pagrindinis puslapis"><b>INSANE</b><span>Coaching · Lukas Smagurauskas</span></a>
@@ -678,12 +679,12 @@ HTML = r"""<!doctype html>
     </figure>
     <div class="hero-copy">
       {{auth}}
-      <p class="sub">Rankų treniruotė, kurią pridedi prie savo savaitės plano: sunkūs lenkimai, supersetai ir pump.</p>
+      <p class="sub">6 savaičių bicepso ir tricepso programa. Viena rankų treniruotė per savaitę, kurią pridedi prie savo dabartinio plano.</p>
       <div class="deal">
-        <div class="deal-top"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s><span class="when mono promo">Winter arc kaina baigiasi gruodžio 23 d.</span></div>
+        <div class="deal-top"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s><span class="when mono promo">Kalėdinė kaina iki gruodžio 23 d. imtinai</span></div>
         @@CLOCK@@
         @@BUY_HERO@@
-        <small>Vienkartinis mokėjimas, prieiga visam laikui. Programa iškart atsiranda programėlėje.</small>
+        <small>Vienkartinis mokėjimas, 14 dienų pinigų grąžinimo garantija. Programa iškart atsiranda programėlėje.</small>
       </div>
     </div>
   </div>
@@ -692,13 +693,13 @@ HTML = r"""<!doctype html>
 
 <section class="sec" aria-labelledby="kas-h">
   <div class="wrap">
-    <h2 id="kas-h">Viena diena. Rankos, kurios matosi.</h2>
-    <p class="lead-in">Ne dar vienas pilnas planas. Viena stipri rankų treniruotė per savaitę, 6 savaites iš eilės.</p>
+    <h2 id="kas-h">Treniruoji rankas, bet jos neauga?</h2>
+    <p class="lead-in">Rankoms lieka kelios serijos treniruotės gale, o svoriai mėnesiais tie patys? Šioje 6 savaičių programoje visas dėmesys skirtas bicepsui ir tricepsui.</p>
     <div class="stats">
       <div><b>1×</b><span>per savaitę prie tavo plano</span></div>
-      <div><b>~55</b><span>minučių su presu pradžioje</span></div>
+      <div><b>~55</b><span>minutės su pilvo presu pradžioje</span></div>
       <div><b>6</b><span>savaitės: 2 lygiai ir lengvesnė savaitė</span></div>
-      <div><b>3</b><span>bicepso ir tricepso supersetai</span></div>
+      <div><b>21</b><span>pratimas su vaizdo instrukcija</span></div>
     </div>
   </div>
 </section>
@@ -707,15 +708,15 @@ HTML = r"""<!doctype html>
   <div class="wrap">
     <div class="drop-head">
       <div>
-        <h2 id="drop-h">Kas laukia salėje</h2>
-        <p class="lead-in">Tie patys video, kuriuos matysi programėlėje: rodau kiekvieną pratimą ir paaiškinu techniką. Paspausk ir pažiūrėk.</p>
+        <h2 id="drop-h">Peržiūrėk 6 pratimus iš programos</h2>
+        <p class="lead-in">Tos pačios vaizdo instrukcijos, kurias matysi programėlėje: rodau kiekvieną pratimą ir paaiškinu techniką.</p>
       </div>
       <p class="mono">6 iš 21 pratimo</p>
     </div>
     <ul class="vgrid">
 @@VIDS@@
     </ul>
-    <p class="vnote">Programėlėje prie kiekvieno pratimo yra video, serijos, kartojimai, poilsis ir pastabos.</p>
+    <p class="vnote">Programėlėje prie kiekvieno pratimo yra vaizdo instrukcija, serijos, kartojimai, poilsis ir pastabos.</p>
   </div>
 </section>
 
@@ -726,12 +727,12 @@ HTML = r"""<!doctype html>
 <section class="sec" aria-labelledby="plan-h">
   <div class="wrap">
     <p class="example-tag">Pavyzdys iš programos</p>
-    <h2 id="plan-h">Kas tavęs laukia</h2>
-    <p class="lead-in">Viena rankų treniruotė nuo preso iki finišo. Sunkiuose pratimuose kas savaitę +2,5 kg arba +1 kartojimas.</p>
+    <h2 id="plan-h">Kaip atrodo treniruotė</h2>
+    <p class="lead-in">Viena rankų treniruotė nuo pilvo preso iki pump finišo. Kai visose serijose pasieki viršutinę kartojimų ribą, kitą kartą pridėk 1–2 kg (grifui 2,5 kg).</p>
     <div class="settypes">@@SETTYPES@@</div>
     <div class="plan-tabs" role="group" aria-label="Lygis">
       <button type="button" data-lvl="1" aria-pressed="true">LVL 1<small>1–3 sav.</small></button>
-      <button type="button" data-lvl="2" aria-pressed="false">LVL 2<small>4–6 sav.</small></button>
+      <button type="button" data-lvl="2" aria-pressed="false">LVL 2<small>4–5 sav.</small></button>
     </div>
 @@PANELS@@
   </div>
@@ -739,7 +740,7 @@ HTML = r"""<!doctype html>
 
 <section class="sec split" aria-labelledby="split-h">
   <div class="wrap">
-    <h2 id="split-h">Kur įsidėti savaitėje</h2>
+    <h2 id="split-h">Kaip įtraukti į savaitės planą</h2>
     <p class="lead-in">Trys dažniausi planai ir vieta rankų dienai.</p>
     <div class="weeks">@@WEEKS@@</div>
     <p class="rule">Taisyklė paprasta: rankų dienos nedaryk dieną prieš krūtinės ar nugaros treniruotę. Jei rankas jau treniruoji su krūtine ar nugara, tą dieną palik po 1–2 pratimus rankoms.</p>
@@ -749,9 +750,9 @@ HTML = r"""<!doctype html>
 <section class="sec appx" id="programele" aria-labelledby="appx-h">
   <div class="wrap">
     <h2 id="appx-h">Programa tavo telefone</h2>
-    <p class="appx-sub">Ne PDF. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
+    <p class="appx-sub">Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
     <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
-      <figure><img src="../img/app/zymejimas.webp" width="620" height="740" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, su kiek darei, ir bandai daugiau.</figcaption></figure>
+      <figure><img src="../img/app/zymejimas.webp" width="620" height="740" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, kokį svorį naudojai, ir bandai daugiau.</figcaption></figure>
       <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai" loading="lazy" decoding="async"><figcaption><b>Pasiekimai ir serijos</b>Ženkliukai už savaitės, 10 dienų ir mėnesio seriją.</figcaption></figure>
       <figure><img src="../img/app/dashboard.webp" width="620" height="999" alt="Programėlė: dienos aktyvumas, žingsniai ir vanduo" loading="lazy" decoding="async"><figcaption><b>Dienos aktyvumas</b>Žingsniai, svoris ir vanduo vienoje vietoje.</figcaption></figure>
     </div>
@@ -766,12 +767,12 @@ HTML = r"""<!doctype html>
       <figure class="yr">@@P_2012@@<span class="big" aria-hidden="true">2012</span><p class="mono">60 kg. Pradžia.</p></figure>
       <figure class="yr">@@P_PROF@@<span class="big" aria-hidden="true">2026</span><p class="mono">IFBB Pro kortelė, Marakešas.</p></figure>
       <div>
-        <p class="quote">Niekas nebuvo duota.</p>
+        <p class="quote">Viską pasiekiau nuosekliu darbu.</p>
         <ul class="timeline">
           <li><b>2012</b><span>Pradėjau sportuoti, svėriau 60 kg.</span></li>
-          <li><b>Vankuveris, Kanada</b><span>2 metai sporto klube: asistentas vadovas ir treneris.</span></li>
-          <li><b>11 metų treneriu</b><span>3 000+ klientų transformacijų: 1:1 koučingas ir Insane Challenge.</span></li>
-          <li><b>2026 lapkritis</b><span>Laimėjau Marakešo Pro Qualifier ir gavau IFBB Pro kortelę.</span></li>
+          <li><b>Vankuveris, Kanada</b><span>Dveji metai sporto klube: vadovo asistentas ir treneris.</span></li>
+          <li><b>11+ metų treneriu</b><span>3 000+ klientų transformacijų: 1:1 koučingas ir Insane Challenge.</span></li>
+          <li><b>2026 m. lapkritis</b><span>Laimėjau Marakešo Pro Qualifier ir gavau IFBB Pro kortelę.</span></li>
         </ul>
         <p class="lead-in">Šią rankų treniruotę sudariau iš to, ką pats darau ir ką duodu savo klientams.</p>
       </div>
@@ -784,7 +785,7 @@ HTML = r"""<!doctype html>
   <div class="wrap" style="position:relative;z-index:1">
     <p class="giant" aria-hidden="true">Real <b>results</b></p>
     <h2 id="res-h" style="color:#fff;margin-top:1.6rem">Klientų pokyčiai</h2>
-    <div class="res-stats"><div><b>3 000+</b><span>transformacijų</span></div><div><b>11 m.</b><span>treneriu</span></div><div><b>IFBB Pro</b><span>nuo 2026 m.</span></div></div>
+    <div class="res-stats"><div><b>3 000+</b><span>transformacijų</span></div><div><b>11+ m.</b><span>treneriu</span></div><div><b>IFBB Pro</b><span>nuo 2026 m.</span></div></div>
     <div class="wall">
 @@WALL@@
     </div>
@@ -798,17 +799,17 @@ HTML = r"""<!doctype html>
     <div class="offer-grid">
       <ul class="incl">
         <li>{{ic:calendar}}<b>6 savaičių programa</b><span>LVL 1, LVL 2 ir lengvesnė 6-a savaitė</span></li>
-        <li>{{ic:play}}<b>Video prie kiekvieno pratimo</b><span>Luko technika, dažnos klaidos, kuo pakeisti aparatą</span></li>
+        <li>{{ic:play}}<b>Vaizdo instrukcija prie kiekvieno pratimo</b><span>Luko technika, dažnos klaidos, kuo pakeisti aparatą</span></li>
         <li>{{ic:dumbbell}}<b>Supersetai, giant setai, dropsetai</b><span>Daugiau darbo per trumpesnį laiką</span></li>
         <li>{{ic:chart}}<b>Aiški progresija</b><span>Kada didinti svorį ir kartojimus</span></li>
         <li>{{ic:bolt}}<b>2 bonusai</b><span>INSANE ABS (12 min.) ir 10 min. pump finišas</span></li>
         <li>{{ic:gift}}<b>Dovana: „3 valgymų sistema“</b><span>PDF su tiksliais gramais ir 10 receptų</span></li>
         <li>{{ic:gift}}<b>Dovana: „6–12–25 metodas“</b><span>PDF, 4 savaičių planas</span></li>
-        <li>{{ic:phone}}<b>Viskas programėlėje</b><span>Žymi svorius ir matai savo istoriją</span></li>
+        <li>{{ic:phone}}<b>Viskas programėlėje</b><span>Žymi svorius ir matai savo progresą</span></li>
       </ul>
       <div class="price">
         <div class="gifts"><figure><img src="../img/arm/bonus-3valgymai.jpg" width="600" height="751" alt="PDF gido „3 valgymų sistema“ viršelis" loading="lazy" decoding="async"><figcaption>3 valgymų sistema<span>PDF · dovana</span></figcaption></figure><figure><img src="../img/arm/bonus-61225.jpg" width="600" height="751" alt="PDF gido „6–12–25 metodas“ viršelis" loading="lazy" decoding="async"><figcaption>6–12–25 metodas<span>PDF · dovana</span></figcaption></figure></div>
-        <p class="mono promo">Winter arc kaina iki gruodžio 23 d.</p>
+        <p class="mono promo">Kalėdinė kaina iki gruodžio 23 d. imtinai</p>
         <div class="row"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s></div>
         @@CLOCK@@
         @@BUY_PRICE@@
@@ -836,7 +837,7 @@ HTML = r"""<!doctype html>
   <div class="wrap">
     <p class="mono">Insane mode · on</p>
     <h2 id="last-h">Rankos neauga savaime</h2>
-    <p>Viena treniruotė per savaitę, 6 savaitės, du lygiai ir presas. Pradėk šią savaitę.</p>
+    <p>Viena treniruotė per savaitę, 6 savaitės, du lygiai ir pilvo presas. Pradėk šią savaitę.</p>
     @@BUY_LAST@@
   </div>
 </section>
