@@ -547,7 +547,7 @@ SEDMENYS_HTML = r"""<!doctype html>
         <li>{{ic:check}}<b>Instrukcija prie kiekvieno pratimo</b><span>Serijos, svoris, kur turi jausti, dažnos klaidos</span></li>
         <li>{{ic:steps}}<b>Starto gidas</b><span>Savaitės planas, baltymai ir kas po 8 savaičių</span></li>
         <li>{{ic:dumbbell}}<b><i class="tag">Bonusas</i>Viršaus treniruotė</b><span>Nugara ir pečiai, trečia diena, jei nori</span></li>
-        <li>{{ic:home}}<b><i class="tag">Bonusas</i>Namų ir kelionių treniruotė</b><span>Kai negali nueiti į salę</span></li>
+        <li>{{ic:fork}}<b><i class="tag">Bonusas</i>Receptų knyga</b><span>Skanūs receptai prie programos</span></li>
         <li>{{ic:bolt}}<b><i class="tag">Bonusas</i>Preso finišeris</b><span>10 minučių, 2–3 kartus per savaitę</span></li>
         <li>{{ic:phone}}<b>Programėlė „Insane Coaching PRO“</b><span>Žymi svorius ir matai progresą, prieiga visam laikui</span></li>
       </ul>
@@ -617,7 +617,7 @@ SEDMENYS_HTML = r"""<!doctype html>
     <div class="faq">
       <details><summary>Ar programa tinka pradedančiajai?</summary><p>Taip. LVL 1 prasideda nuo saugių svorių, o prie kiekvieno pratimo yra video ir apšilimo serijos. Jei salėje esi pirmą kartą, pirmas dvi savaites svorius rinkis labai atsargiai.</p></details>
       <details><summary>Kiek trunka viena treniruotė?</summary><p>Apie 60 minučių: 7–8 pratimai su poilsiu tarp serijų.</p></details>
-      <details><summary>Ar reikia sporto salės?</summary><p>Taip, programa sudaryta sporto salei su treniruokliais. Namų treniruotė yra bonusas dienoms, kai nueiti į salę negali.</p></details>
+      <details><summary>Ar reikia sporto salės?</summary><p>Taip, programa sudaryta sporto salei su treniruokliais.</p></details>
       <details><summary>Ką daryti, jei mano salėje nėra kurio nors aparato?</summary><p>Prie kiekvieno pratimo parašyta, kuo jį pakeisti.</p></details>
       <details><summary>Ar galiu derinti su savo dabartinėmis treniruotėmis?</summary><p>Taip. Šios dvi dienos pakeičia tavo kojų treniruotes. Kitomis dienomis gali treniruoti viršų, lankyti pilates ar daryti kardio, tik ne iškart po kojų ar sėdmenų dienos.</p></details>
       <details><summary>Ar reikės laikytis dietos?</summary><p>Ne. Griežtų dietų čia nėra. Gausi paprastas gaires, kiek baltymų valgyti ir iš ko. Paulina pati valgo skaniai ir išlieka fit visus metus.</p></details>
