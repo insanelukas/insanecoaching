@@ -39,7 +39,7 @@ TIERS = [("9 mėnesiai", 160, "1&nbsp;440&nbsp;€ už 9 mėnesius", 9, False, 1
          ("3 mėnesiai", 250, "750&nbsp;€ už 3 mėnesius", 3, True, 750),
          ("1 mėnuo", 300, "300&nbsp;€ už mėnesį", 1, False, 300)]
 FEATS = ["Individualus sporto planas",
-         "Video paaiškinimai kiekvienam pratimui",
+         "Vaizdo instrukcija prie kiekvieno pratimo",
          "Mitybos planas su kalorijomis ir makroelementais",
          "Rekomendacijos prieš ir po treniruotės",
          "Savaitiniai progreso check-in'ai",
@@ -68,12 +68,12 @@ COMPARE = [("Kaina", "15–45&nbsp;€ vieną kartą", "160–300&nbsp;€ per m
            ("Bendravimas su Luku", "Nėra", "Nuolat, programėlėje"),
            ("Pradžia", "Iškart po apmokėjimo", "Po nemokamo pokalbio")]
 
-FAQ = [("Kaip gausiu programą?", "Paspaudęs „Žiūrėti programą“ susikuri paskyrą ir apmoki kortele per „Stripe“. Programa iš karto atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Prisijungi tuo pačiu el. paštu. Visi žingsniai: <a href=\"../pradzia/\">pradžia programėlėje</a>."),
-       ("Ar mokėsiu kas mėnesį?", "Ne. Už programą moki vieną kartą, prieiga lieka visam laikui. Kas mėnesį mokama tik narystė su Luku."),
-       ("Ar tiks, jei sportuoju neseniai?", "Taip. Abiejose programose yra du lygiai: pradėk nuo LVL 1 ir svorį rinkis tokį, kad technika išliktų iki paskutinio kartojimo. Prie kiekvieno pratimo yra video."),
+FAQ = [("Kaip gausiu programą?", "Programos puslapyje paspaudi pirkimo mygtuką, susikuri paskyrą ir apmoki kortele per „Stripe“. Programa iš karto atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Prisijungi tuo pačiu el. paštu. Visi žingsniai: <a href=\"../pradzia/\">pradžia programėlėje</a>."),
+       ("Ar mokėsiu kas mėnesį?", "Ne. Už programą moki vieną kartą, prieiga lieka visam laikui. Kas mėnesį mokamas tik 1:1 koučingas su Luku."),
+       ("Ar tiks, jei sportuoju neseniai?", "Taip. Abiejose programose yra du lygiai: pradėk nuo LVL 1 ir svorį rinkis tokį, kad technika išliktų iki paskutinio kartojimo. Prie kiekvieno pratimo yra vaizdo instrukcija."),
        ("Ar reikia sporto salės?", "Taip, abi programos sudarytos sporto salei."),
        ("Ką daryti, jei salėje nėra kurio nors aparato?", "Prie kiekvieno pratimo parašyta, kuo jį pakeisti."),
-       ("Kuo skiriasi programa ir narystė su Luku?", "Programa yra paruoštas planas, pagal kurį treniruojiesi pats. Narystėje Lukas sudaro planą ir mitybą tau, kas savaitę peržiūri progresą ir atsako į klausimus."),
+       ("Ar gausiu asmeninę Luko priežiūrą?", "Programa skirta savarankiškoms treniruotėms: gauni paruoštą planą ir vaizdo instrukcijas. Asmeninis sporto ir mitybos planas, savaitinė progreso peržiūra ir atsakymai į klausimus yra 1:1 koučingas su Luku."),
        ("O jei programa netiks?", "Per 14 dienų nuo pirkimo parašyk @insane_lukas arba lukas@insanecoaching.com ir grąžinsiu pinigus."),
        ("Ar galiu padovanoti programą?", "Taip. <a href=\"../dovanos/\">Dovanų puslapyje</a> apmoki ir iš karto gauni kuponą PDF su kodu."),
        ("Kur užduoti klausimą prieš perkant?", "Parašyk „Instagram“ žinute @insane_lukas arba @paulina.smag.")]
@@ -466,12 +466,12 @@ HTML = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>INSANE planai tavo telefone: Luko ir Paulinos programos | Insane Coaching</title>
-<meta name="description" content="Paulinos sėdmenų programa, INSANE ARM DAY ir asmeninė 1:1 narystė su IFBB Pro Luku Smagurausku. Video prie kiekvieno pratimo, viskas programėlėje.">
+<meta name="description" content="Paulinos sėdmenų programa, INSANE ARM DAY ir asmeninis 1:1 koučingas su IFBB Pro Luku Smagurausku. Vaizdo instrukcija prie kiekvieno pratimo, viskas programėlėje.">
 <link rel="canonical" href="https://insanecoaching.com/planai/">
 <meta property="og:url" content="https://insanecoaching.com/planai/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="INSANE planai tavo telefone">
-<meta property="og:description" content="Sėdmenų programa, rankų diena arba asmeninis planas su Luku. Video prie kiekvieno pratimo.">
+<meta property="og:description" content="Sėdmenų programa, rankų programa arba asmeninis planas su Luku. Vaizdo instrukcija prie kiekvieno pratimo.">
 <meta property="og:image" content="https://insanecoaching.com/img/og-planai.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -501,14 +501,14 @@ HTML = r"""<!DOCTYPE html>
 <section class="hero" id="top" aria-labelledby="top-h">
   <div class="wrap hero-grid">
     <div>
-      <h1 id="top-h">Atėjęs į salę<span>žinok, ką daryti</span></h1>
+      <h1 id="top-h">Treniruokis pagal planą<span>matyk savo progresą</span></h1>
       {{auth}}
-      <p class="lead">Luko ir Paulinos programos tavo telefone: video prie kiekvieno pratimo, serijos, kartojimai ir tavo svorių istorija.</p>
+      <p class="lead">Luko ir Paulinos programos tavo telefone: vaizdo instrukcija prie kiekvieno pratimo, aiškus planas ir tavo progresas vienoje programėlėje.</p>
       <nav class="goal" aria-label="Pasirink tikslą">
         <p>Ką nori treniruoti?</p>
         <ul class="chips">
-          <li><a href="#sedmenys" data-ev="goal" data-item="sedmenys">Sėdmenis <small><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</small></a></li>
-          <li><a href="#arm" data-ev="goal" data-item="arm">Rankas <small><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</small></a></li>
+          <li><a href="../sedmenys/" data-ev="goal" data-item="sedmenys">Sėdmenis <small><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</small></a></li>
+          <li><a href="../arm-day/" data-ev="goal" data-item="arm">Rankas <small><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</small></a></li>
           <li><a href="#ppl" data-ev="goal" data-item="ppl">Visą kūną <small>jau greitai</small></a></li>
         </ul>
         <p class="pers"><b>Nori asmeninio plano?</b> Treniruotės, mityba ir savaitinė peržiūra. <a href="#naryste" data-ev="goal" data-item="naryste">1:1 su Luku</a></p>
@@ -516,10 +516,10 @@ HTML = r"""<!DOCTYPE html>
     </div>
     <div class="visual">
       <figure class="slab">@@SLAB@@</figure>
-      <img class="hero-phone" src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlės ekranas: pratimas su video ir svorių žymėjimu" decoding="async" fetchpriority="low">
+      <img class="hero-phone" src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlės ekranas: pratimas su vaizdo instrukcija ir svorių žymėjimu" decoding="async" fetchpriority="low">
       <div class="floats">
-        <a class="float" href="#sedmenys" data-ev="goal" data-item="float_sedmenys">@@F1@@<span><b>Sėdmenų programa</b><span class="meta"><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€ <s data-promo="s">@@S_REG@@&nbsp;€</s> <span data-promo="s">iki @@S_END@@</span></span></span></a>
-        <a class="float" href="#arm" data-ev="goal" data-item="float_arm">@@F2@@<span><b>INSANE ARM DAY</b><span class="meta"><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€ <s data-promo="a">@@A_REG@@&nbsp;€</s> <span data-promo="a">iki @@A_END@@</span></span></span></a>
+        <a class="float" href="../sedmenys/" data-ev="goal" data-item="float_sedmenys">@@F1@@<span><b>Sėdmenų programa</b><span class="meta"><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€ <s data-promo="s">@@S_REG@@&nbsp;€</s> <span data-promo="s">iki @@S_END@@</span></span></span></a>
+        <a class="float" href="../arm-day/" data-ev="goal" data-item="float_arm">@@F2@@<span><b>INSANE ARM DAY</b><span class="meta"><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€ <s data-promo="a">@@A_REG@@&nbsp;€</s> <span data-promo="a">iki @@A_END@@</span></span></span></a>
       </div>
     </div>
   </div>
@@ -528,23 +528,23 @@ HTML = r"""<!DOCTYPE html>
 
 <section class="sec light" id="programos" aria-labelledby="programos-h">
   <div class="wrap">
-    <h2 id="programos-h">Paruoštos programos</h2>
-    <p class="sub">Sumoki vieną kartą. Programa iškart atsiranda programėlėje ir lieka tau visam laikui.</p>
+    <h2 id="programos-h">Pasirink savo programą</h2>
+    <p class="sub">Vienkartinis mokėjimas, jokios prenumeratos. Programa iškart atsiranda programėlėje ir lieka tau visam laikui.</p>
     <div class="shop">
       <article class="prod" id="sedmenys" aria-labelledby="sedmenys-h">
         <a class="media" href="../sedmenys/" tabindex="-1" aria-hidden="true">@@P1@@<span class="timer" data-promo="s">Kalėdinė kaina, liko <i data-left="s">kelios dienos</i></span></a>
         <div class="body">
           <h3 id="sedmenys-h">Paulinos sėdmenų programa</h3>
           <p class="tag">8 savaitės stipresniems ir apvalesniems sėdmenims</p>
-          <p class="for">Kojų dieną vis ieškai naujų pratimų sėdmenims? Paulina jau sudėliojo visas 16 treniruočių.</p>
+          <p class="for">Kojų dieną vis ieškai naujų pratimų sėdmenims? Paulina ir jos treneris Lukas jau sudėliojo visas 16 treniruočių.</p>
           <ul class="specs"><li>8 savaitės</li><li>2 kartai per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
           <ul class="inside">
-            <li>16 treniruočių: kojų ir sėdmenų diena</li>
-            <li>Video, technika ir dažnos klaidos prie kiekvieno pratimo</li>
+            <li>16 treniruočių salėje: kojų ir sėdmenų diena</li>
+            <li>Vaizdo instrukcija ir dažnos klaidos prie kiekvieno pratimo</li>
             <li>Bonusai: viršaus treniruotė, preso finišeris ir receptų knyga</li>
           </ul>
-          <p class="pr"><b><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</b> <s data-promo="s"><span class="vh">kaina po akcijos </span>@@S_REG@@&nbsp;€</s><small data-promo="s">Kalėdinė kaina iki @@S_END@@ Nuo @@S_NEXT@@ kaina @@S_REG@@&nbsp;€.</small></p>
-          <a class="btn btn-ink" href="../sedmenys/" data-ev="program" data-item="sedmenu_programa">Žiūrėti programą</a>
+          <p class="pr"><b><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</b> <s data-promo="s"><span class="vh">kaina po akcijos </span>@@S_REG@@&nbsp;€</s><small data-promo="s">Sutaupai @@S_SAVE@@&nbsp;€. Kalėdinė kaina iki @@S_END@@ imtinai.</small></p>
+          <a class="btn btn-ink" href="../sedmenys/" data-ev="program" data-item="sedmenu_programa">Peržiūrėti programą</a>
           <p class="guar-s">14 dienų pinigų grąžinimo garantija · <a href="../dovanos/#sedmenys">Dovanoti</a></p>
         </div>
       </article>
@@ -554,15 +554,15 @@ HTML = r"""<!DOCTYPE html>
           <h3 id="arm-h">INSANE ARM DAY</h3>
           <p class="tag">6 savaičių rankų programa, ne viena treniruotė</p>
           <p class="for">Bicepsui ir tricepsui lieka keli pratimai treniruotės gale? Pridėk prie savo plano vieną rankų dieną per savaitę.</p>
-          <ul class="specs"><li>6 savaitės</li><li>1 kartas per savaitę</li><li>~60 min.</li><li>2 lygiai</li></ul>
+          <ul class="specs"><li>6 savaitės</li><li>1 kartas per savaitę</li><li>~55 min.</li><li>2 lygiai</li></ul>
           <ul class="inside">
-            <li>Ne viena treniruotė, o 6 savaičių programa: LVL 1, LVL 2 ir lengvesnė 6-a savaitė</li>
+            <li>LVL 1 (1–3 sav.), LVL 2 (4–5 sav.) ir lengvesnė 6-a savaitė</li>
             <li>Sunkūs pratimai ir bicepso bei tricepso supersetai</li>
             <li>Bonusai: INSANE ABS (12 min.) ir 10 min. pump finišas</li>
             <li>Dovanų PDF: „3 valgymų sistema“ ir „6–12–25 metodas“</li>
           </ul>
-          <p class="pr"><b><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</b> <s data-promo="a"><span class="vh">kaina po akcijos </span>@@A_REG@@&nbsp;€</s><small data-promo="a">Kalėdinė kaina iki @@A_END@@ Nuo @@A_NEXT@@ kaina @@A_REG@@&nbsp;€.</small></p>
-          <a class="btn btn-ink" href="../arm-day/" data-ev="program" data-item="insane_arm_day">Žiūrėti programą</a>
+          <p class="pr"><b><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</b> <s data-promo="a"><span class="vh">kaina po akcijos </span>@@A_REG@@&nbsp;€</s><small data-promo="a">Sutaupai @@A_SAVE@@&nbsp;€. Kalėdinė kaina iki @@A_END@@ imtinai.</small></p>
+          <a class="btn btn-ink" href="../arm-day/" data-ev="program" data-item="insane_arm_day">Peržiūrėti programą</a>
           <p class="guar-s">14 dienų pinigų grąžinimo garantija · <a href="../dovanos/#arm">Dovanoti</a></p>
         </div>
       </article>
@@ -608,12 +608,12 @@ HTML = r"""<!DOCTYPE html>
 
 <section class="sec dark" id="app" aria-labelledby="app-h">
   <div class="wrap">
-    <h2 id="app-h">Programa gyvena tavo telefone</h2>
-    <p class="sub">Ne PDF. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“. Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
+    <h2 id="app-h">Visos tavo treniruotės vienoje programėlėje</h2>
+    <p class="sub">Atsidarai „Insane Coaching PRO“ ir matai, ką daryti šiandien ir kokį svorį naudojai praėjusį kartą. Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
     <ul class="feat">
       <li>{{ic:check}}<b>Žymi kiekvieną seriją</b><span>Svoris ir kartojimai išsaugomi</span></li>
       <li>{{ic:chart}}<b>Matai progresą</b><span>Istorija prie kiekvieno pratimo</span></li>
-      <li>{{ic:play}}<b>Video prie pratimo</b><span>Technika ir dažnos klaidos</span></li>
+      <li>{{ic:play}}<b>Vaizdo instrukcijos</b><span>Technika ir dažnos klaidos</span></li>
       <li>{{ic:trophy}}<b>Pasiekimai</b><span>Ženkliukai už savaitės ir mėnesio serijas</span></li>
       <li>{{ic:heart}}<b>Apple Health ir Health Connect</b><span>Treniruotės, kalorijos ir žingsniai įsirašo patys</span></li>
       <li>{{ic:chat}}<b>Su 1:1 planu</b><span>Mityba, ataskaitos ir pokalbis su Luku</span></li>
@@ -621,7 +621,7 @@ HTML = r"""<!DOCTYPE html>
     <p class="get-app"><span>iPhone ir Android:</span> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p>
     <div class="shots" role="region" aria-label="Programėlės ekranai" tabindex="0">
       <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas su dienomis" loading="lazy" decoding="async"><figcaption>Tavo planas</figcaption></figure>
-      <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su video ir serijomis" loading="lazy" decoding="async"><figcaption>Video prie pratimo</figcaption></figure>
+      <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su vaizdo instrukcija ir serijomis" loading="lazy" decoding="async"><figcaption>Vaizdo instrukcija</figcaption></figure>
       <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption>Žymi svorius</figcaption></figure>
       <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai ir greiti veiksmai" loading="lazy" decoding="async"><figcaption>Pasiekimai</figcaption></figure>
       <figure><img src="../img/app/mityba.webp" width="620" height="1129" alt="Programėlė: mitybos planas su makroelementais" loading="lazy" decoding="async"><figcaption>Mityba (asmeninis planas)</figcaption></figure>
@@ -637,7 +637,7 @@ HTML = r"""<!DOCTYPE html>
       <li><h3>Susikurk paskyrą</h3><p>Programos puslapyje paspausk pirkimo mygtuką. Atsidarys Insane Coaching: įrašyk el. paštą ir sugalvok slaptažodį. Jį įsimink, prisijungsi juo ir telefone.</p></li>
       <li><h3>Apmokėk</h3><p>Kortele, „Apple Pay“ arba „Google Pay“ per „Stripe“. Mokėjimas vienkartinis, kvitas atkeliauja el. paštu.</p></li>
       <li><h3>Atsisiųsk programėlę</h3><p>„Insane Coaching PRO“ telefonui. Prisijunk tuo pačiu el. paštu ir slaptažodžiu, ir nupirkta programa jau bus tavo planuose.</p><p class="stores"><a href="@@IOS@@" target="_blank" rel="noopener">App Store</a><a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p></li>
-      <li><h3>Treniruokis</h3><p>Prie kiekvieno pratimo yra video, serijos ir kartojimai. Svorius žymiesi programėlėje ir matai, kaip auga jėga. Nerandi programos? Parašyk @insane_lukas, sutvarkysim per kelias valandas.</p></li>
+      <li><h3>Treniruokis</h3><p>Prie kiekvieno pratimo yra vaizdo instrukcija, serijos ir kartojimai. Svorius žymiesi programėlėje ir matai, kaip auga jėga. Nerandi programos? Parašyk @insane_lukas, sutvarkysim per kelias valandas.</p></li>
     </ol>
   </div>
 </section>
@@ -656,7 +656,7 @@ HTML = r"""<!DOCTYPE html>
       @@BIO@@
       <div>
         <h3>Lukas Smagurauskas</h3>
-        <p>IFBB Pro nuo 2026 m. lapkričio, kai laimėjo Marakešo Pro Qualifier varžybas. Dvejus metus Vankuveryje dirbo sporto klubo vadovo asistentu ir treneriu. Treneriu dirba 11 metų, su juo treniravosi daugiau nei 3&nbsp;000 klientų.</p>
+        <p>IFBB Pro nuo 2026 m. lapkričio, kai laimėjo Marakešo Pro Qualifier varžybas. Dvejus metus Vankuveryje dirbo sporto klubo vadovo asistentu ir treneriu. Treneriu dirba daugiau nei 11 metų: 3&nbsp;000+ klientų transformacijų.</p>
       </div>
     </div>
   </div>
@@ -675,8 +675,8 @@ HTML = r"""<!DOCTYPE html>
 
 <section class="sec light" id="naryste" aria-labelledby="naryste-h">
   <div class="wrap">
-    <h2 id="naryste-h">Narystė su Luku</h2>
-    <p class="sub">Asmeninis 1:1 koučingas: Lukas pats sudaro tavo sporto ir mitybos planą ir kas savaitę peržiūri progresą.</p>
+    <h2 id="naryste-h">1:1 koučingas su Luku</h2>
+    <p class="sub">Lukas pats sudaro tavo sporto ir mitybos planą, kas savaitę peržiūri progresą ir kas mėnesį atnaujina planą.</p>
     <div class="offer">
       <ul class="incl">
 @@FEATS@@
@@ -685,7 +685,7 @@ HTML = r"""<!DOCTYPE html>
 @@TIERS@@
       </div>
     </div>
-    <div class="talk"><a class="btn btn-ink" href="../?go=quiz#lt" data-ev="talk" data-item="naryste">Registruokis nemokamam pokalbiui</a><small>Kuo ilgesnė narystė, tuo mažesnė mėnesio kaina. Paketą išsirinksim per pokalbį.</small></div>
+    <div class="talk"><a class="btn btn-ink" href="../?go=quiz#lt" data-ev="talk" data-item="naryste">Registruokis nemokamam pokalbiui</a><small>Atsakyk į 7 trumpus klausimus ir pasirink pokalbio laiką. Kuo ilgesnis laikotarpis, tuo mažesnė mėnesio kaina.</small></div>
 
     <h2 id="duk-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Dažni klausimai</h2>
     <div class="faq">
@@ -747,8 +747,8 @@ def build(consent=None):
     rep = {
         "@@FONTS@@": A.FONTS, "@@CSS@@": CSS.strip().replace("@@CHECK@@", CHECK) + EXTRA_CSS + ST.CSS, "@@CONSENT@@": consent,
         "@@SCRIPT@@": SCRIPT.strip().replace("@@PROMOS@@", promos) + "\n" + ST.script(),
-        "@@S_PROMO@@": str(s[0]), "@@S_REG@@": str(s[1]), "@@S_END@@": s[3], "@@S_NEXT@@": s[4],
-        "@@A_PROMO@@": str(a[0]), "@@A_REG@@": str(a[1]), "@@A_END@@": a[3], "@@A_NEXT@@": a[4],
+        "@@S_PROMO@@": str(s[0]), "@@S_REG@@": str(s[1]), "@@S_END@@": s[3], "@@S_SAVE@@": str(s[1] - s[0]),
+        "@@A_PROMO@@": str(a[0]), "@@A_REG@@": str(a[1]), "@@A_END@@": a[3], "@@A_SAVE@@": str(a[1] - a[0]),
         "@@IOS@@": IOS, "@@ANDROID@@": ANDROID,
         "@@SLAB@@": A.pic("pro", 720, 960, "Lukas scenoje su IFBB Pro kortele", lazy=False),
         "@@F1@@": '<img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="" decoding="async">',
