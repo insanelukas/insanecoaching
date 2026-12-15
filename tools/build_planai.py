@@ -685,7 +685,7 @@ HTML = r"""<!DOCTYPE html>
 @@TIERS@@
       </div>
     </div>
-    <div class="talk"><a class="btn btn-ink" href="../?go=quiz#lt" data-ev="talk" data-item="naryste">Registruokis nemokamam pokalbiui</a><small>Atsakyk į 7 trumpus klausimus ir pasirink pokalbio laiką. Kuo ilgesnis laikotarpis, tuo mažesnė mėnesio kaina.</small></div>
+    <div class="talk"><a class="btn btn-ink" href="../?go=quiz#lt" data-ev="talk" data-item="naryste">Registruokis nemokamam pokalbiui</a><small>Atsakyk į 9 trumpus klausimus ir pasirink pokalbio laiką. Kuo ilgesnis laikotarpis, tuo mažesnė mėnesio kaina.</small></div>
 
     <h2 id="duk-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Dažni klausimai</h2>
     <div class="faq">
