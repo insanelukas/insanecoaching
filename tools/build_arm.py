@@ -73,7 +73,7 @@ CLIENTS = [
 # Galerija: failas, plotis, aukštis, alt
 GALLERY = [
     ("gym", 720, 900, "Lukas sporto salėje rodo raumenis"),
-    ("yell", 720, 960, "Lukas po serijos šaukia iš jėgos"),
+    ("curl", 720, 960, "Lukas lenkia rankas su trosu"),
     ("coach", 519, 649, "Lukas taiso kliento pozą"),
     ("hang", 720, 960, "Lukas kabo ant skersinio"),
     ("g63", 720, 900, "Lukas su hanteliais prie automobilio"),
