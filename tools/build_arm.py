@@ -325,13 +325,21 @@ h1 sup { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; vertical-align: t
 .offer-grid { margin-top: 2.2rem; display: grid; gap: 1.2rem; align-items: start; }
 @media (min-width: 56rem) { .offer-grid { grid-template-columns: 1.1fr .9fr; gap: 2rem; } }
 .incl { list-style: none; padding: 0; background: #fff; border-radius: 22px; padding: .3rem 1.2rem; border: 1px solid #D3DDE5; }
-.incl li { padding: .95rem 0 .95rem 2.2rem; border-bottom: 1px solid #E2E9EF; position: relative; }
+.incl li { padding: .9rem 0; border-bottom: 1px solid #E2E9EF; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: .9rem; align-items: center; }
 .incl li:last-child { border-bottom: 0; }
-.incl li::before { content: "✓"; position: absolute; left: 0; top: .9rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; font: 700 .8rem/1 var(--sans); background: var(--night); color: #fff; }
+.incl .ic { grid-row: span 2; box-sizing: border-box; width: 2.6rem; height: 2.6rem; padding: .58rem; border-radius: 12px; background: var(--night); color: var(--cyan); }
+.incl b { font-size: 1rem; line-height: 1.25; align-self: end; }
+.incl span { grid-column: 2; font-size: .9rem; line-height: 1.35; color: #4A5968; align-self: start; }
+.auth { list-style: none; padding: 0; margin: 0; width: 100%; max-width: 32rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.auth li { display: grid; align-content: start; gap: .2rem; padding: .75rem .6rem .8rem; border-radius: 14px; background: rgba(16, 25, 34, .42); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); color: #fff; }
+.auth .ic { width: 1.5rem; height: 1.5rem; color: var(--cyan); margin-bottom: .3rem; }
+.auth b { font: 800 clamp(1.3rem, 5.8vw, 1.7rem)/.95 var(--cond); text-transform: uppercase; white-space: nowrap; }
+.auth span { font-size: .74rem; line-height: 1.25; color: #D5E0E9; }
+@media (min-width: 600px) { .auth li { padding: .95rem .9rem 1rem; } .auth span { font-size: .82rem; } }
 .sec.appx { background: #0B131B; color: #E8EEF3; }
 .sec.appx h2 { color: #fff; }
 .appx-sub { margin: 1rem 0 0; max-width: 36rem; color: #D5DDE6; }
-.appx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; align-items: start; max-width: 62rem; }
+.appx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; align-items: start; max-width: 46rem; }
 .appx-grid figure { margin: 0; scroll-snap-align: start; }
 .appx-grid img { display: block; width: 100%; height: auto; border-radius: 1.5rem; box-shadow: 0 0 0 5px #1A2836, 0 20px 50px rgba(0, 0, 0, .5); }
 .appx-grid figcaption { margin-top: .9rem; font-size: .88rem; line-height: 1.4; color: #C3CEDA; }
@@ -588,7 +596,7 @@ def build():
     gal = "".join(pic(f, w, h, alt) for f, w, h, alt in GALLERY)
     tick = "".join("<span>%s</span>" % t for t in ("Max pump", "Heavy curls", "Supersetai", "2 lygiai", "Presas apšilimui", "Winter arc", "Insane mode"))
 
-    html = HTML
+    html = _icons().expand(HTML)
     rep = {
         "@@FONTS@@": FONTS, "@@CSS@@": CSS, "@@PANELS@@": panels.rstrip(), "@@SETTYPES@@": "".join('<div class="st"><h3>%s</h3><p>%s</p></div>' % x for x in SET_TYPES), "@@WEEKS@@": weeks, "@@FAQ@@": faq,
         "@@TICK@@": tick, "@@VIDS@@": vids, "@@WALL@@": wall, "@@GAL@@": gal,
@@ -607,6 +615,12 @@ def build():
     left = re.findall(r"@@[A-Z0-9_]+@@", html)
     assert not left, left
     _b.write("arm-day/index.html", html)
+
+
+def _icons():
+    spec = importlib.util.spec_from_file_location("icons", os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons.py"))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
 
 
 HTML = r"""<!doctype html>
@@ -663,7 +677,8 @@ HTML = r"""<!doctype html>
       <div class="hud b mono" aria-hidden="true"><span>Set 3 / 3</span><span>21 reps</span></div>
     </figure>
     <div class="hero-copy">
-      <p class="sub">Rankų treniruotė, kurią pridedi prie savo savaitės plano. Sunkūs lenkimai, bicepso ir tricepso supersetai ir pump, po kurio rankovės tampa per siauros.</p>
+      {{auth}}
+      <p class="sub">Rankų treniruotė, kurią pridedi prie savo savaitės plano: sunkūs lenkimai, supersetai ir pump.</p>
       <div class="deal">
         <div class="deal-top"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s><span class="when mono promo">Winter arc kaina baigiasi gruodžio 23 d.</span></div>
         @@CLOCK@@
@@ -678,7 +693,7 @@ HTML = r"""<!doctype html>
 <section class="sec" aria-labelledby="kas-h">
   <div class="wrap">
     <h2 id="kas-h">Viena diena. Rankos, kurios matosi.</h2>
-    <p class="lead-in">Ne dar vienas pilnas planas. Tai viena stipri treniruotė, kurią įsidedi į savo savaitę ir darai 6 savaites: 1–3 savaitę LVL 1, 4–5 savaitę LVL 2, o 6-a savaitė lengvesnė, kad kūnas atsigautų ir augtų.</p>
+    <p class="lead-in">Ne dar vienas pilnas planas. Viena stipri rankų treniruotė per savaitę, 6 savaites iš eilės.</p>
     <div class="stats">
       <div><b>1×</b><span>per savaitę prie tavo plano</span></div>
       <div><b>~55</b><span>minučių su presu pradžioje</span></div>
@@ -712,7 +727,7 @@ HTML = r"""<!doctype html>
   <div class="wrap">
     <p class="example-tag">Pavyzdys iš programos</p>
     <h2 id="plan-h">Kas tavęs laukia</h2>
-    <p class="lead-in">Taip atrodo viena rankų treniruotė: daroma iš eilės, nuo preso iki finišo. Sunkiuose pratimuose kas savaitę +2,5 kg arba +1 kartojimas. Programėlėje prie kiekvieno pratimo yra video, technika ir tavo praeitos savaitės svoriai.</p>
+    <p class="lead-in">Viena rankų treniruotė nuo preso iki finišo. Sunkiuose pratimuose kas savaitę +2,5 kg arba +1 kartojimas.</p>
     <div class="settypes">@@SETTYPES@@</div>
     <div class="plan-tabs" role="group" aria-label="Lygis">
       <button type="button" data-lvl="1" aria-pressed="true">LVL 1<small>1–3 sav.</small></button>
@@ -734,14 +749,13 @@ HTML = r"""<!doctype html>
 <section class="sec appx" id="programele" aria-labelledby="appx-h">
   <div class="wrap">
     <h2 id="appx-h">Programa tavo telefone</h2>
-    <p class="appx-sub">Ne PDF failas. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android): salėje atsidarai telefoną ir žinai, ką daryti. Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
+    <p class="appx-sub">Ne PDF. Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
     <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
-      <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas" loading="lazy" decoding="async"><figcaption><b>Tavo planas</b>Atsidarai dienos treniruotę ir spaudi „Pradėti“.</figcaption></figure>
-      <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su video" loading="lazy" decoding="async"><figcaption><b>Video prie kiekvieno pratimo</b>Atsidarai pratimą ir matai, kaip jį atlikti.</figcaption></figure>
-      <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, su kiek darei, ir bandai daugiau.</figcaption></figure>
+      <figure><img src="../img/app/zymejimas.webp" width="620" height="740" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, su kiek darei, ir bandai daugiau.</figcaption></figure>
       <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai" loading="lazy" decoding="async"><figcaption><b>Pasiekimai ir serijos</b>Ženkliukai už savaitės, 10 dienų ir mėnesio seriją.</figcaption></figure>
+      <figure><img src="../img/app/dashboard.webp" width="620" height="999" alt="Programėlė: dienos aktyvumas, žingsniai ir vanduo" loading="lazy" decoding="async"><figcaption><b>Dienos aktyvumas</b>Žingsniai, svoris ir vanduo vienoje vietoje.</figcaption></figure>
     </div>
-    <p class="appx-note">Susijungia su Apple Health ir Android Health Connect: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys. Ekranai iš programėlės, pratimai juose iš kitos programos.</p>
+    <p class="appx-note">Susijungia su Apple Health ir Android Health Connect: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys.</p>
   </div>
 </section>
 
@@ -783,18 +797,14 @@ HTML = r"""<!doctype html>
     <h2 id="kaina-h">Ką gauni</h2>
     <div class="offer-grid">
       <ul class="incl">
-        <li><b>6 savaičių kelias:</b> LVL 1 (1–3 sav.), LVL 2 (4–5 sav.) ir lengvesnė 6-a savaitė</li>
-        <li><b>Video prie kiekvieno pratimo</b> su Luko technika</li>
-        <li><b>Prie sunkių pratimų:</b> apšilimo serijos, technika, dažnos klaidos ir kuo pakeisti aparatą</li>
-        <li><b>Presas apšilimui</b> kiekvienos treniruotės pradžioje</li>
-        <li><b>Supersetai, giant setai ir dropsetai:</b> daugiau darbo per trumpesnį laiką ir didžiausias pump</li>
-        <li><b>Dovana: „3 valgymų sistema“ (PDF):</b> kaip valgau, kai noriu numesti riebalų ir išlaikyti raumenis. Tikslūs gramai ir 10 receptų</li>
-        <li><b>Dovana: „6–12–25 metodas“ (PDF):</b> 4 savaičių planas, 3 pratimai vienam raumeniui, 43 kartojimai per ratą</li>
-        <li><b>Bonusas INSANE ABS:</b> 12 min. preso treniruotė, 3 ratai</li>
-        <li><b>Bonusas 10 min. pump finišas:</b> kai turi mažai laiko arba nori dar daugiau pump</li>
-        <li><b>Prieš ir po:</b> pradžioje ir po 6 savaičių pasimatuok rankos apimtį ir nusifotografuok</li>
-        <li><b>Progresija:</b> kada didinti svorį ir kartojimus</li>
-        <li><b>Viskas programėlėje</b> „Insane Coaching PRO“: žymi svorius ir kartojimus</li>
+        <li>{{ic:calendar}}<b>6 savaičių programa</b><span>LVL 1, LVL 2 ir lengvesnė 6-a savaitė</span></li>
+        <li>{{ic:play}}<b>Video prie kiekvieno pratimo</b><span>Luko technika, dažnos klaidos, kuo pakeisti aparatą</span></li>
+        <li>{{ic:dumbbell}}<b>Supersetai, giant setai, dropsetai</b><span>Daugiau darbo per trumpesnį laiką</span></li>
+        <li>{{ic:chart}}<b>Aiški progresija</b><span>Kada didinti svorį ir kartojimus</span></li>
+        <li>{{ic:bolt}}<b>2 bonusai</b><span>INSANE ABS (12 min.) ir 10 min. pump finišas</span></li>
+        <li>{{ic:gift}}<b>Dovana: „3 valgymų sistema“</b><span>PDF su tiksliais gramais ir 10 receptų</span></li>
+        <li>{{ic:gift}}<b>Dovana: „6–12–25 metodas“</b><span>PDF, 4 savaičių planas</span></li>
+        <li>{{ic:phone}}<b>Viskas programėlėje</b><span>Žymi svorius ir matai savo istoriją</span></li>
       </ul>
       <div class="price">
         <div class="gifts"><figure><img src="../img/arm/bonus-3valgymai.jpg" width="600" height="751" alt="PDF gido „3 valgymų sistema“ viršelis" loading="lazy" decoding="async"><figcaption>3 valgymų sistema<span>PDF · dovana</span></figcaption></figure><figure><img src="../img/arm/bonus-61225.jpg" width="600" height="751" alt="PDF gido „6–12–25 metodas“ viršelis" loading="lazy" decoding="async"><figcaption>6–12–25 metodas<span>PDF · dovana</span></figcaption></figure></div>

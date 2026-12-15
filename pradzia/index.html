@@ -94,10 +94,12 @@ h3 { font: 800 1.65rem/1 var(--display); text-transform: uppercase; }
 .pers { margin: 1.1rem 0 0; font-size: .95rem; color: var(--on-dark-2); max-width: 34rem; }
 .pers b { color: #fff; }
 .pers a { color: var(--ice); font-weight: 700; white-space: nowrap; }
-@media (max-width: 859px) { .hero .stats { display: none; } }
-.stats { list-style: none; padding: 1.4rem 0 0; margin: 2rem 0 0; border-top: 1px solid rgba(191, 230, 255, .2); display: flex; flex-wrap: wrap; gap: 1.1rem 2.6rem; }
-.stats b { display: block; font: 800 2rem/1 var(--display); color: #fff; text-transform: uppercase; }
-.stats span { display: block; margin-top: .3rem; font-size: .86rem; color: var(--on-dark-2); }
+.auth { list-style: none; padding: 0; margin: 1.3rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; max-width: 34rem; }
+.auth li { display: grid; align-content: start; gap: .2rem; padding: .75rem .6rem .8rem; border-radius: 14px; background: rgba(191, 230, 255, .07); box-shadow: inset 0 0 0 1px rgba(191, 230, 255, .22); }
+.auth .ic { width: 1.5rem; height: 1.5rem; color: var(--ice); margin-bottom: .3rem; }
+.auth b { font: 800 clamp(1.1rem, 5vw, 1.45rem)/1 var(--display); text-transform: uppercase; color: #fff; white-space: nowrap; }
+.auth span { font-size: .74rem; line-height: 1.25; color: var(--on-dark-2); }
+@media (min-width: 600px) { .auth { gap: .8rem; } .auth li { padding: 1rem 1rem 1.05rem; } .auth span { font-size: .84rem; } }
 
 .visual { position: relative; width: min(100%, 27rem); margin-inline: auto; padding-bottom: 5.5rem; }
 @media (min-width: 60rem) { .visual { padding-bottom: 0; margin-right: 0; } }

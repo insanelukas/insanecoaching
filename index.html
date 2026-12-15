@@ -120,19 +120,24 @@ p, figure { margin: 0; }
 
 /* Header */
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--iron); color: var(--iron-fg); border-bottom: 1px solid var(--iron-line); }
-.top .wrap { display: flex; align-items: center; gap: .75rem; min-height: 3.75rem; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; min-height: 3.75rem; }
 .brand { display: grid; line-height: 1.1; text-decoration: none; margin-right: auto; }
 .brand b { font: 700 clamp(.85rem, 3.6vw, 1rem)/1.1 var(--sans); letter-spacing: .08em; white-space: nowrap; }
 @media (min-width: 60rem) { .brand b { letter-spacing: .14em; } }
 .brand span { font-size: .78rem; color: var(--iron-mute); }
-.top-link { color: var(--iron-fg); font: 600 .85rem/1 var(--sans); text-decoration: none; white-space: nowrap; padding: .75rem .1rem .6rem; border-bottom: 2px solid var(--mark); }
+.top-nav { order: 5; flex: 1 0 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--iron-line); margin-inline: calc(-1 * var(--gut-l)) calc(-1 * var(--gut-r)); padding-inline: var(--gut-l) var(--gut-r); }
+.top-nav::-webkit-scrollbar { display: none; }
+.top-link { appearance: none; background: none; border: 0; margin: 0; cursor: pointer; color: var(--iron-fg); font: 600 .85rem/1 var(--sans); text-decoration: none; white-space: nowrap; padding: .85rem 0; }
 .top-link:hover { color: var(--mark); }
-@media (max-width: 30rem) { .top .wrap { gap: .55rem; } .brand b { font-size: .74rem; letter-spacing: .04em; } .brand span { font-size: .68rem; } .top-link { font-size: .78rem; } .seg button { padding: .4rem .5rem; } }
+#club-open::after { content: ""; display: inline-block; width: .4rem; height: .4rem; margin-left: .35rem; border-radius: 50%; background: var(--mark); vertical-align: .12em; }
+#results, #start, #faq { scroll-margin-top: 6.5rem; }
+@media (max-width: 30rem) { .top .wrap { column-gap: .55rem; } .brand b { font-size: .74rem; letter-spacing: .04em; } .brand span { font-size: .68rem; } .top-link { font-size: .82rem; } .seg button { padding: .4rem .5rem; } }
+@media (max-width: 59.99rem) { .top .btn { min-height: 2.25rem; padding: .35rem .75rem; font-size: .8rem; } html[lang="en"] .top-nav { justify-content: flex-start; gap: 1.5rem; } }
+@media (min-width: 60rem) { .top .wrap { flex-wrap: nowrap; } .top-nav { order: 0; flex: 0 1 auto; justify-content: flex-start; gap: 1.6rem; overflow: visible; border-top: 0; margin: 0 .6rem 0 0; padding: 0; } #results, #start, #faq { scroll-margin-top: 4.5rem; } }
 .seg { display: inline-flex; border: 1px solid var(--iron-line); border-radius: 3px; overflow: hidden; }
 .seg button { background: transparent; color: var(--iron-mute); border: 0; padding: .4rem .65rem; font: 600 .8rem/1 var(--sans); cursor: pointer; min-height: 2.25rem; }
 .seg button[aria-pressed="true"] { background: var(--iron-fg); color: var(--iron); }
-.top .btn { display: none; }
-@media (min-width: 60rem) { .top .btn { display: inline-flex; } }
+.top .btn { display: inline-flex; }
 
 /* Hero: headline, the whole story video, the numbers and the button fit one phone screen. The video is never cropped or covered. */
 .hero { background: var(--iron); color: var(--iron-fg); }
@@ -440,6 +445,31 @@ body.bar-on .nudge { bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)); }
 /* Booking dialog: seven one-tap questions that build a character, one answer screen in the middle, then the calendar */
 dialog#book { border: 0; padding: 0; width: min(34rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); background: var(--paper); color: var(--paper-ink); border-radius: 4px; overflow: auto; }
 dialog#book::backdrop { background: var(--scrim); }
+dialog#club { border: 0; padding: 0; width: min(25rem, calc(100vw - 32px)); background: var(--iron); color: var(--iron-fg); border-radius: 6px; box-shadow: 0 24px 70px rgba(0, 0, 0, .5); }
+dialog#club::backdrop { background: var(--scrim); }
+.club { position: relative; display: grid; gap: .75rem; padding: 1.7rem 1.4rem 1.5rem; }
+.club .x { position: absolute; top: .3rem; right: .3rem; color: var(--iron-mute); }
+.club-k { justify-self: start; margin: 0; font: 700 .8rem/1 var(--sans); background: var(--mark); color: var(--on-mark); padding: .4rem .6rem; border-radius: 3px; }
+.club h2 { margin: .2rem 0 0; font: italic 700 clamp(2.4rem, 11vw, 3rem)/.9 var(--arcade); text-transform: uppercase; }
+.club-sub { margin: 0; color: var(--iron-mute); font-size: var(--t0); line-height: 1.45; }
+.club-sub b { color: var(--iron-fg); }
+.club form { display: grid; gap: .6rem; margin-top: .4rem; }
+.club label { font: 600 var(--t-1)/1.2 var(--sans); }
+.club input[type="email"] { width: 100%; min-height: 3rem; padding: .6rem .8rem; font: 400 1rem/1.2 var(--sans); color: var(--iron-fg); background: #101215; border: 1px solid var(--iron-line); border-radius: 3px; }
+.club input[type="email"]:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.club .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.club .btn { width: 100%; }
+.club-err { margin: 0; color: #FFB4A8; font-size: var(--t-1); }
+.club small { color: var(--iron-mute); font-size: .8rem; line-height: 1.4; }
+.club small a { color: inherit; }
+#club-done { margin: .3rem 0 0; font-size: var(--t0); line-height: 1.45; }
+.appshots { list-style: none; margin: 0; padding: 4px 4px .6rem; display: grid; grid-auto-flow: column; grid-auto-columns: min(62%, 14.5rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.appshots::-webkit-scrollbar { display: none; }
+.appshots li { scroll-snap-align: start; display: grid; gap: .25rem; align-content: start; }
+.appshots img { display: block; width: 100%; height: auto; aspect-ratio: 620 / 1000; object-fit: cover; object-position: top; border-radius: 1.4rem; box-shadow: 0 0 0 4px #2A2F35, 0 18px 44px rgba(0, 0, 0, .45); margin-bottom: .7rem; }
+.appshots b { font-size: var(--t0); }
+.appshots span { color: var(--iron-mute); font-size: var(--t-1); line-height: 1.4; }
+@media (min-width: 56rem) { .appshots { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; overflow: visible; max-width: 58rem; } }
 @media (max-width: 40rem) { dialog#book { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 10px 10px 0 0; max-height: 94dvh; } }
 .dlg { padding: 1rem var(--gut-r) calc(1.1rem + env(safe-area-inset-bottom, 0px)) var(--gut-l); display: grid; gap: .9rem; }
 @media (min-width: 40rem) { .dlg { padding: 1.4rem 1.5rem 1.5rem; gap: 1.1rem; } }
@@ -678,13 +708,19 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       <b>INSANE COACHING</b>
       <span>Lukas Smagurauskas</span>
     </a>
-    <a class="top-link" href="/planai/" data-l="lt" hidden>Programos</a>
-    <a class="top-link" href="https://insanechallenge.lt/" data-l="lt" hidden>Iššūkis</a>
+    <nav class="top-nav" data-aria-en="Sections" data-aria-lt="Meniu" aria-label="Sections">
+      <a class="top-link" href="/planai/" data-l="lt" hidden>Programos</a>
+      <a class="top-link" href="https://insanechallenge.lt/" data-l="lt" hidden>Iššūkis</a>
+      <button type="button" class="top-link" id="club-open" aria-haspopup="dialog" data-l="lt" hidden>Insane Club</button>
+      <a class="top-link" href="#results"><span data-l="en">Results</span><span data-l="lt" hidden>Rezultatai</span></a>
+      <a class="top-link" href="#start" data-l="en">How it works</a>
+      <a class="top-link" href="#faq" data-l="en">FAQ</a>
+    </nav>
     <div class="seg" role="group" aria-label="Language / Kalba">
       <button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button>
       <button type="button" id="lang-lt" data-set-lang="lt" aria-pressed="false">LT</button>
     </div>
-    <button type="button" class="btn btn-main btn-small" data-book="header"><span data-l="en">Book a free call</span><span data-l="lt" hidden>Registruokis pokalbiui</span></button>
+    <button type="button" class="btn btn-main btn-small" data-book="header"><span data-l="en">Book a call</span><span data-l="lt" hidden>1:1 su Luku</span></button>
   </div>
 </header>
 
@@ -1251,6 +1287,21 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     </div>
   </section>
 
+  <section class="band band-iron" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="app-h"><span data-l="en">Your plan, food and check-ins in one app.</span><span data-l="lt" hidden>Planas, mityba ir ataskaitos vienoje programėlėje.</span></h2>
+        <p class="lede"><span data-l="en">Insane Coaching PRO, on iPhone and Android.</span><span data-l="lt" hidden>„Insane Coaching PRO“, iPhone ir Android.</span></p>
+      </div>
+      <ul class="appshots" tabindex="0" data-aria-en="App screens. Swipe for more." data-aria-lt="Programėlės ekranai. Braukite, kad pamatytumėte daugiau.">
+        <li><img src="img/app/mityba.webp" width="620" height="1129" loading="lazy" decoding="async" alt="App screen: meal plan with calories and macros" data-alt-lt="Programėlės ekranas: mitybos planas su kalorijomis ir makroelementais"><b><span data-l="en">Meal plan</span><span data-l="lt" hidden>Mitybos planas</span></b><span><span data-l="en">Calories, macros and swaps for every meal</span><span data-l="lt" hidden>Kalorijos, makro ir pakaitalai kiekvienam valgymui</span></span></li>
+        <li><img src="img/app/serijos.webp" width="620" height="1129" loading="lazy" decoding="async" alt="App screen: exercise video and set logging" data-alt-lt="Programėlės ekranas: pratimo video ir serijų žymėjimas"><b><span data-l="en">Training</span><span data-l="lt" hidden>Treniruotės</span></b><span><span data-l="en">A video for every exercise, you log each set</span><span data-l="lt" hidden>Video prie kiekvieno pratimo, žymi kiekvieną seriją</span></span></li>
+        <li><img src="img/app/dashboard.webp" width="620" height="999" loading="lazy" decoding="async" alt="App screen: weekly check-in, steps, weight and water" data-alt-lt="Programėlės ekranas: savaitės ataskaita, žingsniai, svoris ir vanduo"><b><span data-l="en">Weekly check-in</span><span data-l="lt" hidden>Savaitės ataskaita</span></b><span><span data-l="en">Weight, steps, sleep and water, and a button to text me</span><span data-l="lt" hidden>Svoris, žingsniai, miegas, vanduo ir mygtukas „Parašyk Lukui“</span></span></li>
+        <li><img src="img/app/pasiekimai.webp" width="620" height="805" loading="lazy" decoding="async" alt="App screen: streak badges" data-alt-lt="Programėlės ekranas: pasiekimų ženkliukai"><b><span data-l="en">Streaks</span><span data-l="lt" hidden>Pasiekimai</span></b><span><span data-l="en">Badges for a week, 10 days and a month in a row</span><span data-l="lt" hidden>Ženkliukai už savaitės, 10 dienų ir mėnesio seriją</span></span></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="band" id="start" aria-labelledby="start-h">
     <div class="wrap">
       <div class="section-head"><h2 id="start-h"><span data-l="en">How we start</span><span data-l="lt" hidden>Kaip pradedam</span></h2></div>
@@ -1394,6 +1445,24 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     </div>
   </div>
 </div>
+
+<dialog id="club" aria-labelledby="club-h">
+  <div class="club">
+    <button type="button" class="x" id="club-close" aria-label="Uždaryti">×</button>
+    <p class="club-k">Jau greitai</p>
+    <h2 id="club-h">Insane Club</h2>
+    <p class="club-sub"><b>Programėlės prenumerata.</b> Palik el. paštą ir sužinosi pirmas, kada startuojam.</p>
+    <form id="club-form" novalidate>
+      <label for="club-email">Tavo el. paštas</label>
+      <input type="email" id="club-email" name="email" autocomplete="email" inputmode="email" placeholder="tavo@pastas.lt" required aria-describedby="club-msg">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn btn-main" id="club-btn">Pranešk man</button>
+      <p class="club-err" id="club-msg" role="alert" hidden></p>
+      <small>Parašysiu, kai Insane Club startuos. <a href="privatumas/#lt">Privatumas</a></small>
+    </form>
+    <p id="club-done" tabindex="-1" hidden><b>Ačiū!</b> Išsiunčiau patvirtinimo laišką: paspausk jame nuorodą, ir parašysiu, kai startuosim.</p>
+  </div>
+</dialog>
 
 <dialog id="book" data-aria-en="Book a free call: 7 quick questions" data-aria-lt="Registracija pokalbiui: 7 trumpi klausimai">
   <div class="dlg">
@@ -2349,6 +2418,55 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       ask.hidden = true; ans.hidden = false;
       try { (window.dataLayer = window.dataLayer || []).push({ event: "swap_guess", pick: c.getAttribute("data-pick") }); } catch (err) {}
     });
+  });
+})();
+</script>
+<script>
+/* INSANE CLUB laukiančiųjų sąrašas: adresas keliauja tik į MailerLite. */
+(function () {
+  var dlg = document.getElementById("club"), opener = document.getElementById("club-open");
+  if (!dlg || !opener) return;
+  var URL_ = "https://assets.mailerlite.com/jsonp/292953/forms/206923645371549078/subscribe",
+      form = document.getElementById("club-form"), input = document.getElementById("club-email"), btn = document.getElementById("club-btn"),
+      msg = document.getElementById("club-msg"), done = document.getElementById("club-done"), busy = false, label = btn.textContent;
+  function consent() { try { return localStorage.getItem("ic-consent"); } catch (e) { return null; } }
+  function ev(name) { try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: name }); } catch (e) {} }
+  function open() { if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", ""); ev("club_open"); if (!form.hidden) input.focus(); }
+  function close() { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); }
+  opener.addEventListener("click", open);
+  document.getElementById("club-close").addEventListener("click", close);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+  if (/[?&]go=club(&|$)/.test(location.search)) setTimeout(open, 400);
+  function say(t) { msg.textContent = t; msg.hidden = !t; if (t) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid"); }
+  function joined(real) {
+    form.hidden = true; done.hidden = false; done.focus();
+    if (!real) return;
+    ev("club_join");
+    if (consent() !== "all") return;
+    try {
+      if (window.gtag) window.gtag("event", "sign_up", { method: "club_waitlist" });
+      if (window.fbq) window.fbq("track", "Lead", { content_name: "club_waitlist" });
+    } catch (e) {}
+  }
+  input.addEventListener("input", function () { if (!msg.hidden) say(""); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var v = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { say(v ? "Patikrink adresą: atrodo, kad jame klaida." : "Įrašyk savo el. paštą."); input.focus(); return; }
+    if (form.elements.website.value) { joined(false); return; }
+    busy = true; btn.disabled = true; btn.textContent = "Siunčiu…"; say("");
+    var fd = new FormData(); fd.append("fields[email]", v); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+    var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(URL_, { method: "POST", body: fd, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.success) { joined(true); return; }
+        var wrong = j && j.errors && j.errors.fields && j.errors.fields.email;
+        say(wrong ? "Patikrink adresą: atrodo, kad jame klaida." : "Nepavyko išsiųsti. Pabandyk dar kartą.");
+      })
+      .catch(function () { say("Nepavyko išsiųsti. Patikrink ryšį ir pabandyk dar kartą arba parašyk lukas@insanecoaching.com."); })
+      .then(function () { clearTimeout(timer); busy = false; btn.disabled = false; btn.textContent = label; });
   });
 })();
 </script>
