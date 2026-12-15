@@ -71,7 +71,7 @@ COMPARE = [("Kaina", "15–45&nbsp;€ vieną kartą", "160–300&nbsp;€ per m
 FAQ = [("Kaip gausiu programą?", "Paspaudęs „Žiūrėti programą“ susikuri paskyrą ir apmoki kortele per „Stripe“. Programa iš karto atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Prisijungi tuo pačiu el. paštu. Visi žingsniai: <a href=\"../pradzia/\">pradžia programėlėje</a>."),
        ("Ar mokėsiu kas mėnesį?", "Ne. Už programą moki vieną kartą, prieiga lieka visam laikui. Kas mėnesį mokama tik narystė su Luku."),
        ("Ar tiks, jei sportuoju neseniai?", "Taip. Abiejose programose yra du lygiai: pradėk nuo LVL 1 ir svorį rinkis tokį, kad technika išliktų iki paskutinio kartojimo. Prie kiekvieno pratimo yra video."),
-       ("Ar reikia sporto salės?", "Taip, abi programos sudarytos sporto salei. Sėdmenų programoje yra namų treniruotė dienoms, kai į salę nueiti negali."),
+       ("Ar reikia sporto salės?", "Taip, abi programos sudarytos sporto salei."),
        ("Ką daryti, jei salėje nėra kurio nors aparato?", "Prie kiekvieno pratimo parašyta, kuo jį pakeisti."),
        ("Kuo skiriasi programa ir narystė su Luku?", "Programa yra paruoštas planas, pagal kurį treniruojiesi pats. Narystėje Lukas sudaro planą ir mitybą tau, kas savaitę peržiūri progresą ir atsako į klausimus."),
        ("O jei programa netiks?", "Per 14 dienų nuo pirkimo parašyk @insane_lukas arba lukas@insanecoaching.com ir grąžinsiu pinigus."),
@@ -541,7 +541,7 @@ HTML = r"""<!DOCTYPE html>
           <ul class="inside">
             <li>16 treniruočių: kojų ir sėdmenų diena</li>
             <li>Video, technika ir dažnos klaidos prie kiekvieno pratimo</li>
-            <li>3 bonusai: viršaus, namų ir preso treniruotės</li>
+            <li>Bonusai: viršaus treniruotė, preso finišeris ir receptų knyga</li>
           </ul>
           <p class="pr"><b><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</b> <s data-promo="s"><span class="vh">kaina po akcijos </span>@@S_REG@@&nbsp;€</s><small data-promo="s">Kalėdinė kaina iki @@S_END@@ Nuo @@S_NEXT@@ kaina @@S_REG@@&nbsp;€.</small></p>
           <a class="btn btn-ink" href="../sedmenys/" data-ev="program" data-item="sedmenu_programa">Žiūrėti programą</a>
@@ -687,16 +687,6 @@ HTML = r"""<!DOCTYPE html>
     </div>
     <div class="talk"><a class="btn btn-ink" href="../?go=quiz#lt" data-ev="talk" data-item="naryste">Registruokis nemokamam pokalbiui</a><small>Kuo ilgesnė narystė, tuo mažesnė mėnesio kaina. Paketą išsirinksim per pokalbį.</small></div>
 
-    <h2 id="cmp-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Programa ar narystė?</h2>
-    <div class="cmp" role="region" aria-labelledby="cmp-h" tabindex="0">
-      <table>
-        <thead><tr><td></td><th scope="col">Paruošta programa</th><th scope="col">Narystė su Luku</th></tr></thead>
-        <tbody>
-@@COMPARE@@
-        </tbody>
-      </table>
-    </div>
-
     <h2 id="duk-h" style="margin-top: clamp(4rem, 9vw, 6rem)">Dažni klausimai</h2>
     <div class="faq">
 @@FAQ@@
@@ -767,7 +757,7 @@ def build(consent=None):
         "@@P2@@": A.pic("gym", 720, 900, "Lukas sporto salėje"),
         "@@PROOF@@": proof, "@@BIO@@": A.pic("coach2", 540, 675, "Lukas taiso kliento pozą prieš varžybas"),
         "@@FEATS@@": "\n".join("        <li>%s</li>" % f for f in FEATS), "@@TIERS@@": tiers,
-        "@@COMPARE@@": compare, "@@FAQ@@": faq,
+        "@@FAQ@@": faq,
         "@@MORE@@": "\n".join('      <figure><img src="../img/%s.jpg" width="%d" height="%d" alt="Kliento nuotraukos prieš ir po" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % m for m in MORE),
         "@@STORY@@": ST.html("../", "#programos", "Rinktis programą", "story_planai"),
     }
