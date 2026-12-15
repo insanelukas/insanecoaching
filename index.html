@@ -442,7 +442,7 @@ body.bar-on .nudge { bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)); }
 .nudge-x { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; background: transparent; border: 0; color: var(--paper-mute); font: 400 1.6rem/1 var(--sans); cursor: pointer; }
 @keyframes nudge-in { from { transform: translateY(18px); opacity: 0; } }
 
-/* Booking dialog: seven one-tap questions that build a character, one answer screen in the middle, then the calendar */
+/* Booking dialog: nine one-tap questions, one answer screen in the middle, then the calendar */
 dialog#book { border: 0; padding: 0; width: min(34rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); background: var(--paper); color: var(--paper-ink); border-radius: 4px; overflow: auto; }
 dialog#book::backdrop { background: var(--scrim); }
 dialog#club { border: 0; padding: 0; width: min(25rem, calc(100vw - 32px)); background: var(--iron); color: var(--iron-fg); border-radius: 6px; box-shadow: 0 24px 70px rgba(0, 0, 0, .5); }
@@ -486,6 +486,7 @@ dialog#club::backdrop { background: var(--scrim); }
 .q-sub { font-size: var(--t-1); color: var(--paper-mute); line-height: 1.45; margin-top: -.35rem; }
 .opts { display: grid; gap: .5rem; }
 .opts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .opt { text-align: left; background: var(--paper); color: var(--paper-ink); border: 1.5px solid var(--paper-line); border-radius: 4px; padding: .8rem 1rem; font: 500 var(--t0)/1.3 var(--sans); cursor: pointer; min-height: 3.1rem; }
 .opts.three .opt { text-align: center; min-height: 4rem; padding: .6rem .25rem; font: 600 var(--t1)/1.15 var(--sans); font-variant-numeric: tabular-nums; }
 /* question 1: sex and age in one tap */
@@ -575,6 +576,7 @@ dialog#book.game-on { --g-bg: #101215; --g-panel: #1A1D21; --g-line: #2E333A; --
 .sheet-k { font: italic 600 .8rem/1 var(--arcade); letter-spacing: .06em; text-transform: uppercase; color: var(--iron-mute); }
 .sheet-name { font: italic 700 clamp(1.7rem, 8vw, 2.2rem)/.95 var(--arcade); text-transform: uppercase; color: var(--mark); overflow-wrap: anywhere; }
 .sheet-goal { font-size: var(--t-1); line-height: 1.35; }
+.sheet-focus { font-size: var(--t-1); line-height: 1.35; font-weight: 600; margin-top: .2rem; }
 .sheet .g-stats { margin-top: .25rem; max-width: 15rem; }
 @media (min-width: 22rem) { .sheet-t { grid-template-columns: minmax(0, 1fr) minmax(8.6rem, auto); column-gap: 1rem; align-items: center; } .sheet-t > * { grid-column: 1; } .sheet-t > .g-stats { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; } }
 /* v16: the last screen opens with the scene made for these answers; the still under the clip is its first frame */
@@ -734,7 +736,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
         <p class="lede"><span data-l="en">How many days can you train? What do you like to eat? I build your training and nutrition plan around that, and it adapts to your work, business and family. Every week I review your results and tell you what to change, so you keep progressing.</span><span data-l="lt" hidden>Kiek dienų gali skirti sportui? Ką mėgsti valgyti? Pagal tai sudarysiu tavo sporto ir mitybos planą, kuris prisitaiko prie darbo, verslo ir šeimos. Kas savaitę peržiūrėsiu rezultatus ir pasakysiu, ką keisti, kad progresas nesustotų.</span></p>
         <div class="cta-row">
           <button type="button" class="btn btn-main" id="hero-cta" data-book="hero"><span data-l="en">Book a free call</span><span data-l="lt" hidden>Registruokis nemokamam pokalbiui</span></button>
-          <p class="micro"><span data-l="en">7 quick questions, about a minute, then you pick a time. I take only a few new clients each month.</span><span data-l="lt" hidden>7 trumpi klausimai, apie minutę, tada pasirenki laiką. Kas mėnesį priimu tik kelis naujus klientus.</span></p>
+          <p class="micro"><span data-l="en">9 quick questions, 1–2 minutes, then you pick a time. I take only a few new clients each month.</span><span data-l="lt" hidden>9 trumpi klausimai, 1–2 minutės, tada pasirenki laiką. Kas mėnesį priimu tik kelis naujus klientus.</span></p>
         </div>
       </div>
       <div class="reel paused" id="reel" tabindex="0" role="region" aria-roledescription="carousel" data-aria-en="Lukas's story: stage, training, food. Tap or use the arrow keys to skip." data-aria-lt="Luko istorija: scena, treniruotės, maistas. Spausk arba naudok rodykles kadrams perjungti.">
@@ -1464,17 +1466,17 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
   </div>
 </dialog>
 
-<dialog id="book" data-aria-en="Book a free call: 7 quick questions" data-aria-lt="Registracija pokalbiui: 7 trumpi klausimai">
+<dialog id="book" data-aria-en="Book a free call: 9 quick questions" data-aria-lt="Registracija pokalbiui: 9 trumpi klausimai">
   <div class="dlg">
     <div class="dlg-top">
-      <div class="prog" id="prog" aria-live="polite"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><span id="prog-txt">1 / 7</span></div>
+      <div class="prog" id="prog" aria-live="polite"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span id="prog-txt">1 / 9</span></div>
       <button type="button" class="x" id="book-close" data-aria-en="Close" data-aria-lt="Uždaryti">×</button>
     </div>
     <div class="pbar" id="pbar" hidden><img id="pbar-img" width="42" height="52" decoding="async" alt=""><b id="pbar-name"></b><span id="pbar-why"></span></div>
 
     <div class="step game who" data-step="1">
       <div class="g-arena" aria-hidden="true"><i class="g-beam"></i><i class="g-haze"></i><i class="g-haze b"></i></div>
-      <p class="q-by"><img src="img/avatar.jpg" width="96" height="96" alt=""><span><span data-l="en">7 quick questions, about a minute. Your answers help me prepare for our call.</span><span data-l="lt" hidden>7 trumpi klausimai, apie minutę. Pagal atsakymus pasiruošiu mūsų pokalbiui.</span></span></p>
+      <p class="q-by"><img src="img/avatar.jpg" width="96" height="96" alt=""><span><span data-l="en">9 quick questions, 1–2 minutes. Your answers help me prepare for our call.</span><span data-l="lt" hidden>9 trumpi klausimai, 1–2 minutės. Pagal atsakymus pasiruošiu mūsų pokalbiui.</span></span></p>
       <h3 tabindex="-1"><span data-l="en">Let's start with you</span><span data-l="lt" hidden>Pradėkime nuo tavęs</span></h3>
       <p class="g-sub"><span data-l="en">Pick your sex and age group. Next, you'll choose your goal.</span><span data-l="lt" hidden>Pasirink lytį ir amžiaus grupę. Kitame žingsnyje pasirinksi savo tikslą.</span></p>
       <div class="who-set" role="group" aria-labelledby="who-m">
@@ -1545,7 +1547,22 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       </div>
     </div>
 
-    <div class="step game drive" data-step="3" hidden>
+    <div class="step" data-step="3" hidden>
+      <h3 tabindex="-1"><span data-l="en">What do you most want to improve?</span><span data-l="lt" hidden>Ką labiausiai nori patobulinti?</span></h3>
+      <p class="q-sub"><span data-l="en">It tells me where your plan needs extra focus.</span><span data-l="lt" hidden>Taip žinosiu, kam plane skirti daugiau dėmesio.</span></p>
+      <div class="opts two">
+        <button type="button" class="opt" data-q="focus" data-v="arms"><span data-l="en">Arms</span><span data-l="lt" hidden>Rankas</span></button>
+        <button type="button" class="opt" data-q="focus" data-v="shoulders"><span data-l="en">Shoulders</span><span data-l="lt" hidden>Pečius</span></button>
+        <button type="button" class="opt" data-q="focus" data-v="chest"><span data-l="en">Chest</span><span data-l="lt" hidden>Krūtinę</span></button>
+        <button type="button" class="opt" data-q="focus" data-v="back"><span data-l="en">Back</span><span data-l="lt" hidden>Nugarą</span></button>
+        <button type="button" class="opt" data-q="focus" data-v="abs"><span data-l="en">Abs</span><span data-l="lt" hidden>Pilvo presą</span></button>
+        <button type="button" class="opt" data-q="focus" data-v="glutes"><span data-l="en">Glutes</span><span data-l="lt" hidden>Sėdmenis</span></button>
+        <button type="button" class="opt" data-q="focus" data-v="legs"><span data-l="en">Legs</span><span data-l="lt" hidden>Kojas</span></button>
+        <button type="button" class="opt" data-q="focus" data-v="all"><span data-l="en">Whole body</span><span data-l="lt" hidden>Visą kūną</span></button>
+      </div>
+    </div>
+
+    <div class="step game drive" data-step="4" hidden>
       <div class="g-arena" aria-hidden="true"><i class="g-beam"></i><i class="g-haze"></i><i class="g-haze b"></i></div>
       <h3 tabindex="-1"><span data-l="en">Why does it matter?</span><span data-l="lt" hidden>Kodėl tau tai svarbu?</span></h3>
       <p class="g-sub"><span data-l="en">Pick the one closest to the truth. The real reason is what holds when motivation drops.</span><span data-l="lt" hidden>Pasirink, kas arčiausiai tiesos. Tikra priežastis laiko tada, kai motyvacija dingsta.</span></p>
@@ -1558,7 +1575,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       </div>
     </div>
 
-    <div class="step" data-step="4" hidden>
+    <div class="step" data-step="5" hidden>
       <h3 tabindex="-1"><span data-l="en">How do you feel in your body today?</span><span data-l="lt" hidden>Kaip šiandien jautiesi savo kūne?</span></h3>
       <p class="q-sub"><span data-l="en">An honest answer changes what I show you next. It stays on your device.</span><span data-l="lt" hidden>Atviras atsakymas pakeičia, ką parodysiu toliau. Jis lieka tavo įrenginyje.</span></p>
       <div class="opts">
@@ -1571,7 +1588,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       <button type="button" class="skip-q" data-q="mirror" data-v=""><span data-l="en">Skip this question</span><span data-l="lt" hidden>Praleisti šį klausimą</span></button>
     </div>
 
-    <div class="step mid" data-step="5" hidden>
+    <div class="step mid" data-step="6" hidden>
       <p class="reply" tabindex="-1">
         <span data-when="mirror=good"><span data-l="en">That's the best place to start from: the base is already there, now it needs a precise plan.</span><span data-l="lt" hidden>Tai geriausia starto pozicija: pagrindą jau turi, dabar reikia tikslaus plano.</span></span>
         <span data-when="mirror=proud" hidden><span data-l="en">You have something to be proud of. My job is to make your next stage just as clear.</span><span data-l="lt" hidden>Yra kuo didžiuotis. Mano darbas – kad kitas etapas būtų toks pat aiškus.</span></span>
@@ -1593,7 +1610,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       <button type="button" class="btn btn-main" id="q-next"><span data-l="en">Continue</span><span data-l="lt" hidden>Toliau</span></button>
     </div>
 
-    <div class="step" data-step="6" hidden>
+    <div class="step" data-step="7" hidden>
       <h3 tabindex="-1"><span data-l="en">What have you already tried?</span><span data-l="lt" hidden>Ką jau bandei?</span></h3>
       <p class="q-sub"><span data-l="en">There's no wrong answer. It tells me what not to repeat.</span><span data-l="lt" hidden>Blogo atsakymo nėra. Taip žinosiu, ko nekartoti.</span></p>
       <div class="opts">
@@ -1605,7 +1622,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       </div>
     </div>
 
-    <div class="step" data-step="7" hidden>
+    <div class="step" data-step="8" hidden>
       <h3 tabindex="-1"><span data-l="en">What stops you every time?</span><span data-l="lt" hidden>Kas tave kaskart sustabdo?</span></h3>
       <div class="opts">
         <button type="button" class="opt" data-q="blocker" data-v="work"><span data-l="en">Work eats the whole day.</span><span data-l="lt" hidden>Darbas suvalgo visą dieną.</span></button>
@@ -1616,7 +1633,18 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       </div>
     </div>
 
-    <div class="step" data-step="8" hidden>
+    <div class="step" data-step="9" hidden>
+      <h3 tabindex="-1"><span data-l="en">How many days a week can you train?</span><span data-l="lt" hidden>Kiek dienų per savaitę gali skirti sportui?</span></h3>
+      <p class="q-sub"><span data-l="en">Be realistic. I build the plan around your real week.</span><span data-l="lt" hidden>Atsakyk realiai. Planą dėliosiu pagal tavo tikrą savaitę.</span></p>
+      <div class="opts two">
+        <button type="button" class="opt" data-q="days" data-v="2"><span data-l="en">1–2 days</span><span data-l="lt" hidden>1–2 dienas</span></button>
+        <button type="button" class="opt" data-q="days" data-v="3"><span data-l="en">3 days</span><span data-l="lt" hidden>3 dienas</span></button>
+        <button type="button" class="opt" data-q="days" data-v="4"><span data-l="en">4 days</span><span data-l="lt" hidden>4 dienas</span></button>
+        <button type="button" class="opt" data-q="days" data-v="5"><span data-l="en">5 or more</span><span data-l="lt" hidden>5 ir daugiau</span></button>
+      </div>
+    </div>
+
+    <div class="step" data-step="10" hidden>
       <h3 tabindex="-1"><span data-l="en">When do you want to start?</span><span data-l="lt" hidden>Kada nori pradėti?</span></h3>
       <div class="opts">
         <button type="button" class="opt" data-q="start" data-v="week"><span data-l="en">This week</span><span data-l="lt" hidden>Šią savaitę</span></button>
@@ -1625,7 +1653,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       </div>
     </div>
 
-    <div class="step game done" data-step="9" hidden>
+    <div class="step game done" data-step="11" hidden>
       <div class="g-arena" aria-hidden="true"><i class="g-beam"></i><i class="g-haze"></i><i class="g-haze b"></i></div>
       <h3 tabindex="-1"><span data-l="en">The best version of you</span><span data-l="lt" hidden>Tavo geriausia versija</span></h3>
       <div class="scene" id="scene" hidden>
@@ -1647,6 +1675,16 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
           <span data-when="goal=hybrid" hidden><span data-l="en">Strength and endurance in one body</span><span data-l="lt" hidden>Jėga ir ištvermė viename kūne</span></span>
           <span data-when="goal=stage" hidden><span data-l="en">Stage-level condition</span><span data-l="lt" hidden>Scenos lygio forma</span></span>
           <span data-when="goal=unsure" hidden><span data-l="en">We'll pin the goal down together</span><span data-l="lt" hidden>Tikslą išsigryninsim kartu</span></span>
+          </p>
+          <p class="sheet-focus">
+          <span data-when="focus=arms"><span data-l="en">Priority: arms</span><span data-l="lt" hidden>Prioritetas: rankos</span></span>
+          <span data-when="focus=shoulders" hidden><span data-l="en">Priority: shoulders</span><span data-l="lt" hidden>Prioritetas: pečiai</span></span>
+          <span data-when="focus=chest" hidden><span data-l="en">Priority: chest</span><span data-l="lt" hidden>Prioritetas: krūtinė</span></span>
+          <span data-when="focus=back" hidden><span data-l="en">Priority: back</span><span data-l="lt" hidden>Prioritetas: nugara</span></span>
+          <span data-when="focus=abs" hidden><span data-l="en">Priority: abs</span><span data-l="lt" hidden>Prioritetas: pilvo presas</span></span>
+          <span data-when="focus=glutes" hidden><span data-l="en">Priority: glutes</span><span data-l="lt" hidden>Prioritetas: sėdmenys</span></span>
+          <span data-when="focus=legs" hidden><span data-l="en">Priority: legs</span><span data-l="lt" hidden>Prioritetas: kojos</span></span>
+          <span data-when="focus=all" hidden><span data-l="en">Priority: whole body</span><span data-l="lt" hidden>Prioritetas: visas kūnas</span></span>
           </p>
           <ul class="g-stats" id="sheet-stats">
             <li><span class="g-k"><span data-l="en">Strength</span><span data-l="lt" hidden>Jėga</span></span><span class="g-pips"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span></li>
@@ -1677,6 +1715,12 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
           <span data-when="tried=all" hidden><span data-l="en">One system instead of ten attempts: training, food and check-ins built around your real week.</span><span data-l="lt" hidden>Viena sistema vietoj dešimties bandymų: treniruotės, mityba ir check-in, sudėlioti pagal tavo tikrą savaitę.</span></span>
           <span data-when="tried=none" hidden><span data-l="en">A clean start. No old mistakes to fix. We begin at your level and build step by step.</span><span data-l="lt" hidden>Švari pradžia. Nereikia taisyti senų klaidų. Pradedam nuo tavo lygio ir keliam žingsnis po žingsnio.</span></span>
         </span></li>
+        <li><span class="k"><span data-l="en">Your week</span><span data-l="lt" hidden>Tavo savaitė</span></span><span class="v">
+          <span data-when="days=2"><span data-l="en">1–2 days a week. I build the plan around those days, not an ideal schedule.</span><span data-l="lt" hidden>1–2 dienos per savaitę. Planą dėlioju pagal jas, ne pagal idealų grafiką.</span></span>
+          <span data-when="days=3" hidden><span data-l="en">3 days a week. I build the plan around those days, not an ideal schedule.</span><span data-l="lt" hidden>3 dienos per savaitę. Planą dėlioju pagal jas, ne pagal idealų grafiką.</span></span>
+          <span data-when="days=4" hidden><span data-l="en">4 days a week. I build the plan around those days, not an ideal schedule.</span><span data-l="lt" hidden>4 dienos per savaitę. Planą dėlioju pagal jas, ne pagal idealų grafiką.</span></span>
+          <span data-when="days=5" hidden><span data-l="en">5 or more days a week. I build the plan around those days, not an ideal schedule.</span><span data-l="lt" hidden>5 ir daugiau dienų per savaitę. Planą dėlioju pagal jas, ne pagal idealų grafiką.</span></span>
+        </span></li>
         <li><span class="k"><span data-l="en">Start</span><span data-l="lt" hidden>Startas</span></span><span class="v">
           <span data-when="start=week"><span data-l="en">This week. Pick the nearest free time.</span><span data-l="lt" hidden>Šią savaitę. Rinkis artimiausią laisvą laiką.</span></span>
           <span data-when="start=month" hidden><span data-l="en">This month. Pick a time that suits you.</span><span data-l="lt" hidden>Šį mėnesį. Rinkis tau patogų laiką.</span></span>
@@ -1690,7 +1734,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       <p class="fine"><span data-l="en">Rather write? </span><span data-l="lt" hidden>Patogiau rašyti? </span><a href="https://ig.me/m/insane_lukas" target="_blank" rel="noopener" data-dm="dialog"><span data-l="en">DM me START</span><span data-l="lt" hidden>Parašyk „TRANSFORMACIJA“</span></a></p>
     </div>
 
-    <div class="step cal" data-step="10" hidden>
+    <div class="step cal" data-step="12" hidden>
       <div class="cal-pick" id="cal-pick">
         <h3 tabindex="-1"><span data-l="en">Pick a time for our call.</span><span data-l="lt" hidden>Pasirink laiką mūsų pokalbiui.</span></h3>
         <p class="fine"><span data-l="en">Free, 30 minutes, a video call. I already have your answers.</span><span data-l="lt" hidden>Nemokamas 15 minučių pokalbis telefonu. Tavo atsakymus jau turiu.</span></p>
@@ -1819,19 +1863,20 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     return CAL[lang] + "?" + p.toString().replace(/\+/g, "%20");
   }
   /* the mirror answer is never sent anywhere: a "p" stands in its place */
-  function content() { return [answers.sex, answers.goal, answers.why, "p", answers.tried, answers.blocker, answers.start, answers.age].map(function (v) { return v || "x"; }).join("_"); }
+  function content() { return [answers.sex, answers.goal, answers.why, "p", answers.tried, answers.blocker, answers.start, answers.age, answers.focus, answers.days].map(function (v) { return v || "x"; }).join("_"); }
   /* Keep this order in step with the decoder page (make_pages.py): position in the list + 1 is the character, 0 = no answer */
-  var ORDER = { sex: ["m", "w"], age: ["a", "b", "c"], goal: ["fat", "athletic", "muscle", "hybrid", "stage", "unsure"], why: ["kids", "room", "respect", "self", "health"], tried: ["diets", "alone", "coach", "all", "none"], blocker: ["work", "travel", "family", "motivation", "food"], start: ["week", "month", "looking"] };
-  function token() { return "q" + ["sex", "goal", "why", "tried", "blocker", "start", "age"].map(function (k) { return (ORDER[k].indexOf(answers[k]) + 1).toString(36); }).join(""); }
+  var ORDER = { sex: ["m", "w"], age: ["a", "b", "c"], goal: ["fat", "athletic", "muscle", "hybrid", "stage", "unsure"], why: ["kids", "room", "respect", "self", "health"], tried: ["diets", "alone", "coach", "all", "none"], blocker: ["work", "travel", "family", "motivation", "food"], start: ["week", "month", "looking"], focus: ["arms", "shoulders", "chest", "back", "abs", "glutes", "legs", "all"], days: ["2", "3", "4", "5"] };
+  /* focus and days were added last (v17), so older seven-character codes still decode */
+  function token() { return "q" + ["sex", "goal", "why", "tried", "blocker", "start", "age", "focus", "days"].map(function (k) { return (ORDER[k].indexOf(answers[k]) + 1).toString(36); }).join(""); }
   function calAddr() { return SITE.notes === "code" ? calUrl(token(), LBL[lang].code + " " + SITE.base + "a/#" + token()) : calUrl(content(), summary()); }
   var LBL = {
-    en: { k: ["Goal", "Why", "Tried", "In the way", "Start"], ak: "Age", age: { a: "under 30", b: "30–44", c: "45+" }, tail: "(from the website quiz)", shape: "shape and strength", code: "My answers from the quiz:",
+    en: { k: ["Goal", "Why", "Tried", "In the way", "Start"], ak: "Age", fk: "Priority", dk: "Days a week", focus: { arms: "arms", shoulders: "shoulders", chest: "chest", back: "back", abs: "abs", glutes: "glutes", legs: "legs", all: "whole body" }, days: { "2": "1–2", "3": "3", "4": "4", "5": "5 or more" }, age: { a: "under 30", b: "30–44", c: "45+" }, tail: "(from the website quiz)", shape: "shape and strength", code: "My answers from the quiz:",
       why: { kids: "for the kids", room: "to be noticed", respect: "respect, discipline", self: "for myself: fit and strong", health: "energy and health" },
       tried: { diets: "diets, the weight came back", alone: "trained alone, no plan", coach: "coach or app: a plan, then silence", all: "a bit of everything", none: "nothing serious yet" },
       goal: { fat: "lose fat", athletic: "look athletic", muscle: "muscle and strength", hybrid: "hybrid: run and lift", stage: "stage, competition", unsure: "not sure yet" },
       blocker: { work: "work", travel: "travel", family: "family", motivation: "motivation drops", food: "doesn't know what to eat" },
       start: { week: "this week", month: "this month", looking: "just looking" } },
-    lt: { k: ["Tikslas", "Kodėl", "Bandė", "Trukdo", "Startas"], ak: "Amžius", age: { a: "iki 30", b: "30–44", c: "45+" }, tail: "(iš svetainės klausimyno)", shape: "formos ir jėga", code: "Mano atsakymai iš klausimyno:",
+    lt: { k: ["Tikslas", "Kodėl", "Bandė", "Trukdo", "Startas"], ak: "Amžius", fk: "Prioritetas", dk: "Dienos per savaitę", focus: { arms: "rankos", shoulders: "pečiai", chest: "krūtinė", back: "nugara", abs: "pilvo presas", glutes: "sėdmenys", legs: "kojos", all: "visas kūnas" }, days: { "2": "1–2", "3": "3", "4": "4", "5": "5 ir daugiau" }, age: { a: "iki 30", b: "30–44", c: "45+" }, tail: "(iš svetainės klausimyno)", shape: "formos ir jėga", code: "Mano atsakymai iš klausimyno:",
       why: { kids: "dėl vaikų", room: "kad pastebėtų", respect: "pagarba, disciplina", self: "dėl savęs: fit ir stiprus", health: "energija ir sveikata" },
       tried: { diets: "dietos, svoris grįžo", alone: "sportavo be plano", coach: "treneris ar programėlė: planas ir tyla", all: "visko po truputį", none: "rimtai dar nieko" },
       goal: { fat: "numesti svorio", athletic: "atletiška forma", muscle: "masė ir jėga", hybrid: "hybrid: bėgimas ir jėga", stage: "scena, varžybos", unsure: "dar nežino" },
@@ -1846,6 +1891,8 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     if (answers.blocker) out.push(L.k[3] + ": " + L.blocker[answers.blocker]);
     if (answers.start) out.push(L.k[4] + ": " + L.start[answers.start]);
     if (answers.age) out.push(L.ak + ": " + L.age[answers.age]);
+    if (answers.focus) out.push(L.fk + ": " + L.focus[answers.focus]);
+    if (answers.days) out.push(L.dk + ": " + L.days[answers.days]);
     return out.length ? out.join(" | ") + " " + L.tail : "";
   }
 
@@ -1946,15 +1993,15 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     if (consent() === "all") loadTags(); else if (consent() !== "none") ccShow(true);
   } else document.getElementById("cc-open").hidden = true;
 
-  /* Booking dialog: steps 1-4 and 6-8 are questions, 5 answers back with a client's before and after, 9 is the character sheet
-     and the calendar. A pain on the page can open the dialog with the blocker already answered; step 7 is then skipped. */
+  /* Booking dialog: steps 1-5 and 7-10 are questions, 6 answers back with a client's before and after, 11 is the summary sheet,
+     12 the calendar. A pain on the page can open the dialog with the blocker already answered; step 8 is then skipped. */
   var dlg = document.getElementById("book"), steps = dlg.querySelectorAll(".step");
   var back = document.getElementById("book-back"), skip = document.getElementById("book-skip");
   var bars = dlg.querySelectorAll("#prog i"), progTxt = document.getElementById("prog-txt");
-  var LAST = 9, S_CAL = 10, QN = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 4, 6: 5, 7: 6, 8: 7, 9: 7, 10: 7 };
+  var LAST = 11, S_CAL = 12, QN = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 5, 7: 6, 8: 7, 9: 8, 10: 9, 11: 9, 12: 9 };
   var preset = {}, pbar = document.getElementById("pbar");
-  function nextStep(n) { return n === 6 && preset.blocker ? 8 : n + 1; }
-  function prevStep(n) { return n === 8 && preset.blocker ? 6 : n - 1; }
+  function nextStep(n) { return n === 7 && preset.blocker ? 9 : n + 1; }
+  function prevStep(n) { return n === 9 && preset.blocker ? 7 : n - 1; }
   function slotOf(v) { return dlg.querySelector('.g-roster[data-sex="' + sexNow() + '"] .g-slot[data-v="' + v + '"]'); }
   function pips(box, st) {
     box.querySelectorAll(".g-pips").forEach(function (row, r) {
@@ -1968,7 +2015,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     var im = document.getElementById("pbar-img"), src = s.getAttribute("data-img") || "";
     im.hidden = !src; if (src && im.getAttribute("src") !== src) im.src = src;
     gCopy("pbar-name", s.querySelector(".g-n"));
-    gCopy("pbar-why", n > 3 && answers.why ? dlg.querySelector('[data-q="why"][data-v="' + answers.why + '"] b') : null);
+    gCopy("pbar-why", n > 4 && answers.why ? dlg.querySelector('[data-q="why"][data-v="' + answers.why + '"] b') : null);
   }
   function fillSheet() {
     var s = slotOf(answers.goal || "unsure") || slotOf("unsure"), st = (s.getAttribute("data-s") || "0,0,0").split(","), box = document.getElementById("sheet-stats");
@@ -2025,13 +2072,13 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     step = n; applyAnswers();
     dlg.classList.toggle("game-on", n < S_CAL);
     dlg.classList.toggle("cal-on", n === S_CAL);
-    if (n === 8) calWarm();
+    if (n === 10) calWarm();
     if (n === 2) gEnter(); else gLeave();
     if (n !== LAST) sLeave();
-    if (n === 5) fillMatch();
+    if (n === 6) fillMatch();
     fillPlayer(n);
     steps.forEach(function (s) { s.hidden = Number(s.getAttribute("data-step")) !== n; });
-    var cut = preset.blocker ? 1 : 0, qn = QN[n] - (cut && n > 7 ? 1 : 0);
+    var cut = preset.blocker ? 1 : 0, qn = QN[n] - (cut && n > 8 ? 1 : 0);
     bars.forEach(function (b, i) { b.classList.toggle("on", i < qn); b.hidden = !!cut && i === bars.length - 1; });
     progTxt.textContent = n >= LAST ? "" : qn + " / " + (bars.length - cut);
     back.hidden = n === 1 || (n === S_CAL && calBooked); skip.hidden = n >= LAST;
@@ -2039,7 +2086,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
       setCalLink();
       document.getElementById("soft").hidden = answers.start !== "looking";
       fillSheet(); sEnter();
-      if (!doneSent) { doneSent = true; track("quiz_complete", { sex: answers.sex, age: answers.age, goal: answers.goal, why: answers.why, tried: answers.tried, blocker: answers.blocker, start: answers.start, source: source }); }
+      if (!doneSent) { doneSent = true; track("quiz_complete", { sex: answers.sex, age: answers.age, goal: answers.goal, why: answers.why, tried: answers.tried, blocker: answers.blocker, start: answers.start, focus: answers.focus, days: answers.days, source: source }); }
     }
     dlg.scrollTop = 0;
     focusStep();
@@ -2214,7 +2261,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     setTimeout(function () { gStage.classList.remove("locked"); picking = false; show(3); }, 380);
   });
 
-  document.getElementById("q-next").addEventListener("click", function () { show(6); });
+  document.getElementById("q-next").addEventListener("click", function () { show(7); });
   document.getElementById("cal-link").addEventListener("click", function (e) {
     track("calendar_click", { content: content(), source: source });
     if (e.metaKey || e.ctrlKey) return;
