@@ -593,7 +593,7 @@ SEDMENYS_HTML = r"""<!doctype html>
         </div>
         <div>
           <h3>Lukas Smagurauskas</h3>
-          <p>IFBB Pro atletas, treneris 11+ metų, 3&nbsp;000+ klientų transformacijų. Jis yra Paulinos treneris: sudaro jos treniruotes ir prižiūri progresą. Kiekviename vaizdo įraše paaiškina, kaip atlikti pratimą ir kur turėtum jausti krūvį.</p>
+          <p>IFBB PRO atletas, treneris 11+ metų, 3&nbsp;000+ klientų transformacijų. Jis yra Paulinos treneris: sudaro jos treniruotes ir prižiūri progresą. Kiekviename vaizdo įraše paaiškina, kaip atlikti pratimą ir kur turėtum jausti krūvį.</p>
         </div>
       </div>
     </div>

@@ -57,7 +57,7 @@ def html(up, cta_href, cta_label, ev_item):
     return ('<div class="story" id="story" role="region" aria-roledescription="istorijos" aria-label="Luko istorijos">'
             + "".join(frames)
             + '<div class="bars" aria-hidden="true">%s</div>' % "".join(bars)
-            + '<p class="who"><img src="%simg/avatar.jpg" alt="">insane_lukas <span>IFBB Pro</span></p>' % up
+            + '<p class="who"><img src="%simg/avatar.jpg" alt="">insane_lukas <span>IFBB PRO</span></p>' % up
             + '<button class="pp" type="button" aria-label="Sustabdyti">%s</button>' % PAUSE
             + '<button class="tap prev" type="button" aria-label="Ankstesnė"></button><button class="tap next" type="button" aria-label="Kita"></button>'
             + '<p class="cap" aria-live="polite">%s</p>' % ITEMS[0][2]
