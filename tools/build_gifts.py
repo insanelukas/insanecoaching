@@ -175,7 +175,7 @@ HTML = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kalėdinės dovanos sportuojančiam: programos ir INSANE STACK | Insane Coaching</title>
-<meta name="description" content="Padovanok IFBB Pro Luko programą arba INSANE STACK rinkinį su papildais. Dovanų kuponą PDF gauni iš karto po apmokėjimo.">
+<meta name="description" content="Padovanok IFBB PRO Luko programą arba INSANE STACK rinkinį su papildais. Dovanų kuponą PDF gauni iš karto po apmokėjimo.">
 <link rel="canonical" href="https://insanecoaching.com/dovanos/">
 <meta property="og:url" content="https://insanecoaching.com/dovanos/">
 <meta property="og:type" content="website">
@@ -227,7 +227,7 @@ HTML = r"""<!DOCTYPE html>
     <div class="story-row" style="margin-top: clamp(3rem, 7vw, 5rem)">
       <div>
         <h2>Kas tas Lukas</h2>
-        <p class="sub">IFBB Pro nuo 2026 m. lapkričio. 11 metų treneriu, daugiau nei 3&nbsp;000 klientų pokyčių. Programose yra tie patys pratimai, kuriuos jis daro pats.</p>
+        <p class="sub">IFBB PRO nuo 2026 m. lapkričio. 11 metų treneriu, daugiau nei 3&nbsp;000 klientų pokyčių. Programose yra tie patys pratimai, kuriuos jis daro pats.</p>
       </div>
 @@STORY@@
     </div>

@@ -762,7 +762,7 @@ HTML = r"""<!doctype html>
 
 <section class="sec" aria-labelledby="kelias-h">
   <div class="wrap">
-    <h2 id="kelias-h">Iš 60 kg į IFBB Pro</h2>
+    <h2 id="kelias-h">Iš 60 kg į IFBB PRO</h2>
     <div class="road">
       <figure class="yr">@@P_2012@@<span class="big" aria-hidden="true">2012</span><p class="mono">60 kg. Pradžia.</p></figure>
       <figure class="yr">@@P_PROF@@<span class="big" aria-hidden="true">2026</span><p class="mono">IFBB PRO korta, Marakešas.</p></figure>
@@ -785,7 +785,7 @@ HTML = r"""<!doctype html>
   <div class="wrap" style="position:relative;z-index:1">
     <p class="giant" aria-hidden="true">Real <b>results</b></p>
     <h2 id="res-h" style="color:#fff;margin-top:1.6rem">Klientų pokyčiai</h2>
-    <div class="res-stats"><div><b>3 000+</b><span>transformacijų</span></div><div><b>11+ m.</b><span>treneriu</span></div><div><b>IFBB Pro</b><span>nuo 2026 m.</span></div></div>
+    <div class="res-stats"><div><b>3 000+</b><span>transformacijų</span></div><div><b>11+ m.</b><span>treneriu</span></div><div><b>IFBB PRO</b><span>nuo 2026 m.</span></div></div>
     <div class="wall">
 @@WALL@@
     </div>

@@ -466,7 +466,7 @@ HTML = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>INSANE planai tavo telefone: Luko ir Paulinos programos | Insane Coaching</title>
-<meta name="description" content="Paulinos sėdmenų programa, INSANE ARM DAY ir asmeninis 1:1 koučingas su IFBB Pro Luku Smagurausku. Vaizdo instrukcija prie kiekvieno pratimo, viskas programėlėje.">
+<meta name="description" content="Paulinos sėdmenų programa, INSANE ARM DAY ir asmeninis 1:1 koučingas su IFBB PRO Luku Smagurausku. Vaizdo instrukcija prie kiekvieno pratimo, viskas programėlėje.">
 <link rel="canonical" href="https://insanecoaching.com/planai/">
 <meta property="og:url" content="https://insanecoaching.com/planai/">
 <meta property="og:type" content="website">
@@ -656,7 +656,7 @@ HTML = r"""<!DOCTYPE html>
       @@BIO@@
       <div>
         <h3>Lukas Smagurauskas</h3>
-        <p>IFBB Pro nuo 2026 m. lapkričio, kai laimėjo Marakešo Pro Qualifier varžybas. Dvejus metus Vankuveryje dirbo sporto klubo vadovo asistentu ir treneriu. Treneriu dirba daugiau nei 11 metų: 3&nbsp;000+ klientų transformacijų.</p>
+        <p>IFBB PRO nuo 2026 m. lapkričio, kai laimėjo Marakešo Pro Qualifier varžybas. Dvejus metus Vankuveryje dirbo sporto klubo vadovo asistentu ir treneriu. Treneriu dirba daugiau nei 11 metų: 3&nbsp;000+ klientų transformacijų.</p>
       </div>
     </div>
   </div>
@@ -713,7 +713,7 @@ HTML = r"""<!DOCTYPE html>
   </div>
 </footer>
 <div class="stick" id="stick" aria-hidden="false">
-  <p><span data-anypromo>Kalėdinės kainos baigiasi</span><span data-nopromo hidden>IFBB Pro planai</span></p>
+  <p><span data-anypromo>Kalėdinės kainos baigiasi</span><span data-nopromo hidden>IFBB PRO planai</span></p>
   <a class="btn btn-ice" href="#programos" data-ev="goal" data-item="sticky">Rinktis planą</a>
 </div>
 <div class="cc" id="cc" role="region" aria-label="Slapukai" hidden>
