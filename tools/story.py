@@ -6,7 +6,7 @@ Kelias į img perduodamas parametru `up` ("../" arba "../../").
 
 # (tipas, failas nuo img/, užrašas, kiek sekundžių rodyti nuotrauką)
 ITEMS = [
-    ("img", "reel-1.jpg", "Lapkričio 1&nbsp;d., Marakešas: laimėjau ir gavau IFBB Pro kortelę", 5),
+    ("img", "reel-1.jpg", "Lapkričio 1&nbsp;d., Marakešas: laimėjau ir gavau IFBB PRO kortą", 5),
     ("vid", "story/s2.mp4", "Greita bicepso treniruotė: 2 pratimai po 3 ratus", 0),
     ("img", "start-2012.jpg", "2012 metai, 60&nbsp;kg. Nuo čia pradėjau", 4.5),
     ("vid", "story/s1.mp4", "Jei galėčiau rinktis tik vieną pratimą bicepsui", 0),

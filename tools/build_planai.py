@@ -750,7 +750,7 @@ def build(consent=None):
         "@@S_PROMO@@": str(s[0]), "@@S_REG@@": str(s[1]), "@@S_END@@": s[3], "@@S_SAVE@@": str(s[1] - s[0]),
         "@@A_PROMO@@": str(a[0]), "@@A_REG@@": str(a[1]), "@@A_END@@": a[3], "@@A_SAVE@@": str(a[1] - a[0]),
         "@@IOS@@": IOS, "@@ANDROID@@": ANDROID,
-        "@@SLAB@@": A.pic("pro", 720, 960, "Lukas scenoje su IFBB Pro kortele", lazy=False),
+        "@@SLAB@@": A.pic("pro", 720, 960, "Lukas scenoje su IFBB PRO korta", lazy=False),
         "@@F1@@": '<img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="" decoding="async">',
         "@@F2@@": '<img src="../img/arm/flex.jpg?v=c2" width="720" height="960" alt="" decoding="async">',
         "@@P1@@": _b.pic("k-selfie", 600, 900, "Paulina ir Lukas sporto salėje prie veidrodžio"),
