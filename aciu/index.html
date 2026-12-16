@@ -134,11 +134,11 @@ h2 { font: 800 clamp(2.1rem, 8vw, 3.4rem)/.9 var(--cond); text-transform: upperc
 
 <section class="sec" id="gifts" aria-labelledby="g-h">
   <div class="wrap">
-    <p class="mono" style="color:var(--cyan)">Dovanos prie INSANE ARM DAY</p>
+    <p class="mono" id="g-lab" style="color:var(--cyan)">Dovanos prie INSANE ARM DAY</p>
     <h2 id="g-h" style="color:#fff;margin-top:.5rem">Tavo 2 PDF gidai</h2>
     <div class="gifts">
       <article class="gift"><img src="../img/arm/bonus-3valgymai.jpg" width="600" height="751" alt="Gido „3 valgymų sistema“ viršelis" loading="lazy"><div><h3>3 valgymų sistema</h3><p>Kaip valgyti, kad riebalai eitų, o raumenys liktų. Tikslūs gramai ir 10 receptų.</p><a class="dl" href="../dl/arm-bonus-k7q2x9/3-valgymu-sistema-insane-lukas.pdf" download data-dl="3valgymai">Atsisiųsti PDF</a></div></article>
-      <article class="gift"><img src="../img/arm/bonus-61225.jpg" width="600" height="751" alt="Gido „6–12–25 metodas“ viršelis" loading="lazy"><div><h3>6–12–25 metodas</h3><p>4 savaičių planas: 3 pratimai vienam raumeniui, 43 kartojimai per ratą.</p><a class="dl" href="../dl/arm-bonus-k7q2x9/6-12-25-metodas-insane-lukas.pdf" download data-dl="61225">Atsisiųsti PDF</a></div></article>
+      <article class="gift" id="gift-2"><img src="../img/arm/bonus-61225.jpg" width="600" height="751" alt="Gido „6–12–25 metodas“ viršelis" loading="lazy"><div><h3>6–12–25 metodas</h3><p>4 savaičių planas: 3 pratimai vienam raumeniui, 43 kartojimai per ratą.</p><a class="dl" href="../dl/arm-bonus-k7q2x9/6-12-25-metodas-insane-lukas.pdf" download data-dl="61225">Atsisiųsti PDF</a></div></article>
     </div>
   </div>
 </section>
@@ -185,7 +185,7 @@ function icPurchase(o) {
 (function () {
   var P = {
     arm: { v: 15, h: "Sveikas komandoje", ed: "INSANE ARM DAY · winter edition", plan: "INSANE ARM DAY", cap: "Laikas <b>INSANE ARM DAY</b>: winter edition", gifts: true },
-    sedmenys: { v: 45, h: "Sveika komandoje", ed: "Paulinos sėdmenų programa", plan: "Paulinos sėdmenų programą", cap: "Laikas <b>tavo sėdmenų programai</b>", gifts: false },
+    sedmenys: { v: 45, h: "Sveika komandoje", ed: "Paulinos sėdmenų programa", plan: "Paulinos sėdmenų programą", cap: "Laikas <b>tavo sėdmenų programai</b>", gifts: 1 },
     ppl: { v: 49, h: "Sveikas komandoje", ed: "INSANE PPL", plan: "PPL programą", cap: "Laikas <b>INSANE PPL</b>", gifts: false }
   };
   var q = new URLSearchParams(location.search), key = P[q.get("plan")] ? q.get("plan") : "arm", c = P[key];
@@ -197,6 +197,7 @@ function icPurchase(o) {
   $("st3").textContent = "Skiltyje „Planai“ rasi " + c.plan + ". Pradėk nuo pirmos savaitės ir žymėk svorius kiekvienoje serijoje.";
   if (key === "arm") $("st3").textContent = "Skiltyje „Planai“ rasi INSANE ARM DAY. Pradėk nuo LVL 1 ir žymėk svorius kiekvienoje serijoje.";
   $("gifts").hidden = !c.gifts;
+  if (c.gifts === 1) { $("gift-2").hidden = true; $("g-lab").textContent = "Dovana prie Paulinos sėdmenų programos"; $("g-h").textContent = "Tavo PDF gidas"; }
   if (order) { $("order").hidden = false; $("order").textContent = "Užsakymas " + order.slice(-10).toUpperCase() + " · " + val.toFixed(2).replace(".", ",") + " €"; }
   /* Telefonui: savo parduotuvė pirma */
   var ua = navigator.userAgent || "", and = /Android/i.test(ua);

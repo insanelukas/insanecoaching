@@ -541,7 +541,7 @@ HTML = r"""<!DOCTYPE html>
           <ul class="inside">
             <li>16 treniruočių salėje: kojų ir sėdmenų diena</li>
             <li>Vaizdo instrukcija ir dažnos klaidos prie kiekvieno pratimo</li>
-            <li>Bonusai: nugaros treniruotė, receptų rekomendacijos ir mitybos patarimai</li>
+            <li>Bonusai: viršaus ir namų sėdmenų treniruotės, PDF „3 valgymų sistema“</li>
           </ul>
           <p class="pr"><b><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</b> <s data-promo="s"><span class="vh">kaina po akcijos </span>@@S_REG@@&nbsp;€</s><small data-promo="s">Sutaupai @@S_SAVE@@&nbsp;€. Kalėdinė kaina iki @@S_END@@ imtinai.</small></p>
           <a class="btn btn-ink" href="../sedmenys/" data-ev="program" data-item="sedmenu_programa">Peržiūrėti programą</a>
