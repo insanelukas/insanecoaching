@@ -546,9 +546,9 @@ SEDMENYS_HTML = r"""<!doctype html>
         <li>{{ic:play}}<b>Vaizdo instrukcija prie kiekvieno pratimo</b><span>Paulina parodo, Lukas paaiškina techniką</span></li>
         <li>{{ic:check}}<b>Instrukcija prie kiekvieno pratimo</b><span>Serijos, svoris, kur turėtum jausti krūvį, dažnos klaidos</span></li>
         <li>{{ic:steps}}<b>Programos pradžios vadovas</b><span>Savaitės planas, baltymai ir kas po 8 savaičių</span></li>
-        <li>{{ic:dumbbell}}<b><i class="tag">Bonusas</i>Nugaros treniruotė</b><span>Nugara ir pečiai, trečia diena, jei nori</span></li>
-        <li>{{ic:fork}}<b><i class="tag">Bonusas</i>Receptų rekomendacijos</b><span>Ką gamintis sportuojant pagal programą</span></li>
-        <li>{{ic:heart}}<b><i class="tag">Bonusas</i>Mitybos patarimai</b><span>Kaip maitintis, kad matytum rezultatą</span></li>
+        <li>{{ic:dumbbell}}<b><i class="tag">Bonusas</i>Viršaus treniruotė</b><span>Nugara ir pečiai, trečia diena, jei nori</span></li>
+        <li>{{ic:home}}<b><i class="tag">Bonusas</i>Namų sėdmenų treniruotė</b><span>Su guma, hanteliu arba vandens buteliais</span></li>
+        <li>{{ic:fork}}<b><i class="tag">Bonusas</i>PDF „3 valgymų sistema“</b><span>Kaip maitintis: tikslūs gramai ir 10 receptų</span></li>
         <li>{{ic:phone}}<b>Programėlė „Insane Coaching PRO“</b><span>Žymi svorius ir matai progresą, prieiga visam laikui</span></li>
       </ul>
       <div class="pricebox">
@@ -617,11 +617,11 @@ SEDMENYS_HTML = r"""<!doctype html>
     <div class="faq">
       <details><summary>Ar programa tinka pradedančiajai?</summary><p>Taip. LVL 1 prasideda nuo saugių svorių, o prie kiekvieno pratimo yra vaizdo instrukcija ir apšilimo serijos. Jei salėje esi pirmą kartą, pirmas dvi savaites svorius rinkis labai atsargiai.</p></details>
       <details><summary>Kiek trunka viena treniruotė?</summary><p>Apie 60 minučių: 7–8 pratimai su poilsiu tarp serijų.</p></details>
-      <details><summary>Ar reikia sporto salės?</summary><p>Taip, programa sudaryta sporto salei su treniruokliais.</p></details>
+      <details><summary>Ar reikia sporto salės?</summary><p>Taip, programa sudaryta sporto salei su treniruokliais. Dienoms, kai į salę nepateksi, yra bonusinė namų sėdmenų treniruotė: jai užtenka gumos, hantelio arba vandens butelių.</p></details>
       <details><summary>Ką daryti, jei mano salėje nėra kurio nors aparato?</summary><p>Prie kiekvieno pratimo parašyta, kuo jį pakeisti.</p></details>
       <details><summary>Ar galiu derinti su savo dabartinėmis treniruotėmis?</summary><p>Taip. Šios dvi dienos pakeičia tavo kojų treniruotes. Kitomis dienomis gali treniruoti viršų, lankyti pilates ar daryti kardio, tik ne iškart po kojų ar sėdmenų dienos.</p></details>
-      <details><summary>Ar reikės laikytis dietos?</summary><p>Ne. Griežtų dietų čia nėra. Gausi paprastas gaires, kiek baltymų valgyti ir iš ko. Paulina pati valgo skaniai ir išlaiko formą visus metus.</p></details>
-      <details><summary>Ar gausiu mitybos planą?</summary><p>Ne. Gausi aiškias gaires: kiek baltymų valgyti ir iš ko. Mitybos planas ir asmeninė priežiūra yra 1:1 koučingo dalis.</p></details>
+      <details><summary>Ar reikės laikytis dietos?</summary><p>Ne. Griežtų dietų čia nėra. Dovanų gausi PDF „3 valgymų sistema“ su tiksliais gramais ir 10 receptų. Paulina pati valgo skaniai ir išlaiko formą visus metus.</p></details>
+      <details><summary>Ar gausiu mitybos planą?</summary><p>Asmeninio ne. Gausi PDF „3 valgymų sistema“: kaip susidėti dienos valgymus, tikslūs gramai ir 10 receptų. Asmeninis mitybos planas ir priežiūra yra 1:1 koučingo dalis.</p></details>
       <details><summary>Kada pamatysiu rezultatą?</summary><p>Jėga pradeda augti jau pirmomis savaitėmis. Matomam pokyčiui reikia laiko, pakankamai baltymų ir visų 16 treniruočių. Stebuklų per savaitę nežadam.</p></details>
       <details><summary>Kiek laiko galioja prieiga?</summary><p>Visam laikui. Programą gali kartoti, kiek nori.</p></details>
       <details><summary>Kaip atsiskaityti?</summary><p>Kortele per „Stripe“. Mokėjimas vienkartinis, jokios prenumeratos.</p></details>
