@@ -87,7 +87,7 @@ MOVES = [
     ("bent", "Lenkimai pasilenkus", "3 × 12 · 2 sek. suspaudimas", "LVL 2", "Lukas daro lenkimus pasilenkęs"),
     ("curl", "Supersetas: biceps + triceps", "3 × 10–12 · be poilsio tarp pratimų", "LVL 1–2", "Lukas lenkia rankas su trosu"),
     ("hammer", "Hammer curl", "3 × 12–15 · dilbis ir rankos storis", "LVL 1", "Lukas daro plaktuko lenkimus"),
-    ("pump", "Pump finišas", "2 × 20 + 20 · nuolatinis įtempimas", "LVL 1", "Lukas po serijos su pumpu"),
+    ("pump", "Pump finišas", "4 × 15–20 · nuolatinis įtempimas", "Bonusas", "Lukas po serijos su pumpu"),
     ("cable", "Biceps curl 21s", "7 + 7 + 7 · 2 ratai", "LVL 2", "Lukas lenkia ranką su trosu"),
 ]
 
@@ -106,8 +106,9 @@ LVL = {
             ("B · Hammer curl + Cable triceps pushdown", "3 × 12–15"),
             ("Dropsetas: paskutinė pushdown serija", "−30 % ir iki galo"),
         ]),
-        ("Pump finišas", "Lengvas svoris, be sustojimo", [
-            ("Cable biceps curl + Rope triceps extension", "2 × 20"),
+        ("Dilbiai", "Be supersetų, poilsis iki 1 min.", [
+            ("Forearm biceps curl (delnais žemyn)", "3 × 12–15"),
+            ("Riešo lenkimas dilbiams (wrist curl)", "2 × 15–20"),
         ]),
     ],
     "2": [
@@ -728,7 +729,7 @@ HTML = r"""<!doctype html>
   <div class="wrap">
     <p class="example-tag">Pavyzdys iš programos</p>
     <h2 id="plan-h">Kaip atrodo treniruotė</h2>
-    <p class="lead-in">Viena rankų treniruotė nuo pilvo preso iki pump finišo. Kai visose serijose pasieki viršutinę kartojimų ribą, kitą kartą pridėk 1–2 kg (grifui 2,5 kg).</p>
+    <p class="lead-in">Viena rankų treniruotė: pilvo presas apšilimui, sunkūs pratimai, supersetai ir dilbiai. Kai visose serijose pasieki viršutinę kartojimų ribą, kitą kartą pridėk 1–2 kg (grifui 2,5 kg).</p>
     <div class="settypes">@@SETTYPES@@</div>
     <div class="plan-tabs" role="group" aria-label="Lygis">
       <button type="button" data-lvl="1" aria-pressed="true">LVL 1<small>1–3 sav.</small></button>
