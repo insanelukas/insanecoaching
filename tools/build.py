@@ -341,8 +341,8 @@ DAY2 = [('Spyriai su trosu, aktyvacija', '2 × 15'),
 TICK_SEDMENYS = ('8 savaitės', '16 treniruočių', 'Vaizdo instrukcija prie kiekvieno pratimo', '3 bonusai', 'Viskas tavo telefone')
 TRACK = r"""(function () {
   /* Paspaudimai ir video: Google ir Meta gauna tik įvykio pavadinimą ir tik po „Sutinku“. */
-  /* Kalėdinė kaina galioja iki 2026-12-20 23:59 Lietuvos laiku. Po to puslapis pats rodo įprastą kainą. */
-  var ITEM = "sedmenu_programa", END = new Date("2026-12-20T23:59:59+02:00").getTime(), PROMO = 45, REGULAR = 95;
+  /* Kalėdinė kaina galioja iki 2026-12-26 23:59 Lietuvos laiku. Po to puslapis pats rodo įprastą kainą. */
+  var ITEM = "sedmenu_programa", END = new Date("2026-12-26T23:59:59+02:00").getTime(), PROMO = 45, REGULAR = 95;
   var after = Date.now() > END, VALUE = after ? REGULAR : PROMO;
   if (after) {
     document.documentElement.classList.add("after");
@@ -423,7 +423,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 </style>
 </head>
 <body>
-<p class="ribbon promo">Kalėdinė kaina: <b>45&nbsp;€</b> vietoj <s>95&nbsp;€</s> iki gruodžio 20&nbsp;d. imtinai</p>
+<p class="ribbon promo">Kalėdinė kaina: <b>45&nbsp;€</b> vietoj <s>95&nbsp;€</s> iki gruodžio 26&nbsp;d. imtinai</p>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="../#lt" aria-label="Insane Coaching, pagrindinis puslapis"><b>INSANE COACHING</b><span>Lukas Smagurauskas</span></a>
@@ -446,7 +446,7 @@ SEDMENYS_HTML = r"""<!doctype html>
       <p class="lead">Dvi treniruotės per savaitę ir vaizdo instrukcija prie kiekvieno pratimo: Paulina parodo, jos treneris IFBB PRO Lukas Smagurauskas paaiškina.</p>
       <div class="buy">
         <a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="hero"><span>Įsigyti programą už <span class="p-now">45</span>&nbsp;€</span></a>
-        <small><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d. imtinai, vėliau 95&nbsp;€. <span class="js-left"></span> </span>Vienkartinis mokėjimas, 14 dienų pinigų grąžinimo garantija.</small>
+        <small><span class="promo">Kalėdinė kaina iki gruodžio 26&nbsp;d. imtinai, vėliau 95&nbsp;€. <span class="js-left"></span> </span>Vienkartinis mokėjimas, 14 dienų pinigų grąžinimo garantija.</small>
       </div>
     </div>
   </div>
@@ -571,7 +571,7 @@ SEDMENYS_HTML = r"""<!doctype html>
         <li>{{ic:phone}}<b>Programėlė „Insane Coaching PRO“</b><span>Žymi svorius ir matai progresą, prieiga visam laikui</span></li>
       </ul>
       <div class="pricebox">
-        <p class="label"><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d. imtinai</span><b class="left promo js-left"></b><span class="regular">Programos kaina</span></p>
+        <p class="label"><span class="promo">Kalėdinė kaina iki gruodžio 26&nbsp;d. imtinai</span><b class="left promo js-left"></b><span class="regular">Programos kaina</span></p>
         <p class="price"><span><span class="p-now">45</span>&nbsp;€</span> <s class="promo"><span class="vh">vietoj </span>95&nbsp;€</s></p>
         <p class="save promo">Sutaupai 50&nbsp;€</p>
         <a class="btn btn-hot" href="@@BUY@@" data-ev="buy" data-pos="kaina"><span>Įsigyti už <span class="p-now">45</span>&nbsp;€</span></a>
@@ -652,7 +652,7 @@ SEDMENYS_HTML = r"""<!doctype html>
   <div class="wrap">
     <div class="minis" aria-hidden="true">@@MINIS@@</div>
     <h2 id="pabaiga-h"><i>Pirmoji treniruotė</i> <span class="up">gali būti</span> <i>jau šią savaitę</i></h2>
-    <p>16 treniruočių per 8 savaites. Pradėk nuo pirmos.<span class="promo"> Kalėdinė kaina galioja iki gruodžio 20&nbsp;d. imtinai.</span></p>
+    <p>16 treniruočių per 8 savaites. Pradėk nuo pirmos.<span class="promo"> Kalėdinė kaina galioja iki gruodžio 26&nbsp;d. imtinai.</span></p>
     <a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="pabaiga"><span>Įsigyti programą už <span class="p-now">45</span>&nbsp;€</span></a>
     <p class="more">Nori asmeninio plano ir tiesioginio darbo su Luku? <a href="../planai/#naryste">1:1 koučingas su Luku</a></p>
   </div>
@@ -665,7 +665,7 @@ SEDMENYS_HTML = r"""<!doctype html>
     <p class="links"><a href="../planai/">Visi planai</a><a href="../pradzia/">Jau nusipirkai? Pradėk čia</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button><a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a><a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a></p>
   </div>
 </footer>
-<div class="stick"><span><b><span><span class="p-now">45</span>&nbsp;€</span><s class="promo"><span class="vh"> vietoj </span>95&nbsp;€</s></b><span class="promo">iki gruodžio 20&nbsp;d.</span><span class="regular">vienkartinis mokėjimas</span></span><a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="juosta">Įsigyti programą</a></div>
+<div class="stick"><span><b><span><span class="p-now">45</span>&nbsp;€</span><s class="promo"><span class="vh"> vietoj </span>95&nbsp;€</s></b><span class="promo">iki gruodžio 26&nbsp;d.</span><span class="regular">vienkartinis mokėjimas</span></span><a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="juosta">Įsigyti programą</a></div>
 <div class="cc" id="cc" role="region" aria-label="Slapukai" hidden>
   <div class="cc-in">
     <p><b>Slapukai.</b> Analitikos ir reklamos slapukus (Google, Meta) įjungiu tik tau sutikus. <a href="../privatumas/#lt">Privatumas</a></p>

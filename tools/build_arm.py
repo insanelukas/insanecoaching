@@ -17,7 +17,7 @@ BUY = APP + "/workout-plans/45a1b605-496e-4533-abe4-c9f24309f659?utm_source=insa
 SITE = "https://insanecoaching.com/arm-day/"
 IOS = "https://apps.apple.com/app/id6756788962"
 ANDROID = "https://play.google.com/store/apps/details?id=com.insanepersona.coachpro"
-PROMO, REGULAR, END = 15, 29, "2026-12-23T23:59:59+02:00"
+PROMO, REGULAR, END = 15, 29, "2026-12-26T23:59:59+02:00"
 
 LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
 LATIN_EXT = "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
@@ -465,7 +465,7 @@ body.cc-on .stick { display: none; }
 
 SCRIPT = r"""
 (function () {
-  /* Kalėdinė kaina 15 € galioja iki 2026-12-23 23:59 Lietuvos laiku, po to puslapis pats rodo 29 €. */
+  /* Kalėdinė kaina 15 € galioja iki 2026-12-26 23:59 Lietuvos laiku, po to puslapis pats rodo 29 €. */
   var ITEM = "insane_arm_day", END = new Date("@@END@@").getTime(), PROMO = @@PROMO@@, REGULAR = @@REGULAR@@;
   var after = Date.now() > END, VALUE = after ? REGULAR : PROMO;
   if (after) {
@@ -631,7 +631,7 @@ HTML = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>INSANE ARM DAY: 6 savaičių rankų programa | Insane Coaching</title>
-<meta name="description" content="Luko Smagurausko 6 savaičių rankų programa: viena treniruotė per savaitę, kurią pridedi prie savo plano. 2 lygiai, vaizdo instrukcija prie kiekvieno pratimo. Kalėdinė kaina @@PROMO@@ € iki gruodžio 23 d.">
+<meta name="description" content="Luko Smagurausko 6 savaičių rankų programa: viena treniruotė per savaitę, kurią pridedi prie savo plano. 2 lygiai, vaizdo instrukcija prie kiekvieno pratimo. Kalėdinė kaina @@PROMO@@ € iki gruodžio 26 d.">
 <link rel="canonical" href="@@SITE@@">
 <meta property="og:url" content="@@SITE@@">
 <meta property="og:type" content="product">
@@ -655,7 +655,7 @@ HTML = r"""<!doctype html>
 </style>
 </head>
 <body>
-<p class="ribbon promo">Kalėdinė kaina: <b>@@PROMO@@ € vietoj @@REGULAR@@ €</b> iki gruodžio 23 d. imtinai</p>
+<p class="ribbon promo">Kalėdinė kaina: <b>@@PROMO@@ € vietoj @@REGULAR@@ €</b> iki gruodžio 26 d. imtinai</p>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="../#lt" aria-label="Insane Coaching, pagrindinis puslapis"><b>INSANE</b><span>Coaching · Lukas Smagurauskas</span></a>
@@ -682,7 +682,7 @@ HTML = r"""<!doctype html>
       {{auth}}
       <p class="sub">6 savaičių bicepso ir tricepso programa. Viena rankų treniruotė per savaitę, kurią pridedi prie savo dabartinio plano.</p>
       <div class="deal">
-        <div class="deal-top"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s><span class="when mono promo">Kalėdinė kaina iki gruodžio 23 d. imtinai</span></div>
+        <div class="deal-top"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s><span class="when mono promo">Kalėdinė kaina iki gruodžio 26 d. imtinai</span></div>
         @@CLOCK@@
         @@BUY_HERO@@
         <small>Vienkartinis mokėjimas, 14 dienų pinigų grąžinimo garantija. Programa iškart atsiranda programėlėje.</small>
@@ -810,7 +810,7 @@ HTML = r"""<!doctype html>
       </ul>
       <div class="price">
         <div class="gifts"><figure><img src="../img/arm/bonus-3valgymai.jpg" width="600" height="751" alt="PDF gido „3 valgymų sistema“ viršelis" loading="lazy" decoding="async"><figcaption>3 valgymų sistema<span>PDF · dovana</span></figcaption></figure><figure><img src="../img/arm/bonus-61225.jpg" width="600" height="751" alt="PDF gido „6–12–25 metodas“ viršelis" loading="lazy" decoding="async"><figcaption>6–12–25 metodas<span>PDF · dovana</span></figcaption></figure></div>
-        <p class="mono promo">Kalėdinė kaina iki gruodžio 23 d. imtinai</p>
+        <p class="mono promo">Kalėdinė kaina iki gruodžio 26 d. imtinai</p>
         <div class="row"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s></div>
         @@CLOCK@@
         @@BUY_PRICE@@
