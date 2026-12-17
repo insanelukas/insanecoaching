@@ -29,8 +29,8 @@ ANDROID = "https://play.google.com/store/apps/details?id=com.insanepersona.coach
 
 # raktas: (akcijos kaina, įprasta kaina, pabaiga, pabaigos data žodžiais, kitos dienos data žodžiais)
 PROMOS = {
-    "s": (45, 95, "2026-12-20T23:59:59+02:00", "gruodžio 20&nbsp;d.", "gruodžio 21&nbsp;d."),
-    "a": (15, 29, "2026-12-23T23:59:59+02:00", "gruodžio 23&nbsp;d.", "gruodžio 24&nbsp;d."),
+    "s": (45, 95, "2026-12-26T23:59:59+02:00", "gruodžio 26&nbsp;d.", "gruodžio 27&nbsp;d."),
+    "a": (15, 29, "2026-12-26T23:59:59+02:00", "gruodžio 26&nbsp;d.", "gruodžio 27&nbsp;d."),
 }
 
 # (pavadinimas, kaina per mėnesį, tekstas po pavadinimu, mėnesiai, ar rekomenduojamas, visa suma)
