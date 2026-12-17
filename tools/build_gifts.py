@@ -115,7 +115,7 @@ def page():
         </div>
       </article>''' % (stack_rows, STACK_PRICE, ("%.2f" % value).replace(".", ","), ("%.2f" % value).replace(".", ","), GIFTS["stack"][2])
     sed = '''      <article class="gift" id="sedmenys" aria-labelledby="sed-h" data-promo="s">
-        <div class="ph one"><img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="Paulina ir Lukas sporto salėje" loading="lazy" decoding="async"></div>
+        <div class="ph one"><img src="../img/sedmenys/k-selfie-600.webp?v=3" width="600" height="900" alt="Paulina ir Lukas sporto salėje" loading="lazy" decoding="async"></div>
         <div class="bd">
           <p class="gtag">Jai</p>
           <h3 id="sed-h">Paulinos sėdmenų programa</h3>

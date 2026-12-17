@@ -49,12 +49,12 @@ def pic(name, w, h, alt, lazy=True, cls=""):
 
 # Programėlės video (YouTube id), pavadinimas, serijos, lygis
 VIDEOS = [
-    ("eGipXCAIJ4k", "Barbell standing biceps curl", "4 × 6–8 · sunkus pratimas", "LVL 1"),
-    ("a4metNinP6g", "Close grip bench press", "4 × 6–8 · sunkus pratimas", "LVL 1"),
-    ("v6ftw0N0dcg", "Incline seated biceps curl", "3 × 10–12 · supersetas A", "LVL 1"),
-    ("XX4khhgBsMw", "Overhead triceps extension", "3 × 10–12 · supersetas A", "LVL 1"),
-    ("vaz4nHNtdWU", "Hammer curl", "3 × 12–15 · supersetas B", "LVL 1"),
-    ("lTW3xZmFe6Y", "Spider curl", "3 × 12 · supersetas B", "LVL 2"),
+    ("on1Gzn02frA", "Incline seated biceps curl", "3 × 10–12 · supersetas A", "LVL 1"),
+    ("0VqpgR_MWLs", "Overhead triceps extension", "3 × 10–12 · supersetas A", "LVL 1"),
+    ("ark3sGiFzzU", "Hammer curl", "3 × 12–15 · supersetas B", "LVL 1"),
+    ("pFsHey9wCAs", "Cable triceps pushdown", "3 × 12–15 · supersetas B", "LVL 1"),
+    ("sjLGJATklNQ", "Spider curl", "3 × 12 · supersetas B", "LVL 2"),
+    ("Efvxx2fQbFY", "Double rope triceps extension", "3 × 15 · giant setas", "LVL 2"),
 ]
 
 # Klientų nuotraukos: failas, plotis, aukštis, užrašas, alt

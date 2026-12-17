@@ -28,10 +28,26 @@ def consent_script():
     return c
 
 
+# Nuotraukos, kurių turinys keitėsi tuo pačiu failo vardu: versija nuorodoje, kad naršyklė nerodytų senos.
+IMG_V = {"k-selfie": "3", "g-back": "3", "g-flex": "3", "g-duo": "3"}
+
+
 def pic(name, w, h, alt, lazy=True):
     extra = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
-    return ('<picture><source type="image/webp" srcset="../img/sedmenys/%s.webp">'
-            '<img src="../img/sedmenys/%s.jpg" width="%d" height="%d" alt="%s"%s></picture>') % (name, name, w, h, alt, extra)
+    v = ("?v=" + IMG_V[name]) if name in IMG_V else ""
+    return ('<picture><source type="image/webp" srcset="../img/sedmenys/%s.webp%s">'
+            '<img src="../img/sedmenys/%s.jpg%s" width="%d" height="%d" alt="%s"%s></picture>') % (name, v, name, v, w, h, alt, extra)
+
+
+MAIN_SRCSET = "../img/sedmenys/k-selfie-600.webp?v=3 600w, ../img/sedmenys/k-selfie.webp?v=3 1000w"
+MAIN_SIZES = "(min-width: 64rem) 16rem, 40vw"
+
+
+def pic_main(alt, sizes, lazy=True):
+    """Pagrindinė Paulinos programos nuotrauka: 600 px telefonui, 1000 px didesniam ekranui."""
+    extra = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
+    return ('<picture><source type="image/webp" srcset="%s" sizes="%s">'
+            '<img src="../img/sedmenys/k-selfie.jpg?v=3" width="1000" height="1500" alt="%s"%s></picture>') % (MAIN_SRCSET, sizes, alt, extra)
 
 
 def img(name, w, h, alt, lazy=True):
@@ -213,7 +229,7 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .strip li:nth-child(even) { transform: translateY(1.2rem); }
 .strip img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .strip { padding-bottom: 1.7rem; }
-@media (min-width: 64rem) { .strip { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; } }
+@media (min-width: 64rem) { .strip { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); gap: 1rem; overflow: visible; margin-inline: 0; padding-inline: 0; } }
 .blush { background: var(--blush); }
 .about { margin-top: 2.2rem; display: grid; gap: 2.2rem; align-items: center; }
 @media (min-width: 56rem) { .about { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3.5rem; } }
@@ -225,6 +241,9 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .bios > div { border-top: 1px solid var(--ink); padding-top: .9rem; }
 .bios h3 { font: 400 1.8rem/1.1 var(--serif); }
 .bios p { color: var(--mute); margin-top: .4rem; max-width: 34rem; }
+.bios .dm { color: var(--ink); margin-top: .7rem; }
+.bios a, .faq p a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.bios a:hover, .faq p a:hover { color: var(--hot-d); }
 .steps { list-style: none; counter-reset: s; margin: 2.2rem 0 0; padding: 0; display: grid; gap: 1.8rem; }
 @media (min-width: 48rem) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
 .steps li { counter-increment: s; display: grid; gap: .4rem; align-content: start; justify-items: start; border-top: 1px solid var(--ink); padding-top: .8rem; }
@@ -384,7 +403,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Paulinos sėdmenų programa: 8 savaitės, 16 treniruočių">
 <meta property="og:description" content="Dvi treniruotės per savaitę sporto salėje. Paulina rodo, Lukas paaiškina kiekvieną pratimą. Viskas programėlėje.">
-<meta property="og:image" content="https://insanecoaching.com/img/sedmenys/og-v3.jpg">
+<meta property="og:image" content="https://insanecoaching.com/img/sedmenys/og-v4.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -396,7 +415,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 <link rel="preload" href="../fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-serif-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../img/sedmenys/k-selfie.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="@@MAIN_SRCSET@@" imagesizes="@@MAIN_SIZES@@" fetchpriority="high">
 <script>window.dataLayer = window.dataLayer || [];</script>
 <style>
 @@FONTS@@
@@ -575,7 +594,6 @@ SEDMENYS_HTML = r"""<!doctype html>
       <li>@@S3@@</li>
       <li>@@S4@@</li>
       <li>@@S5@@</li>
-      <li>@@S6@@</li>
     </ul>
   </div>
 </section>
@@ -590,6 +608,7 @@ SEDMENYS_HTML = r"""<!doctype html>
         <div>
           <h3>Paulina Smagurauskė</h3>
           <p>Visus programos pratimus vaizdo įrašuose atlieka ji. Savo paskyroje @paulina.smag dalijasi, kaip išlaikyti formą ir mėgautis gyvenimu.</p>
+          <p class="dm">Nori individualaus mitybos plano? Parašyk Paulinai „Instagram“ žinute: <a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a>.</p>
         </div>
         <div>
           <h3>Lukas Smagurauskas</h3>
@@ -621,10 +640,10 @@ SEDMENYS_HTML = r"""<!doctype html>
       <details><summary>Ką daryti, jei mano salėje nėra kurio nors aparato?</summary><p>Prie kiekvieno pratimo parašyta, kuo jį pakeisti.</p></details>
       <details><summary>Ar galiu derinti su savo dabartinėmis treniruotėmis?</summary><p>Taip. Šios dvi dienos pakeičia tavo kojų treniruotes. Kitomis dienomis gali treniruoti viršų, lankyti pilates ar daryti kardio, tik ne iškart po kojų ar sėdmenų dienos.</p></details>
       <details><summary>Ar reikės laikytis dietos?</summary><p>Ne. Griežtų dietų čia nėra. Dovanų gausi PDF „3 valgymų sistema“ su tiksliais gramais ir 10 receptų. Paulina pati valgo skaniai ir išlaiko formą visus metus.</p></details>
-      <details><summary>Ar gausiu mitybos planą?</summary><p>Asmeninio ne. Gausi PDF „3 valgymų sistema“: kaip susidėti dienos valgymus, tikslūs gramai ir 10 receptų. Asmeninis mitybos planas ir priežiūra yra 1:1 koučingo dalis.</p></details>
+      <details><summary>Ar gausiu mitybos planą?</summary><p>Asmeninio ne. Gausi PDF „3 valgymų sistema“: kaip susidėti dienos valgymus, tikslūs gramai ir 10 receptų. Nori individualaus mitybos plano? Parašyk Paulinai „Instagram“ žinute: <a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a>. Jei nori ir asmeninio sporto plano su savaitine priežiūra, tam yra 1:1 koučingas su Luku.</p></details>
       <details><summary>Kada pamatysiu rezultatą?</summary><p>Jėga pradeda augti jau pirmomis savaitėmis. Matomam pokyčiui reikia laiko, pakankamai baltymų ir visų 16 treniruočių. Stebuklų per savaitę nežadam.</p></details>
       <details><summary>Kiek laiko galioja prieiga?</summary><p>Visam laikui. Programą gali kartoti, kiek nori.</p></details>
-      <details><summary>Kaip atsiskaityti?</summary><p>Kortele per „Stripe“. Mokėjimas vienkartinis, jokios prenumeratos.</p></details>
+      <details><summary>Kaip atsiskaityti?</summary><p>Kortele, „Apple Pay“ arba „Google Pay“ per „Stripe“. Mokėjimas vienkartinis, jokios prenumeratos.</p></details>
     </div>
   </div>
 </section>
@@ -702,16 +721,16 @@ def build_sedmenys(consent):
         "@@SITE@@": SITE, "@@BUY@@": BUY, "@@IOS@@": IOS, "@@ANDROID@@": ANDROID, "@@FONTS@@": FONTS.strip(), "@@CSS@@": css,
         "@@TICK@@": "".join("<span>%s</span>" % t for t in TICK_SEDMENYS),
         "@@C1@@": pic("c-face", 600, 800, "Paulina šypsosi sporto salėje", lazy=False),
-        "@@C2@@": pic("k-selfie", 600, 900, "Paulina ir Lukas sporto salėje prie veidrodžio", lazy=False),
+        "@@C2@@": pic_main("Paulina ir Lukas sporto salėje prie veidrodžio", MAIN_SIZES, lazy=False),
+        "@@MAIN_SRCSET@@": MAIN_SRCSET, "@@MAIN_SIZES@@": MAIN_SIZES,
         "@@C3@@": pic("c-hero", 600, 800, "Paulina sporto salėje, vaizdas iš nugaros", lazy=False),
         "@@G1@@": cells(1), "@@G2@@": cells(9),
         "@@VIDS@@": vids, "@@DAY1@@": rows(DAY1), "@@DAY2@@": rows(DAY2),
         "@@S1@@": pic("c-blue", 600, 800, "Paulina mėlynu sportiniu komplektu balkone"),
-        "@@S2@@": pic("g-back", 800, 1067, "Paulina sporto salėje, vaizdas iš nugaros"),
-        "@@S3@@": pic("g-pose", 800, 1067, "Paulina sporto salėje"),
-        "@@S4@@": pic("g-flex", 800, 1067, "Paulina sporto salėje prie veidrodžio"),
-        "@@S5@@": pic("g-action", 675, 900, "Paulina daro spyrius su trosu"),
-        "@@S6@@": pic("c-paulina", 600, 800, "Paulina sporto salėje tarp serijų"),
+        "@@S2@@": pic("g-back", 900, 1200, "Paulina sporto salėje alyvinėmis tamprėmis, vaizdas iš nugaros"),
+        "@@S3@@": pic("g-duo", 900, 1200, "Paulina ir Lukas sporto salėje"),
+        "@@S4@@": pic("g-flex", 900, 1200, "Paulina sporto salėje prie veidrodžio"),
+        "@@S5@@": pic("c-paulina", 600, 800, "Paulina sporto salėje tarp serijų"),
         "@@K1@@": pic("k-bar", 675, 900, "Lukas ir Paulina kabo ant skersinio sporto salėje"),
         "@@K2@@": pic("k-carry", 675, 900, "Lukas neša Pauliną ant peties sporto salėje"),
         "@@MINIS@@": "<i></i>" * 16,

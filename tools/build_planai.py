@@ -532,7 +532,7 @@ HTML = r"""<!DOCTYPE html>
     <p class="sub">Vienkartinis mokėjimas, jokios prenumeratos. Programa iškart atsiranda programėlėje ir lieka tau visam laikui.</p>
     <div class="shop">
       <article class="prod" id="sedmenys" aria-labelledby="sedmenys-h">
-        <a class="media" href="../sedmenys/" tabindex="-1" aria-hidden="true">@@P1@@<span class="timer" data-promo="s">Kalėdinė kaina, liko <i data-left="s">kelios dienos</i></span></a>
+        <a class="media" href="../sedmenys/" tabindex="-1" aria-hidden="true" style="--y: 18%">@@P1@@<span class="timer" data-promo="s">Kalėdinė kaina, liko <i data-left="s">kelios dienos</i></span></a>
         <div class="body">
           <h3 id="sedmenys-h">Paulinos sėdmenų programa</h3>
           <p class="tag">8 savaitės stipresniems ir apvalesniems sėdmenims</p>
@@ -697,7 +697,7 @@ HTML = r"""<!DOCTYPE html>
 <section class="sec dark final" id="pabaiga" aria-labelledby="fin-h">
   <div class="wrap">
     <h2 id="fin-h"><span data-anypromo>Kalėdinės kainos baigiasi</span><span data-nopromo hidden>Pradėk šiandien</span></h2>
-    <p class="sub" data-anypromo><span data-promo="s">Sėdmenų programa už @@S_PROMO@@&nbsp;€ galioja iki @@S_END@@ </span><span data-promo="a">INSANE ARM DAY už @@A_PROMO@@&nbsp;€ galioja iki @@A_END@@</span></p>
+    <p class="sub" data-anypromo><span data-promo="s">Sėdmenų programa už @@S_PROMO@@&nbsp;€ galioja iki @@S_END@@ imtinai. </span><span data-promo="a">INSANE ARM DAY už @@A_PROMO@@&nbsp;€ galioja iki @@A_END@@ imtinai.</span></p>
     <div class="row">
       <a class="btn btn-ice" href="../sedmenys/" data-ev="program" data-item="final_sedmenys">Sėdmenų programa&nbsp;·&nbsp;<span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</a>
       <a class="btn btn-ice" href="../arm-day/" data-ev="program" data-item="final_arm">INSANE ARM DAY&nbsp;·&nbsp;<span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</a>
@@ -751,9 +751,9 @@ def build(consent=None):
         "@@A_PROMO@@": str(a[0]), "@@A_REG@@": str(a[1]), "@@A_END@@": a[3], "@@A_SAVE@@": str(a[1] - a[0]),
         "@@IOS@@": IOS, "@@ANDROID@@": ANDROID,
         "@@SLAB@@": A.pic("pro", 720, 960, "Lukas scenoje su IFBB PRO korta", lazy=False),
-        "@@F1@@": '<img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="" decoding="async">',
+        "@@F1@@": '<img src="../img/sedmenys/k-selfie-600.webp?v=3" width="600" height="900" alt="" decoding="async">',
         "@@F2@@": '<img src="../img/arm/flex.jpg?v=c2" width="720" height="960" alt="" decoding="async">',
-        "@@P1@@": _b.pic("k-selfie", 600, 900, "Paulina ir Lukas sporto salėje prie veidrodžio"),
+        "@@P1@@": _b.pic_main("Paulina ir Lukas sporto salėje prie veidrodžio", "(min-width: 60rem) 34rem, 94vw"),
         "@@P2@@": A.pic("gym", 720, 900, "Lukas sporto salėje"),
         "@@PROOF@@": proof, "@@BIO@@": A.pic("coach2", 540, 675, "Lukas taiso kliento pozą prieš varžybas"),
         "@@FEATS@@": "\n".join("        <li>%s</li>" % f for f in FEATS), "@@TIERS@@": tiers,
