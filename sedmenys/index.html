@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Paulinos sėdmenų programa: 8 savaitės, 16 treniruočių">
 <meta property="og:description" content="Dvi treniruotės per savaitę sporto salėje. Paulina rodo, Lukas paaiškina kiekvieną pratimą. Viskas programėlėje.">
-<meta property="og:image" content="https://insanecoaching.com/img/sedmenys/og-v3.jpg">
+<meta property="og:image" content="https://insanecoaching.com/img/sedmenys/og-v4.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
 <link rel="preload" href="../fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-serif-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../img/sedmenys/k-selfie.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="../img/sedmenys/k-selfie-600.webp?v=3 600w, ../img/sedmenys/k-selfie.webp?v=3 1000w" imagesizes="(min-width: 64rem) 16rem, 40vw" fetchpriority="high">
 <script>window.dataLayer = window.dataLayer || [];</script>
 <style>
 @font-face { font-family: "Instrument Serif"; font-style: normal; font-display: swap; font-weight: 400; src: url("../fonts/instrument-serif-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
@@ -193,7 +193,7 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .strip li:nth-child(even) { transform: translateY(1.2rem); }
 .strip img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .strip { padding-bottom: 1.7rem; }
-@media (min-width: 64rem) { .strip { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; } }
+@media (min-width: 64rem) { .strip { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); gap: 1rem; overflow: visible; margin-inline: 0; padding-inline: 0; } }
 .blush { background: var(--blush); }
 .about { margin-top: 2.2rem; display: grid; gap: 2.2rem; align-items: center; }
 @media (min-width: 56rem) { .about { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3.5rem; } }
@@ -205,6 +205,9 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .bios > div { border-top: 1px solid var(--ink); padding-top: .9rem; }
 .bios h3 { font: 400 1.8rem/1.1 var(--serif); }
 .bios p { color: var(--mute); margin-top: .4rem; max-width: 34rem; }
+.bios .dm { color: var(--ink); margin-top: .7rem; }
+.bios a, .faq p a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.bios a:hover, .faq p a:hover { color: var(--hot-d); }
 .steps { list-style: none; counter-reset: s; margin: 2.2rem 0 0; padding: 0; display: grid; gap: 1.8rem; }
 @media (min-width: 48rem) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
 .steps li { counter-increment: s; display: grid; gap: .4rem; align-content: start; justify-items: start; border-top: 1px solid var(--ink); padding-top: .8rem; }
@@ -284,7 +287,7 @@ body.cc-on .stick { display: none; }
   <div class="wrap hero-grid">
     <div class="trip">
       <figure class="card c1"><picture><source type="image/webp" srcset="../img/sedmenys/c-face.webp"><img src="../img/sedmenys/c-face.jpg" width="600" height="800" alt="Paulina šypsosi sporto salėje" decoding="async"></picture></figure>
-      <figure class="card c2"><picture><source type="image/webp" srcset="../img/sedmenys/k-selfie.webp"><img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="Paulina ir Lukas sporto salėje prie veidrodžio" decoding="async"></picture></figure>
+      <figure class="card c2"><picture><source type="image/webp" srcset="../img/sedmenys/k-selfie-600.webp?v=3 600w, ../img/sedmenys/k-selfie.webp?v=3 1000w" sizes="(min-width: 64rem) 16rem, 40vw"><img src="../img/sedmenys/k-selfie.jpg?v=3" width="1000" height="1500" alt="Paulina ir Lukas sporto salėje prie veidrodžio" decoding="async"></picture></figure>
       <figure class="card c3"><picture><source type="image/webp" srcset="../img/sedmenys/c-hero.webp"><img src="../img/sedmenys/c-hero.jpg" width="600" height="800" alt="Paulina sporto salėje, vaizdas iš nugaros" decoding="async"></picture></figure>
       <p class="badge promo"><span class="lbl">Kalėdų kaina</span><span class="now">45&nbsp;€</span><span class="was"><span class="vh">vietoj </span>95&nbsp;€</span></p>
     </div>
@@ -464,10 +467,9 @@ body.cc-on .stick { display: none; }
     <p class="sub">Paulina formą išlaiko ištisus metus ir skaniai valgo. Šioje programoje ji rodo kiekvieną sėdmenų ir kojų pratimą.</p>
     <ul class="strip" aria-label="Paulinos nuotraukos">
       <li><picture><source type="image/webp" srcset="../img/sedmenys/c-blue.webp"><img src="../img/sedmenys/c-blue.jpg" width="600" height="800" alt="Paulina mėlynu sportiniu komplektu balkone" loading="lazy" decoding="async"></picture></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-back.webp"><img src="../img/sedmenys/g-back.jpg" width="800" height="1067" alt="Paulina sporto salėje, vaizdas iš nugaros" loading="lazy" decoding="async"></picture></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-pose.webp"><img src="../img/sedmenys/g-pose.jpg" width="800" height="1067" alt="Paulina sporto salėje" loading="lazy" decoding="async"></picture></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-flex.webp"><img src="../img/sedmenys/g-flex.jpg" width="800" height="1067" alt="Paulina sporto salėje prie veidrodžio" loading="lazy" decoding="async"></picture></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-action.webp"><img src="../img/sedmenys/g-action.jpg" width="675" height="900" alt="Paulina daro spyrius su trosu" loading="lazy" decoding="async"></picture></li>
+      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-back.webp?v=3"><img src="../img/sedmenys/g-back.jpg?v=3" width="900" height="1200" alt="Paulina sporto salėje alyvinėmis tamprėmis, vaizdas iš nugaros" loading="lazy" decoding="async"></picture></li>
+      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-duo.webp?v=3"><img src="../img/sedmenys/g-duo.jpg?v=3" width="900" height="1200" alt="Paulina ir Lukas sporto salėje" loading="lazy" decoding="async"></picture></li>
+      <li><picture><source type="image/webp" srcset="../img/sedmenys/g-flex.webp?v=3"><img src="../img/sedmenys/g-flex.jpg?v=3" width="900" height="1200" alt="Paulina sporto salėje prie veidrodžio" loading="lazy" decoding="async"></picture></li>
       <li><picture><source type="image/webp" srcset="../img/sedmenys/c-paulina.webp"><img src="../img/sedmenys/c-paulina.jpg" width="600" height="800" alt="Paulina sporto salėje tarp serijų" loading="lazy" decoding="async"></picture></li>
     </ul>
   </div>
@@ -483,6 +485,7 @@ body.cc-on .stick { display: none; }
         <div>
           <h3>Paulina Smagurauskė</h3>
           <p>Visus programos pratimus vaizdo įrašuose atlieka ji. Savo paskyroje @paulina.smag dalijasi, kaip išlaikyti formą ir mėgautis gyvenimu.</p>
+          <p class="dm">Nori individualaus mitybos plano? Parašyk Paulinai „Instagram“ žinute: <a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a>.</p>
         </div>
         <div>
           <h3>Lukas Smagurauskas</h3>
@@ -514,10 +517,10 @@ body.cc-on .stick { display: none; }
       <details><summary>Ką daryti, jei mano salėje nėra kurio nors aparato?</summary><p>Prie kiekvieno pratimo parašyta, kuo jį pakeisti.</p></details>
       <details><summary>Ar galiu derinti su savo dabartinėmis treniruotėmis?</summary><p>Taip. Šios dvi dienos pakeičia tavo kojų treniruotes. Kitomis dienomis gali treniruoti viršų, lankyti pilates ar daryti kardio, tik ne iškart po kojų ar sėdmenų dienos.</p></details>
       <details><summary>Ar reikės laikytis dietos?</summary><p>Ne. Griežtų dietų čia nėra. Dovanų gausi PDF „3 valgymų sistema“ su tiksliais gramais ir 10 receptų. Paulina pati valgo skaniai ir išlaiko formą visus metus.</p></details>
-      <details><summary>Ar gausiu mitybos planą?</summary><p>Asmeninio ne. Gausi PDF „3 valgymų sistema“: kaip susidėti dienos valgymus, tikslūs gramai ir 10 receptų. Asmeninis mitybos planas ir priežiūra yra 1:1 koučingo dalis.</p></details>
+      <details><summary>Ar gausiu mitybos planą?</summary><p>Asmeninio ne. Gausi PDF „3 valgymų sistema“: kaip susidėti dienos valgymus, tikslūs gramai ir 10 receptų. Nori individualaus mitybos plano? Parašyk Paulinai „Instagram“ žinute: <a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a>. Jei nori ir asmeninio sporto plano su savaitine priežiūra, tam yra 1:1 koučingas su Luku.</p></details>
       <details><summary>Kada pamatysiu rezultatą?</summary><p>Jėga pradeda augti jau pirmomis savaitėmis. Matomam pokyčiui reikia laiko, pakankamai baltymų ir visų 16 treniruočių. Stebuklų per savaitę nežadam.</p></details>
       <details><summary>Kiek laiko galioja prieiga?</summary><p>Visam laikui. Programą gali kartoti, kiek nori.</p></details>
-      <details><summary>Kaip atsiskaityti?</summary><p>Kortele per „Stripe“. Mokėjimas vienkartinis, jokios prenumeratos.</p></details>
+      <details><summary>Kaip atsiskaityti?</summary><p>Kortele, „Apple Pay“ arba „Google Pay“ per „Stripe“. Mokėjimas vienkartinis, jokios prenumeratos.</p></details>
     </div>
   </div>
 </section>
