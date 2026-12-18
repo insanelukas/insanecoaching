@@ -167,6 +167,15 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .day ol { list-style: none; margin: .9rem 0 0; padding: 0; }
 .day li { display: flex; justify-content: space-between; gap: 1rem; padding: .62rem 0; border-top: 1px solid var(--line); font-size: .98rem; }
 .day li span:last-child { color: var(--violet); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.yt-s { border-radius: 14px; box-shadow: none; }
+.yt-s::after { width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; }
+.vids .yt-s img { border-radius: 0; }
+.vlock .lkimg { position: relative; border-radius: 14px; overflow: hidden; }
+.vlock .lkimg img { filter: blur(8px); transform: scale(1.12); }
+.vlock .lkimg b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; }
+.vlock span { color: var(--mute); }
+.day li.lk { filter: blur(5px); user-select: none; }
+.day li.lock-note { display: flex; justify-content: flex-start; align-items: center; gap: .5rem; font-weight: 600; color: var(--violet); }
 .lvl2-note { margin-top: 1.5rem; max-width: 44rem; color: var(--mute); }
 .band { background: var(--lilac); }
 .offer { margin-top: 2rem; display: grid; gap: 1.5rem; align-items: start; }
@@ -392,23 +401,14 @@ body.cc-on .stick { display: none; }
         </dl>
       </div>
     </div>
-    <h3 class="vids-h">15 kojų ir sėdmenų pratimų, kiekvienas su vaizdo instrukcija</h3>
+    <h3 class="vids-h">15 kojų ir sėdmenų pratimų su vaizdo instrukcija. Du gali pažiūrėti dabar.</h3>
     <ul class="vids">
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/BE--wBCccJo.webp"><img src="../img/sedmenys/v/BE--wBCccJo.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Dubens kėlimas (hip thrust)</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/2P5t_bWBuTE.webp"><img src="../img/sedmenys/v/2P5t_bWBuTE.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Pritūpimai „Smith“ aparate</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/FbbnnSdOWf4.webp"><img src="../img/sedmenys/v/FbbnnSdOWf4.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Rumuniška trauka (RDL)</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/YoBKzaocIqI.webp"><img src="../img/sedmenys/v/YoBKzaocIqI.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Bulgariški pritūpimai</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/tEVNNfVQ-ZQ.webp"><img src="../img/sedmenys/v/tEVNNfVQ-ZQ.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Įtūpstai atgal</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/pvs0Sze2lxU.webp"><img src="../img/sedmenys/v/pvs0Sze2lxU.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Užlipimai ant dėžės</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/CdPgAENxDEM.webp"><img src="../img/sedmenys/v/CdPgAENxDEM.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Užlipimai „Smith“ aparate</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/fUpzLUyobps.webp"><img src="../img/sedmenys/v/fUpzLUyobps.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Kojų spaudimas sėdmenims (leg press)</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/T7DE3jkxkM0.webp"><img src="../img/sedmenys/v/T7DE3jkxkM0.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Dubens kėlimas viena koja</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/pHrEbw4m-KI.webp"><img src="../img/sedmenys/v/pHrEbw4m-KI.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Kojų lenkimai sėdint</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/VinYpnumNW4.webp"><img src="../img/sedmenys/v/VinYpnumNW4.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Kojų lenkimai pasilenkus</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/o5fpALBhpqg.webp"><img src="../img/sedmenys/v/o5fpALBhpqg.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Kojų lenkimai gulint</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/jqOJmu2ROJk.webp"><img src="../img/sedmenys/v/jqOJmu2ROJk.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Sėdmenų išvedimai</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/nxQm3vT4RAY.webp"><img src="../img/sedmenys/v/nxQm3vT4RAY.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Spyriai su trosu atgal</span></li>
-      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/ch58oacNtpM.webp"><img src="../img/sedmenys/v/ch58oacNtpM.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>Spyris į šoną</span></li>
+      <li><button class="yt yt-s" type="button" data-yt="BE--wBCccJo" data-title="Dubens kėlimas (hip thrust)" aria-label="Paleisti vaizdo įrašą: Dubens kėlimas (hip thrust)"><picture><source type="image/webp" srcset="../img/sedmenys/v/BE--wBCccJo.webp"><img src="../img/sedmenys/v/BE--wBCccJo.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture></button><span>Dubens kėlimas (hip thrust)</span></li>
+      <li><button class="yt yt-s" type="button" data-yt="2P5t_bWBuTE" data-title="Pritūpimai „Smith“ aparate" aria-label="Paleisti vaizdo įrašą: Pritūpimai „Smith“ aparate"><picture><source type="image/webp" srcset="../img/sedmenys/v/2P5t_bWBuTE.webp"><img src="../img/sedmenys/v/2P5t_bWBuTE.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture></button><span>Pritūpimai „Smith“ aparate</span></li>
+      <li class="vlock" aria-hidden="true"><div class="lkimg"><picture><source type="image/webp" srcset="../img/sedmenys/v/FbbnnSdOWf4.webp"><img src="../img/sedmenys/v/FbbnnSdOWf4.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><b><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></b></div><span>Programėlėje</span></li>
+      <li class="vlock" aria-hidden="true"><div class="lkimg"><picture><source type="image/webp" srcset="../img/sedmenys/v/YoBKzaocIqI.webp"><img src="../img/sedmenys/v/YoBKzaocIqI.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><b><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></b></div><span>Programėlėje</span></li>
+      <li class="vlock" aria-hidden="true"><div class="lkimg"><picture><source type="image/webp" srcset="../img/sedmenys/v/tEVNNfVQ-ZQ.webp"><img src="../img/sedmenys/v/tEVNNfVQ-ZQ.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><b><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></b></div><span>Programėlėje</span></li>
+      <li class="vlock" aria-hidden="true"><div class="lkimg"><picture><source type="image/webp" srcset="../img/sedmenys/v/pvs0Sze2lxU.webp"><img src="../img/sedmenys/v/pvs0Sze2lxU.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><b><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></b></div><span>+10 video programėlėje</span></li>
     </ul>
   </div>
 </section>
@@ -416,7 +416,7 @@ body.cc-on .stick { display: none; }
 <section class="sec" aria-labelledby="planas-h">
   <div class="wrap">
     <h2 id="planas-h"><i>Pirmųjų</i> <span class="up">4 savaičių</span> <i>treniruotės</i></h2>
-    <p class="sub">Visa LVL&nbsp;1 programa: pratimai, serijos ir kartojimai.</p>
+    <p class="sub">Pirmi LVL&nbsp;1 pratimai. Visą programą atrakinsi programėlėje iškart po pirkimo.</p>
     <div class="plan">
       <div class="day">
         <h3>Kojų diena</h3>
@@ -424,10 +424,11 @@ body.cc-on .stick { display: none; }
           <li><span>Spyris į šoną, aktyvacija</span><span>2 × 15</span></li>
           <li><span>Pritūpimai „Smith“ aparate</span><span>4 × 10–12</span></li>
           <li><span>Bulgariški pritūpimai</span><span>3 × 10</span></li>
-          <li><span>Įtūpstai atgal</span><span>3 × 10–12</span></li>
-          <li><span>Užlipimai ant dėžės</span><span>3 × 10</span></li>
-          <li><span>Kojų lenkimai sėdint</span><span>3 × 12–15</span></li>
-          <li><span>Sėdmenų išvedimai</span><span>3 × 15–20</span></li>
+          <li class="lk" aria-hidden="true"><span>Pratimas su vaizdo instrukcija</span><span>3 × 12</span></li>
+          <li class="lk" aria-hidden="true"><span>Sėdmenų pratimas</span><span>3 × 12</span></li>
+          <li class="lk" aria-hidden="true"><span>Pratimas programėlėje</span><span>3 × 12</span></li>
+          <li class="lk" aria-hidden="true"><span>Video ir technikos paaiškinimas</span><span>3 × 12</span></li>
+          <li class="lock-note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>+4 pratimai atsirakins programėlėje</li>
         </ol>
       </div>
       <div class="day">
@@ -436,14 +437,15 @@ body.cc-on .stick { display: none; }
           <li><span>Spyriai su trosu, aktyvacija</span><span>2 × 15</span></li>
           <li><span>Dubens kėlimas (hip thrust)</span><span>4 × 10–12</span></li>
           <li><span>Rumuniška trauka (RDL)</span><span>4 × 10–12</span></li>
-          <li><span>Užlipimai „Smith“ aparate</span><span>3 × 10</span></li>
-          <li><span>Kojų spaudimas sėdmenims (leg press)</span><span>3 × 12–15</span></li>
-          <li><span>Kojų lenkimai gulint</span><span>3 × 12</span></li>
-          <li><span>Sėdmenų išvedimai</span><span>3 × 20</span></li>
+          <li class="lk" aria-hidden="true"><span>Pratimas su vaizdo instrukcija</span><span>3 × 12</span></li>
+          <li class="lk" aria-hidden="true"><span>Sėdmenų pratimas</span><span>3 × 12</span></li>
+          <li class="lk" aria-hidden="true"><span>Pratimas programėlėje</span><span>3 × 12</span></li>
+          <li class="lk" aria-hidden="true"><span>Video ir technikos paaiškinimas</span><span>3 × 12</span></li>
+          <li class="lock-note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>+4 pratimai atsirakins programėlėje</li>
         </ol>
       </div>
     </div>
-    <p class="lvl2-note">LVL&nbsp;2 – tie patys judesiai, tik sunkiau: dubens kėlimas 5 serijos po 6–10 kartojimų, lėtas nusileidimas su pauze apačioje, dropsetai (serijos mažinant svorį) ir supersetas.</p>
+    <p class="lvl2-note">LVL&nbsp;2 (5–8 sav.) – sunkesnė versija su dropsetais ir supersetu. Ji irgi laukia programėlėje.</p>
   </div>
 </section>
 

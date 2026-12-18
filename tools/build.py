@@ -203,6 +203,15 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .day ol { list-style: none; margin: .9rem 0 0; padding: 0; }
 .day li { display: flex; justify-content: space-between; gap: 1rem; padding: .62rem 0; border-top: 1px solid var(--line); font-size: .98rem; }
 .day li span:last-child { color: var(--violet); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.yt-s { border-radius: 14px; box-shadow: none; }
+.yt-s::after { width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; }
+.vids .yt-s img { border-radius: 0; }
+.vlock .lkimg { position: relative; border-radius: 14px; overflow: hidden; }
+.vlock .lkimg img { filter: blur(8px); transform: scale(1.12); }
+.vlock .lkimg b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; }
+.vlock span { color: var(--mute); }
+.day li.lk { filter: blur(5px); user-select: none; }
+.day li.lock-note { display: flex; justify-content: flex-start; align-items: center; gap: .5rem; font-weight: 600; color: var(--violet); }
 .lvl2-note { margin-top: 1.5rem; max-width: 44rem; color: var(--mute); }
 .band { background: var(--lilac); }
 .offer { margin-top: 2rem; display: grid; gap: 1.5rem; align-items: start; }
@@ -541,7 +550,7 @@ SEDMENYS_HTML = r"""<!doctype html>
         </dl>
       </div>
     </div>
-    <h3 class="vids-h">15 kojų ir sėdmenų pratimų, kiekvienas su vaizdo instrukcija</h3>
+    <h3 class="vids-h">15 kojų ir sėdmenų pratimų su vaizdo instrukcija. Du gali pažiūrėti dabar.</h3>
     <ul class="vids">
 @@VIDS@@
     </ul>
@@ -551,7 +560,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 <section class="sec" aria-labelledby="planas-h">
   <div class="wrap">
     <h2 id="planas-h"><i>Pirmųjų</i> <span class="up">4 savaičių</span> <i>treniruotės</i></h2>
-    <p class="sub">Visa LVL&nbsp;1 programa: pratimai, serijos ir kartojimai.</p>
+    <p class="sub">Pirmi LVL&nbsp;1 pratimai. Visą programą atrakinsi programėlėje iškart po pirkimo.</p>
     <div class="plan">
       <div class="day">
         <h3>Kojų diena</h3>
@@ -566,7 +575,7 @@ SEDMENYS_HTML = r"""<!doctype html>
         </ol>
       </div>
     </div>
-    <p class="lvl2-note">LVL&nbsp;2 – tie patys judesiai, tik sunkiau: dubens kėlimas 5 serijos po 6–10 kartojimų, lėtas nusileidimas su pauze apačioje, dropsetai (serijos mažinant svorį) ir supersetas.</p>
+    <p class="lvl2-note">LVL&nbsp;2 (5–8 sav.) – sunkesnė versija su dropsetais ir supersetu. Ji irgi laukia programėlėje.</p>
   </div>
 </section>
 
@@ -715,8 +724,15 @@ def write(rel, text):
     print(rel, len(text.encode("utf-8")), "baitų")
 
 
-def rows(d):
-    return "\n".join("          <li><span>%s</span><span>%s</span></li>" % r for r in d)
+LOCK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'
+FAKE = ["Pratimas su vaizdo instrukcija", "Sėdmenų pratimas", "Pratimas programėlėje", "Video ir technikos paaiškinimas"]
+
+
+def rows(d, show=3):
+    vis = "\n".join("          <li><span>%s</span><span>%s</span></li>" % r for r in d[:show])
+    hid = "\n".join('          <li class="lk" aria-hidden="true"><span>%s</span><span>3 × 12</span></li>' % FAKE[k % len(FAKE)] for k in range(len(d) - show))
+    note = '          <li class="lock-note">%s+%d pratimai atsirakins programėlėje</li>' % (LOCK, len(d) - show)
+    return "\n".join(x for x in (vis, hid, note) if x)
 
 
 def cells(start):
@@ -730,8 +746,11 @@ def cells(start):
 def build_sedmenys(consent):
     css = CSS.strip().replace("@@PLAY@@", PLAY).replace("@@CHECK@@", CHECK)
     vids = "\n".join(
-        '      <li><picture><source type="image/webp" srcset="../img/sedmenys/v/%s.webp"><img src="../img/sedmenys/v/%s.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><span>%s</span></li>' % (y, y, n)
-        for y, n in VIDS)
+        '      <li><button class="yt yt-s" type="button" data-yt="%s" data-title="%s" aria-label="Paleisti vaizdo įrašą: %s"><picture><source type="image/webp" srcset="../img/sedmenys/v/%s.webp"><img src="../img/sedmenys/v/%s.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture></button><span>%s</span></li>' % (y, n, n, y, y, n)
+        for y, n in VIDS[:2])
+    vids += "\n" + "\n".join(
+        '      <li class="vlock" aria-hidden="true"><div class="lkimg"><picture><source type="image/webp" srcset="../img/sedmenys/v/%s.webp"><img src="../img/sedmenys/v/%s.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><b>%s</b></div><span>%s</span></li>' % (y, y, LOCK, "Programėlėje" if k < 3 else "+%d video programėlėje" % (len(VIDS) - 5))
+        for k, (y, n) in enumerate(VIDS[2:6]))
     rep = {
         "@@SITE@@": SITE, "@@BUY@@": BUY, "@@IOS@@": IOS, "@@ANDROID@@": ANDROID, "@@FONTS@@": FONTS.strip(), "@@CSS@@": css,
         "@@TICK@@": "".join("<span>%s</span>" % t for t in TICK_SEDMENYS),
