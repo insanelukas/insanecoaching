@@ -546,7 +546,7 @@ HTML = r"""<!DOCTYPE html>
             <li>Bonusai: viršaus ir namų sėdmenų treniruotės, PDF „3 valgymų sistema“</li>
           </ul>
           <p class="pr"><b><span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</b> <s data-promo="s"><span class="vh">kaina po akcijos </span>@@S_REG@@&nbsp;€</s><small data-promo="s">Sutaupai @@S_SAVE@@&nbsp;€. Kalėdinė kaina iki @@S_END@@ imtinai.</small></p>
-          <a class="btn btn-ink" href="../sedmenys/" data-ev="program" data-item="sedmenu_programa">Peržiūrėti programą</a>
+          <a class="btn btn-ink" href="https://www.insanecoaching.app/sedmenys" data-ev="program" data-item="sedmenu_programa">Peržiūrėti programą</a>
           <p class="guar-s">14 dienų pinigų grąžinimo garantija · <a href="../dovanos/#sedmenys">Dovanoti</a></p>
         </div>
       </article>
@@ -564,7 +564,7 @@ HTML = r"""<!DOCTYPE html>
             <li>Dovanų PDF: „3 valgymų sistema“ ir „6–12–25 metodas“</li>
           </ul>
           <p class="pr"><b><span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</b> <s data-promo="a"><span class="vh">kaina po akcijos </span>@@A_REG@@&nbsp;€</s><small data-promo="a">Sutaupai @@A_SAVE@@&nbsp;€. Kalėdinė kaina iki @@A_END@@ imtinai.</small></p>
-          <a class="btn btn-ink" href="../arm-day/" data-ev="program" data-item="insane_arm_day">Peržiūrėti programą</a>
+          <a class="btn btn-ink" href="https://www.insanecoaching.app/arm-day" data-ev="program" data-item="insane_arm_day">Peržiūrėti programą</a>
           <p class="guar-s">14 dienų pinigų grąžinimo garantija · <a href="../dovanos/#arm">Dovanoti</a></p>
         </div>
       </article>
