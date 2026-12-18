@@ -754,10 +754,10 @@ def build_sedmenys(consent):
     rep = {
         "@@SITE@@": SITE, "@@BUY@@": BUY, "@@IOS@@": IOS, "@@ANDROID@@": ANDROID, "@@FONTS@@": FONTS.strip(), "@@CSS@@": css,
         "@@TICK@@": "".join("<span>%s</span>" % t for t in TICK_SEDMENYS),
-        "@@C1@@": pic("c-face", 600, 800, "Paulina šypsosi sporto salėje", lazy=False),
+        "@@C1@@": pic("c-hero", 600, 800, "Paulina sporto salėje, vaizdas iš nugaros", lazy=False),
         "@@C2@@": pic_main("Paulina ir Lukas sporto salėje prie veidrodžio", MAIN_SIZES, lazy=False),
         "@@MAIN_SRCSET@@": MAIN_SRCSET, "@@MAIN_SIZES@@": MAIN_SIZES,
-        "@@C3@@": pic("c-hero", 600, 800, "Paulina sporto salėje, vaizdas iš nugaros", lazy=False),
+        "@@C3@@": pic("c-face", 600, 800, "Paulina šypsosi sporto salėje", lazy=False),
         "@@G1@@": cells(1), "@@G2@@": cells(9),
         "@@VIDS@@": vids, "@@DAY1@@": rows(DAY1), "@@DAY2@@": rows(DAY2),
         "@@S1@@": pic("c-blue", 600, 800, "Paulina mėlynu sportiniu komplektu balkone"),
