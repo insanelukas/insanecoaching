@@ -347,6 +347,7 @@ EXTRA_CSS = r"""
 .feat b { color: #fff; font-size: 1rem; line-height: 1.25; }
 .feat span { color: var(--on-dark-2); font-size: .88rem; line-height: 1.35; }
 .get-app { margin: 1.7rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; font-size: .92rem; color: var(--on-dark-2); }
+.get-app .app-ic { width: 2.5rem; height: 2.5rem; border-radius: 22%; margin-right: .3rem; }
 .get-app a { font-size: .9rem; font-weight: 600; padding: .5rem .9rem; border-radius: 999px; color: #fff; text-decoration: none; box-shadow: inset 0 0 0 1.5px rgba(191, 230, 255, .5); }
 .get-app a:hover { background: rgba(191, 230, 255, .14); }
 .phone { margin: 0 auto; width: min(100%, 20rem); }
@@ -618,14 +619,14 @@ HTML = r"""<!DOCTYPE html>
       <li>{{ic:heart}}<b>Apple Health ir Health Connect</b><span>Treniruotės, kalorijos ir žingsniai įsirašo patys</span></li>
       <li>{{ic:chat}}<b>Su 1:1 planu</b><span>Mityba, ataskaitos ir pokalbis su Luku</span></li>
     </ul>
-    <p class="get-app"><span>iPhone ir Android:</span> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p>
+    <p class="get-app"><img class="app-ic" src="../img/app/icon.webp" width="40" height="40" alt="Insane Coaching PRO"><span>iPhone ir Android:</span> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p>
     <div class="shots" role="region" aria-label="Programėlės ekranai" tabindex="0">
-      <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas su dienomis" loading="lazy" decoding="async"><figcaption>Tavo planas</figcaption></figure>
+      <figure><img src="../img/app/planai.webp?v=2" width="620" height="1129" alt="Programėlė: treniruočių planas su dienomis" loading="lazy" decoding="async"><figcaption>Tavo planas</figcaption></figure>
       <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su vaizdo instrukcija ir serijomis" loading="lazy" decoding="async"><figcaption>Vaizdo instrukcija</figcaption></figure>
       <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption>Žymi svorius</figcaption></figure>
       <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai ir greiti veiksmai" loading="lazy" decoding="async"><figcaption>Pasiekimai</figcaption></figure>
       <figure><img src="../img/app/mityba.webp" width="620" height="1129" alt="Programėlė: mitybos planas su makroelementais" loading="lazy" decoding="async"><figcaption>Mityba (asmeninis planas)</figcaption></figure>
-      <figure><img src="../img/app/dashboard.webp" width="620" height="999" alt="Programėlė: dienos ataskaita, vanduo ir žingsniai" loading="lazy" decoding="async"><figcaption>Dienos ataskaita</figcaption></figure>
+      <figure><img src="../img/app/dashboard.webp?v=2" width="620" height="999" alt="Programėlė: lygis, XP ir dienos aktyvumas" loading="lazy" decoding="async"><figcaption>Lygiai ir XP</figcaption></figure>
     </div>
   </div>
 </section>
