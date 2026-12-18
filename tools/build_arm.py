@@ -418,6 +418,7 @@ body.cc-on .stick { display: none; }
 .yt .lv { position: absolute; top: .7rem; left: .7rem; background: rgba(16, 25, 34, .72); color: #fff; border-radius: 999px; padding: .35rem .6rem; z-index: 1; }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .yt.on::before, .yt.on .play, .yt.on .lv { display: none; }
+@media (max-width: 39.99rem) { .vgrid { grid-template-columns: 1fr 1fr; gap: 1.2rem .8rem; } .vcard:not(.vlock) { grid-column: 1 / -1; } .vlock h3 { font-size: 1.05rem; } }
 .vlock .yt { cursor: default; } .vlock .yt img { filter: grayscale(.85) blur(9px); transform: scale(1.12); }
 .vlock .lk { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 3.2rem; height: 3.2rem; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--night); display: grid; place-items: center; z-index: 1; }
 .vlock .lk svg { width: 1.4rem; height: 1.4rem; } .vlock h3 { opacity: .8; }
@@ -621,8 +622,8 @@ def build():
         '      <li class="vcard"><button class="yt" type="button" data-yt="%s" data-title="%s" aria-label="Žiūrėti vaizdo instrukciją: %s"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">%s</span><span class="play" aria-hidden="true"></span></button><h3>%s</h3><p class="mono">%s</p></li>' % (
             y, n, n, y, lv, n, sp) for y, n, sp, lv in vids_open)
     vids += "\n" + "\n".join(
-        '      <li class="vcard vlock" aria-hidden="true"><div class="yt"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lk">%s</span></div><h3>Atsirakins programėlėje</h3><p class="mono">%s</p></li>' % (
-            y, LOCK_SVG, lv) for y, n, sp, lv in VIDEOS[2:])
+        '      <li class="vcard vlock" aria-hidden="true"><div class="yt"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lk">%s</span></div><h3>%s</h3><p class="mono">%s</p></li>' % (
+            y, LOCK_SVG, "Programėlėje" if k < 3 else "+24 programėlėje", lv) for k, (y, n, sp, lv) in enumerate(VIDEOS[2:6]))
     wall = "\n".join('      <figure>%s<figcaption><b>%s</b><span class="mono">Klientas</span></figcaption></figure>' % (pic(f, w, h, alt), cap) for f, w, h, cap, alt in CLIENTS)
     gal = "".join(pic(f, w, h, alt) for f, w, h, alt in GALLERY)
     tick = "".join("<span>%s</span>" % t for t in ("6 savaitės", "Max pump", "Heavy curls", "Supersetai", "2 lygiai", "Pilvo presas", "Insane mode"))
@@ -750,7 +751,7 @@ HTML = r"""<!doctype html>
       <div><b>1×</b><span>per savaitę prie tavo plano</span></div>
       <div><b>~55</b><span>minutės su pilvo presu pradžioje</span></div>
       <div><b>6</b><span>savaitės: 2 lygiai ir lengvesnė savaitė</span></div>
-      <div><b>21</b><span>pratimas su vaizdo instrukcija</span></div>
+      <div><b>29</b><span>pratimai su vaizdo instrukcija</span></div>
     </div>
   </div>
 </section>
