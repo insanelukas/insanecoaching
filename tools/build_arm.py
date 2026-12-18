@@ -624,14 +624,14 @@ def build():
     vids += "\n" + "\n".join(
         '      <li class="vcard vlock" aria-hidden="true"><div class="yt"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lk">%s</span></div><h3>%s</h3><p class="mono">%s</p></li>' % (
             y, LOCK_SVG, "Programėlėje" if k < 3 else "+24 programėlėje", lv) for k, (y, n, sp, lv) in enumerate(VIDEOS[2:6]))
-    wall = "\n".join('      <figure>%s<figcaption><b>%s</b><span class="mono">Klientas</span></figcaption></figure>' % (pic(f, w, h, alt), cap) for f, w, h, cap, alt in CLIENTS)
+    wall = "\n".join('      <figure>%s<figcaption><b>%s</b><span class="mono">Klientas</span></figcaption></figure>' % (pic(f, w, h, alt), cap) for f, w, h, cap, alt in CLIENTS[:6])
     gal = "".join(pic(f, w, h, alt) for f, w, h, alt in GALLERY)
     tick = "".join("<span>%s</span>" % t for t in ("6 savaitės", "Max pump", "Heavy curls", "Supersetai", "2 lygiai", "Pilvo presas", "Insane mode"))
 
     html = _icons().expand(HTML)
     rep = {
-        "@@FONTS@@": FONTS, "@@CSS@@": CSS, "@@PANELS@@": panels.rstrip(), "@@SETTYPES@@": "".join('<div class="st"><h3>%s</h3><p>%s</p></div>' % x for x in SET_TYPES), "@@WEEKS@@": weeks, "@@FAQ@@": faq,
-        "@@TICK@@": tick, "@@VIDS@@": vids, "@@WALL@@": wall, "@@GAL@@": gal,
+        "@@FONTS@@": FONTS, "@@CSS@@": CSS, "@@PANELS@@": panels.rstrip(), "@@SETTYPES@@": "".join('<div class="st"><h3>%s</h3><p>%s</p></div>' % x for x in SET_TYPES), "@@FAQ@@": faq,
+        "@@TICK@@": tick, "@@VIDS@@": vids, "@@WALL@@": wall,
         "@@P_2012@@": pic("y2012", 450, 900, "Lukas 2012 metais, 60 kg"), "@@P_PROF@@": pic("pro", 720, 960, "Lukas scenoje su IFBB PRO korta 2026 metais"), "@@CLOCK@@": clock(), "@@MTN_HERO@@": mountains("mtn", ("#EEF3F7", "#C9D6E0", "#93A8BA"), "h"),
         "@@MTN_LAST@@": mountains("mtn", ("#F4F7FA", "#DCE5EC", "#AFC3D3"), "l"), "@@MTN_ABOUT@@": mountains("mtn", ("#AFC3D3", "#5A6F82", "#33465A"), "b"),
         "@@BUY_HERO@@": buy("hero"), "@@BUY_PRICE@@": buy("price"), "@@BUY_LAST@@": buy("last"),
@@ -772,10 +772,6 @@ HTML = r"""<!doctype html>
   </div>
 </section>
 
-<section class="gal-sec" aria-label="Lukas sporto salėje">
-  <div class="gal">@@GAL@@</div>
-</section>
-
 <section class="sec" aria-labelledby="plan-h">
   <div class="wrap">
     <p class="example-tag">Pavyzdys iš programos</p>
@@ -787,15 +783,6 @@ HTML = r"""<!doctype html>
       <button type="button" data-lvl="2" aria-pressed="false">LVL 2<small>4–5 sav.</small></button>
     </div>
 @@PANELS@@
-  </div>
-</section>
-
-<section class="sec split" aria-labelledby="split-h">
-  <div class="wrap">
-    <h2 id="split-h">Kaip įtraukti į savaitės planą</h2>
-    <p class="lead-in">Trys dažniausi planai ir vieta rankų dienai.</p>
-    <div class="weeks">@@WEEKS@@</div>
-    <p class="rule">Taisyklė paprasta: rankų dienos nedaryk dieną prieš krūtinės ar nugaros treniruotę. Jei rankas jau treniruoji su krūtine ar nugara, tą dieną palik po 1–2 pratimus rankoms.</p>
   </div>
 </section>
 
