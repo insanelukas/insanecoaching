@@ -202,6 +202,10 @@ h1 sup { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; vertical-align: t
 .app-id { display: flex; align-items: center; gap: .8rem; margin: 1.2rem 0 0; font-size: .9rem; color: #C3CEDA; line-height: 1.3; }
 .app-id img { width: 3.2rem; height: 3.2rem; border-radius: 22%; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
 .app-id b { display: block; color: #fff; font-size: 1rem; }
+.appx-why { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 1.6rem; max-width: 62rem; }
+.appx-why li { padding-left: 1.9rem; position: relative; color: #C3CEDA; font-size: .95rem; line-height: 1.45; }
+.appx-why li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #1FD1E6; color: #071018; font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
+.appx-why b { display: block; color: #fff; font-size: 1rem; margin-bottom: .15rem; }
 .appx-sub { margin: 1rem 0 0; max-width: 36rem; color: #D5DDE6; }
 .appx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; align-items: start; max-width: 46rem; }
 .appx-grid figure { margin: 0; scroll-snap-align: start; }
@@ -361,6 +365,26 @@ body.cc-on .stick { display: none; }
     </div>
   </div>
 </section>
+
+<section class="sec appx" id="programele" aria-labelledby="appx-h">
+  <div class="wrap">
+    <h2 id="appx-h">Visa programa tavo telefone</h2>
+    <p class="app-id"><img src="../img/app/icon.webp" width="56" height="56" alt=""><span><b>Insane Coaching PRO</b>iPhone ir Android</span></p>
+        <p class="appx-sub">Nupirkus INSANE ARM DAY iškart atsiranda programėlėje „Insane Coaching PRO“. Atsidarai, spaudi „Pradėti treniruotę“ ir programėlė veda per kiekvieną pratimą.</p>
+    <ul class="appx-why">
+      <li><b>Žinai, ką daryti</b>Dienos treniruotė, pratimai, serijos ir kartojimai jau sudėlioti. Salėje nieko nereikia galvoti.</li>
+      <li><b>Video prie kiekvieno pratimo</b>Lukas parodo ir paaiškina techniką. Nereikia ieškoti „YouTube“ ar spėlioti.</li>
+      <li><b>Matai savo progresą</b>Programėlė įsimena svorius. Kitą kartą matai, kiek kėlei, ir bandai daugiau.</li>
+      <li><b>Motyvacija neleidžia sustoti</b>Už treniruotes renki XP, kyli lygiais ir reitinge tarp narių.</li>
+    </ul>
+    <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
+      <figure><img src="../img/app/planai.webp?v=2" width="620" height="1129" alt="Programėlė: INSANE ARM DAY planas su lygiais" decoding="async"><figcaption><b>Tavo planas</b>LVL 1, LVL 2, lengvesnė savaitė ir bonusai. Spaudi „Pradėti treniruotę“.</figcaption></figure>
+      <figure><img src="../img/app/zymejimas.webp" width="620" height="740" alt="Programėlė: žymimi svoriai ir kartojimai" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, kokį svorį naudojai, ir bandai daugiau.</figcaption></figure>
+      <figure><img src="../img/app/dashboard.webp?v=2" width="620" height="999" alt="Programėlė: lygis, XP ir dienos aktyvumas" decoding="async"><figcaption><b>Lygiai ir XP</b>Už treniruotes renki XP: Bronze, Silver, Gold ir aukštesni lygiai, reitingas tarp narių.</figcaption></figure>
+    </div>
+    <p class="appx-note">Prieiga visam laikui. Susijungia su Apple Health ir Android Health Connect: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys.</p>
+  </div>
+</section>
 <div class="ticker" aria-hidden="true"><p><span>6 savaitės</span><span>Max pump</span><span>Heavy curls</span><span>Supersetai</span><span>2 lygiai</span><span>Pilvo presas</span><span>Insane mode</span><span>6 savaitės</span><span>Max pump</span><span>Heavy curls</span><span>Supersetai</span><span>2 lygiai</span><span>Pilvo presas</span><span>Insane mode</span></p></div>
 
 <section class="sec" aria-labelledby="kas-h">
@@ -422,20 +446,6 @@ body.cc-on .stick { display: none; }
     <p class="lead-in">Trys dažniausi planai ir vieta rankų dienai.</p>
     <div class="weeks"><div class="week"><h3>Push / Pull / Legs</h3><ul class="days"><li class=""><span class="d">Pr</span><span class="w">Push</span></li><li class=""><span class="d">A</span><span class="w">Pull</span></li><li class="arm"><span class="d">T</span><span class="w">ARM</span></li><li class=""><span class="d">K</span><span class="w">Kojos</span></li><li class=""><span class="d">Pn</span><span class="w">Push</span></li><li class=""><span class="d">Š</span><span class="w">Pull</span></li><li class="off"><span class="d">S</span><span class="w">–</span></li></ul></div><div class="week"><h3>Viršus / apačia</h3><ul class="days"><li class=""><span class="d">Pr</span><span class="w">Viršus</span></li><li class=""><span class="d">A</span><span class="w">Apačia</span></li><li class="off"><span class="d">T</span><span class="w">–</span></li><li class=""><span class="d">K</span><span class="w">Viršus</span></li><li class=""><span class="d">Pn</span><span class="w">Apačia</span></li><li class="arm"><span class="d">Š</span><span class="w">ARM</span></li><li class="off"><span class="d">S</span><span class="w">–</span></li></ul></div><div class="week"><h3>3 × viso kūno</h3><ul class="days"><li class=""><span class="d">Pr</span><span class="w">Visas</span></li><li class="off"><span class="d">A</span><span class="w">–</span></li><li class=""><span class="d">T</span><span class="w">Visas</span></li><li class="off"><span class="d">K</span><span class="w">–</span></li><li class=""><span class="d">Pn</span><span class="w">Visas</span></li><li class="arm"><span class="d">Š</span><span class="w">ARM</span></li><li class="off"><span class="d">S</span><span class="w">–</span></li></ul></div></div>
     <p class="rule">Taisyklė paprasta: rankų dienos nedaryk dieną prieš krūtinės ar nugaros treniruotę. Jei rankas jau treniruoji su krūtine ar nugara, tą dieną palik po 1–2 pratimus rankoms.</p>
-  </div>
-</section>
-
-<section class="sec appx" id="programele" aria-labelledby="appx-h">
-  <div class="wrap">
-    <h2 id="appx-h">Programa tavo telefone</h2>
-    <p class="app-id"><img src="../img/app/icon.webp" width="56" height="56" alt=""><span><b>Insane Coaching PRO</b>iPhone ir Android</span></p>
-    <p class="appx-sub">Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
-    <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
-      <figure><img src="../img/app/zymejimas.webp" width="620" height="740" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, kokį svorį naudojai, ir bandai daugiau.</figcaption></figure>
-      <figure><img src="../img/app/planai.webp?v=2" width="620" height="1129" alt="Programėlė: INSANE ARM DAY planas su lygiais" loading="lazy" decoding="async"><figcaption><b>Tavo planas</b>LVL 1, LVL 2, lengvesnė savaitė ir bonusai. Spaudi „Pradėti treniruotę“.</figcaption></figure>
-      <figure><img src="../img/app/dashboard.webp?v=2" width="620" height="999" alt="Programėlė: lygis, XP ir dienos aktyvumas" loading="lazy" decoding="async"><figcaption><b>Lygiai ir XP</b>Už treniruotes renki XP: Bronze, Silver, Gold ir aukštesni lygiai, reitingas tarp narių.</figcaption></figure>
-    </div>
-    <p class="appx-note">Susijungia su Apple Health ir Android Health Connect: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys.</p>
   </div>
 </section>
 
