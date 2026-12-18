@@ -28,10 +28,26 @@ def consent_script():
     return c
 
 
+# Nuotraukos, kurių turinys keitėsi tuo pačiu failo vardu: versija nuorodoje, kad naršyklė nerodytų senos.
+IMG_V = {"k-selfie": "3", "g-back": "3", "g-flex": "3", "g-duo": "3"}
+
+
 def pic(name, w, h, alt, lazy=True):
     extra = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
-    return ('<picture><source type="image/webp" srcset="../img/sedmenys/%s.webp">'
-            '<img src="../img/sedmenys/%s.jpg" width="%d" height="%d" alt="%s"%s></picture>') % (name, name, w, h, alt, extra)
+    v = ("?v=" + IMG_V[name]) if name in IMG_V else ""
+    return ('<picture><source type="image/webp" srcset="../img/sedmenys/%s.webp%s">'
+            '<img src="../img/sedmenys/%s.jpg%s" width="%d" height="%d" alt="%s"%s></picture>') % (name, v, name, v, w, h, alt, extra)
+
+
+MAIN_SRCSET = "../img/sedmenys/k-selfie-600.webp?v=3 600w, ../img/sedmenys/k-selfie.webp?v=3 1000w"
+MAIN_SIZES = "(min-width: 64rem) 16rem, 40vw"
+
+
+def pic_main(alt, sizes, lazy=True):
+    """Pagrindinė Paulinos programos nuotrauka: 600 px telefonui, 1000 px didesniam ekranui."""
+    extra = ' loading="lazy" decoding="async"' if lazy else ' decoding="async"'
+    return ('<picture><source type="image/webp" srcset="%s" sizes="%s">'
+            '<img src="../img/sedmenys/k-selfie.jpg?v=3" width="1000" height="1500" alt="%s"%s></picture>') % (MAIN_SRCSET, sizes, alt, extra)
 
 
 def img(name, w, h, alt, lazy=True):
@@ -78,6 +94,13 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .sec { padding-block: clamp(3rem, 8vw, 5.5rem); scroll-margin-top: 1rem; }
 .sec.appx { background: #2B1B3D; color: #E8EEF3; }
 .sec.appx h2 { color: #fff; }
+.app-id { display: flex; align-items: center; gap: .8rem; margin: 1.2rem 0 0; font-size: .9rem; color: #C3CEDA; line-height: 1.3; }
+.app-id img { width: 3.2rem; height: 3.2rem; border-radius: 22%; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+.app-id b { display: block; color: #fff; font-size: 1rem; }
+.appx-why { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 1.6rem; max-width: 62rem; }
+.appx-why li { padding-left: 1.9rem; position: relative; color: #C3CEDA; font-size: .95rem; line-height: 1.45; }
+.appx-why li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #1FD1E6; color: #071018; font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
+.appx-why b { display: block; color: #fff; font-size: 1rem; margin-bottom: .15rem; }
 .appx-sub { margin: 1rem 0 0; max-width: 36rem; color: #D5DDE6; }
 .appx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; align-items: start; max-width: 62rem; }
 .appx-grid figure { margin: 0; scroll-snap-align: start; }
@@ -213,7 +236,7 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .strip li:nth-child(even) { transform: translateY(1.2rem); }
 .strip img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .strip { padding-bottom: 1.7rem; }
-@media (min-width: 64rem) { .strip { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; } }
+@media (min-width: 64rem) { .strip { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); gap: 1rem; overflow: visible; margin-inline: 0; padding-inline: 0; } }
 .blush { background: var(--blush); }
 .about { margin-top: 2.2rem; display: grid; gap: 2.2rem; align-items: center; }
 @media (min-width: 56rem) { .about { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3.5rem; } }
@@ -225,6 +248,9 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .bios > div { border-top: 1px solid var(--ink); padding-top: .9rem; }
 .bios h3 { font: 400 1.8rem/1.1 var(--serif); }
 .bios p { color: var(--mute); margin-top: .4rem; max-width: 34rem; }
+.bios .dm { color: var(--ink); margin-top: .7rem; }
+.bios a, .faq p a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.bios a:hover, .faq p a:hover { color: var(--hot-d); }
 .steps { list-style: none; counter-reset: s; margin: 2.2rem 0 0; padding: 0; display: grid; gap: 1.8rem; }
 @media (min-width: 48rem) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
 .steps li { counter-increment: s; display: grid; gap: .4rem; align-content: start; justify-items: start; border-top: 1px solid var(--ink); padding-top: .8rem; }
@@ -322,8 +348,8 @@ DAY2 = [('Spyriai su trosu, aktyvacija', '2 × 15'),
 TICK_SEDMENYS = ('8 savaitės', '16 treniruočių', 'Vaizdo instrukcija prie kiekvieno pratimo', '3 bonusai', 'Viskas tavo telefone')
 TRACK = r"""(function () {
   /* Paspaudimai ir video: Google ir Meta gauna tik įvykio pavadinimą ir tik po „Sutinku“. */
-  /* Kalėdinė kaina galioja iki 2026-12-20 23:59 Lietuvos laiku. Po to puslapis pats rodo įprastą kainą. */
-  var ITEM = "sedmenu_programa", END = new Date("2026-12-20T23:59:59+02:00").getTime(), PROMO = 45, REGULAR = 95;
+  /* Kalėdinė kaina galioja iki 2026-12-26 23:59 Lietuvos laiku. Po to puslapis pats rodo įprastą kainą. */
+  var ITEM = "sedmenu_programa", END = new Date("2026-12-26T23:59:59+02:00").getTime(), PROMO = 45, REGULAR = 95;
   var after = Date.now() > END, VALUE = after ? REGULAR : PROMO;
   if (after) {
     document.documentElement.classList.add("after");
@@ -384,7 +410,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Paulinos sėdmenų programa: 8 savaitės, 16 treniruočių">
 <meta property="og:description" content="Dvi treniruotės per savaitę sporto salėje. Paulina rodo, Lukas paaiškina kiekvieną pratimą. Viskas programėlėje.">
-<meta property="og:image" content="https://insanecoaching.com/img/sedmenys/og-v3.jpg">
+<meta property="og:image" content="https://insanecoaching.com/img/sedmenys/og-v4.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -396,7 +422,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 <link rel="preload" href="../fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-serif-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../img/sedmenys/k-selfie.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="@@MAIN_SRCSET@@" imagesizes="@@MAIN_SIZES@@" fetchpriority="high">
 <script>window.dataLayer = window.dataLayer || [];</script>
 <style>
 @@FONTS@@
@@ -404,7 +430,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 </style>
 </head>
 <body>
-<p class="ribbon promo">Kalėdinė kaina: <b>45&nbsp;€</b> vietoj <s>95&nbsp;€</s> iki gruodžio 20&nbsp;d. imtinai</p>
+<p class="ribbon promo">Kalėdinė kaina: <b>45&nbsp;€</b> vietoj <s>95&nbsp;€</s> iki gruodžio 26&nbsp;d. imtinai</p>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="../#lt" aria-label="Insane Coaching, pagrindinis puslapis"><b>INSANE COACHING</b><span>Lukas Smagurauskas</span></a>
@@ -427,9 +453,30 @@ SEDMENYS_HTML = r"""<!doctype html>
       <p class="lead">Dvi treniruotės per savaitę ir vaizdo instrukcija prie kiekvieno pratimo: Paulina parodo, jos treneris IFBB PRO Lukas Smagurauskas paaiškina.</p>
       <div class="buy">
         <a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="hero"><span>Įsigyti programą už <span class="p-now">45</span>&nbsp;€</span></a>
-        <small><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d. imtinai, vėliau 95&nbsp;€. <span class="js-left"></span> </span>Vienkartinis mokėjimas, 14 dienų pinigų grąžinimo garantija.</small>
+        <small><span class="promo">Kalėdinė kaina iki gruodžio 26&nbsp;d. imtinai, vėliau 95&nbsp;€. <span class="js-left"></span> </span>Vienkartinis mokėjimas, 14 dienų pinigų grąžinimo garantija.</small>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec appx" id="programele" aria-labelledby="appx-h">
+  <div class="wrap">
+    <h2 id="appx-h"><i>Visa programa</i> <span class="up">tavo telefone</span></h2>
+    <p class="app-id"><img src="../img/app/icon.webp" width="56" height="56" alt=""><span><b>Insane Coaching PRO</b>iPhone ir Android</span></p>
+        <p class="appx-sub">Nupirkus programa iškart atsiranda programėlėje „Insane Coaching PRO“. Atsidarai, spaudi „Pradėti treniruotę“ ir programėlė veda per kiekvieną pratimą.</p>
+    <ul class="appx-why">
+      <li><b>Žinai, ką daryti</b>Dienos treniruotė, pratimai, serijos ir kartojimai jau sudėlioti. Salėje nieko nereikia galvoti.</li>
+      <li><b>Video prie kiekvieno pratimo</b>Paulina parodo kiekvieną pratimą, Lukas paaiškina techniką. Nereikia spėlioti, ar darai teisingai.</li>
+      <li><b>Matai savo progresą</b>Programėlė įsimena svorius. Kitą kartą matai, kiek kėlei, ir bandai daugiau.</li>
+      <li><b>Motyvacija neleidžia sustoti</b>Už treniruotes renki XP, kyli lygiais ir reitinge tarp narių.</li>
+    </ul>
+    <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
+      <figure><img src="../img/app/planai.webp?v=2" width="620" height="1129" alt="Programėlė: treniruočių planas" decoding="async"><figcaption><b>Tavo planas</b>Atsidarai dienos treniruotę ir spaudi „Pradėti“.</figcaption></figure>
+      <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su vaizdo instrukcija" decoding="async"><figcaption><b>Vaizdo instrukcija prie kiekvieno pratimo</b>Atsidarai pratimą ir matai, kaip jį atlikti.</figcaption></figure>
+      <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, kokį svorį naudojai, ir bandai daugiau.</figcaption></figure>
+      <figure><img src="../img/app/dashboard.webp?v=2" width="620" height="999" alt="Programėlė: lygis, XP ir dienos aktyvumas" decoding="async"><figcaption><b>Lygiai ir XP</b>Už treniruotes renki XP: Bronze, Silver, Gold ir aukštesni lygiai, reitingas tarp narių.</figcaption></figure>
+    </div>
+    <p class="appx-note">Prieiga visam laikui. Susijungia su Apple Health ir Android Health Connect: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys.</p>
   </div>
 </section>
 <div class="ticker" aria-hidden="true"><p>@@TICK@@@@TICK@@</p></div>
@@ -523,20 +570,6 @@ SEDMENYS_HTML = r"""<!doctype html>
   </div>
 </section>
 
-<section class="sec appx" id="programele" aria-labelledby="appx-h">
-  <div class="wrap">
-    <h2 id="appx-h"><i>Programa</i> <span class="up">tavo telefone</span></h2>
-    <p class="appx-sub">Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
-    <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
-      <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas" loading="lazy" decoding="async"><figcaption><b>Tavo planas</b>Atsidarai dienos treniruotę ir spaudi „Pradėti“.</figcaption></figure>
-      <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su vaizdo instrukcija" loading="lazy" decoding="async"><figcaption><b>Vaizdo instrukcija prie kiekvieno pratimo</b>Atsidarai pratimą ir matai, kaip jį atlikti.</figcaption></figure>
-      <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, kokį svorį naudojai, ir bandai daugiau.</figcaption></figure>
-      <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai" loading="lazy" decoding="async"><figcaption><b>Pasiekimai ir serijos</b>Ženkliukai už savaitės, 10 dienų ir mėnesio seriją.</figcaption></figure>
-    </div>
-    <p class="appx-note">Susijungia su Apple Health ir Android Health Connect: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys.</p>
-  </div>
-</section>
-
 <section class="sec band" id="kaina" aria-labelledby="kaina-h">
   <div class="wrap">
     <h2 id="kaina-h"><span class="up">Viskas,</span> <i>ką gauni</i></h2>
@@ -552,11 +585,12 @@ SEDMENYS_HTML = r"""<!doctype html>
         <li>{{ic:phone}}<b>Programėlė „Insane Coaching PRO“</b><span>Žymi svorius ir matai progresą, prieiga visam laikui</span></li>
       </ul>
       <div class="pricebox">
-        <p class="label"><span class="promo">Kalėdinė kaina iki gruodžio 20&nbsp;d. imtinai</span><b class="left promo js-left"></b><span class="regular">Programos kaina</span></p>
+        <p class="label"><span class="promo">Kalėdinė kaina iki gruodžio 26&nbsp;d. imtinai</span><b class="left promo js-left"></b><span class="regular">Programos kaina</span></p>
         <p class="price"><span><span class="p-now">45</span>&nbsp;€</span> <s class="promo"><span class="vh">vietoj </span>95&nbsp;€</s></p>
-        <p class="save promo">Sutaupai 50&nbsp;€</p>
+        <p class="save promo">Sutaupai 50&nbsp;€. Tai mažiau nei 3&nbsp;€ už treniruotę.</p>
+        <p class="save regular">Tai mažiau nei 6&nbsp;€ už treniruotę.</p>
         <a class="btn btn-hot" href="@@BUY@@" data-ev="buy" data-pos="kaina"><span>Įsigyti už <span class="p-now">45</span>&nbsp;€</span></a>
-        <small>Vienkartinis mokėjimas kortele, „Apple Pay“ arba „Google Pay“, jokios prenumeratos. Prieiga visam laikui.</small>
+        <small><b>Programa atsiras programėlėje iškart po apmokėjimo.</b> Vienkartinis mokėjimas kortele, „Apple Pay“ arba „Google Pay“, jokios prenumeratos. Prieiga visam laikui.</small>
         <small><b>14 dienų garantija:</b> jei programa netiks, per 14 dienų parašyk ir grąžinsime pinigus.</small>
         <small>Nori padovanoti? <a href="../dovanos/#sedmenys">Dovanų kuponas</a></small>
       </div>
@@ -575,7 +609,6 @@ SEDMENYS_HTML = r"""<!doctype html>
       <li>@@S3@@</li>
       <li>@@S4@@</li>
       <li>@@S5@@</li>
-      <li>@@S6@@</li>
     </ul>
   </div>
 </section>
@@ -590,6 +623,7 @@ SEDMENYS_HTML = r"""<!doctype html>
         <div>
           <h3>Paulina Smagurauskė</h3>
           <p>Visus programos pratimus vaizdo įrašuose atlieka ji. Savo paskyroje @paulina.smag dalijasi, kaip išlaikyti formą ir mėgautis gyvenimu.</p>
+          <p class="dm">Nori individualaus mitybos plano? Parašyk Paulinai „Instagram“ žinute: <a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a>.</p>
         </div>
         <div>
           <h3>Lukas Smagurauskas</h3>
@@ -621,10 +655,10 @@ SEDMENYS_HTML = r"""<!doctype html>
       <details><summary>Ką daryti, jei mano salėje nėra kurio nors aparato?</summary><p>Prie kiekvieno pratimo parašyta, kuo jį pakeisti.</p></details>
       <details><summary>Ar galiu derinti su savo dabartinėmis treniruotėmis?</summary><p>Taip. Šios dvi dienos pakeičia tavo kojų treniruotes. Kitomis dienomis gali treniruoti viršų, lankyti pilates ar daryti kardio, tik ne iškart po kojų ar sėdmenų dienos.</p></details>
       <details><summary>Ar reikės laikytis dietos?</summary><p>Ne. Griežtų dietų čia nėra. Dovanų gausi PDF „3 valgymų sistema“ su tiksliais gramais ir 10 receptų. Paulina pati valgo skaniai ir išlaiko formą visus metus.</p></details>
-      <details><summary>Ar gausiu mitybos planą?</summary><p>Asmeninio ne. Gausi PDF „3 valgymų sistema“: kaip susidėti dienos valgymus, tikslūs gramai ir 10 receptų. Asmeninis mitybos planas ir priežiūra yra 1:1 koučingo dalis.</p></details>
+      <details><summary>Ar gausiu mitybos planą?</summary><p>Asmeninio ne. Gausi PDF „3 valgymų sistema“: kaip susidėti dienos valgymus, tikslūs gramai ir 10 receptų. Nori individualaus mitybos plano? Parašyk Paulinai „Instagram“ žinute: <a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a>. Jei nori ir asmeninio sporto plano su savaitine priežiūra, tam yra 1:1 koučingas su Luku.</p></details>
       <details><summary>Kada pamatysiu rezultatą?</summary><p>Jėga pradeda augti jau pirmomis savaitėmis. Matomam pokyčiui reikia laiko, pakankamai baltymų ir visų 16 treniruočių. Stebuklų per savaitę nežadam.</p></details>
       <details><summary>Kiek laiko galioja prieiga?</summary><p>Visam laikui. Programą gali kartoti, kiek nori.</p></details>
-      <details><summary>Kaip atsiskaityti?</summary><p>Kortele per „Stripe“. Mokėjimas vienkartinis, jokios prenumeratos.</p></details>
+      <details><summary>Kaip atsiskaityti?</summary><p>Kortele, „Apple Pay“ arba „Google Pay“ per „Stripe“. Mokėjimas vienkartinis, jokios prenumeratos.</p></details>
     </div>
   </div>
 </section>
@@ -633,7 +667,7 @@ SEDMENYS_HTML = r"""<!doctype html>
   <div class="wrap">
     <div class="minis" aria-hidden="true">@@MINIS@@</div>
     <h2 id="pabaiga-h"><i>Pirmoji treniruotė</i> <span class="up">gali būti</span> <i>jau šią savaitę</i></h2>
-    <p>16 treniruočių per 8 savaites. Pradėk nuo pirmos.<span class="promo"> Kalėdinė kaina galioja iki gruodžio 20&nbsp;d. imtinai.</span></p>
+    <p>16 treniruočių per 8 savaites. Pradėk nuo pirmos.<span class="promo"> Kalėdinė kaina galioja iki gruodžio 26&nbsp;d. imtinai.</span></p>
     <a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="pabaiga"><span>Įsigyti programą už <span class="p-now">45</span>&nbsp;€</span></a>
     <p class="more">Nori asmeninio plano ir tiesioginio darbo su Luku? <a href="../planai/#naryste">1:1 koučingas su Luku</a></p>
   </div>
@@ -646,7 +680,7 @@ SEDMENYS_HTML = r"""<!doctype html>
     <p class="links"><a href="../planai/">Visi planai</a><a href="../pradzia/">Jau nusipirkai? Pradėk čia</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button><a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a><a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a></p>
   </div>
 </footer>
-<div class="stick"><span><b><span><span class="p-now">45</span>&nbsp;€</span><s class="promo"><span class="vh"> vietoj </span>95&nbsp;€</s></b><span class="promo">iki gruodžio 20&nbsp;d.</span><span class="regular">vienkartinis mokėjimas</span></span><a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="juosta">Įsigyti programą</a></div>
+<div class="stick"><span><b><span><span class="p-now">45</span>&nbsp;€</span><s class="promo"><span class="vh"> vietoj </span>95&nbsp;€</s></b><span class="promo">iki gruodžio 26&nbsp;d.</span><span class="regular">vienkartinis mokėjimas</span></span><a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="juosta">Įsigyti programą</a></div>
 <div class="cc" id="cc" role="region" aria-label="Slapukai" hidden>
   <div class="cc-in">
     <p><b>Slapukai.</b> Analitikos ir reklamos slapukus (Google, Meta) įjungiu tik tau sutikus. <a href="../privatumas/#lt">Privatumas</a></p>
@@ -702,16 +736,16 @@ def build_sedmenys(consent):
         "@@SITE@@": SITE, "@@BUY@@": BUY, "@@IOS@@": IOS, "@@ANDROID@@": ANDROID, "@@FONTS@@": FONTS.strip(), "@@CSS@@": css,
         "@@TICK@@": "".join("<span>%s</span>" % t for t in TICK_SEDMENYS),
         "@@C1@@": pic("c-face", 600, 800, "Paulina šypsosi sporto salėje", lazy=False),
-        "@@C2@@": pic("k-selfie", 600, 900, "Paulina ir Lukas sporto salėje prie veidrodžio", lazy=False),
+        "@@C2@@": pic_main("Paulina ir Lukas sporto salėje prie veidrodžio", MAIN_SIZES, lazy=False),
+        "@@MAIN_SRCSET@@": MAIN_SRCSET, "@@MAIN_SIZES@@": MAIN_SIZES,
         "@@C3@@": pic("c-hero", 600, 800, "Paulina sporto salėje, vaizdas iš nugaros", lazy=False),
         "@@G1@@": cells(1), "@@G2@@": cells(9),
         "@@VIDS@@": vids, "@@DAY1@@": rows(DAY1), "@@DAY2@@": rows(DAY2),
         "@@S1@@": pic("c-blue", 600, 800, "Paulina mėlynu sportiniu komplektu balkone"),
-        "@@S2@@": pic("g-back", 800, 1067, "Paulina sporto salėje, vaizdas iš nugaros"),
-        "@@S3@@": pic("g-pose", 800, 1067, "Paulina sporto salėje"),
-        "@@S4@@": pic("g-flex", 800, 1067, "Paulina sporto salėje prie veidrodžio"),
-        "@@S5@@": pic("g-action", 675, 900, "Paulina daro spyrius su trosu"),
-        "@@S6@@": pic("c-paulina", 600, 800, "Paulina sporto salėje tarp serijų"),
+        "@@S2@@": pic("g-back", 900, 1200, "Paulina sporto salėje alyvinėmis tamprėmis, vaizdas iš nugaros"),
+        "@@S3@@": pic("g-duo", 900, 1200, "Paulina ir Lukas sporto salėje"),
+        "@@S4@@": pic("g-flex", 900, 1200, "Paulina sporto salėje prie veidrodžio"),
+        "@@S5@@": pic("c-paulina", 600, 800, "Paulina sporto salėje tarp serijų"),
         "@@K1@@": pic("k-bar", 675, 900, "Lukas ir Paulina kabo ant skersinio sporto salėje"),
         "@@K2@@": pic("k-carry", 675, 900, "Lukas neša Pauliną ant peties sporto salėje"),
         "@@MINIS@@": "<i></i>" * 16,

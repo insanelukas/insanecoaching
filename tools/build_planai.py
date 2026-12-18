@@ -29,8 +29,8 @@ ANDROID = "https://play.google.com/store/apps/details?id=com.insanepersona.coach
 
 # raktas: (akcijos kaina, įprasta kaina, pabaiga, pabaigos data žodžiais, kitos dienos data žodžiais)
 PROMOS = {
-    "s": (45, 95, "2026-12-20T23:59:59+02:00", "gruodžio 20&nbsp;d.", "gruodžio 21&nbsp;d."),
-    "a": (15, 29, "2026-12-23T23:59:59+02:00", "gruodžio 23&nbsp;d.", "gruodžio 24&nbsp;d."),
+    "s": (45, 95, "2026-12-26T23:59:59+02:00", "gruodžio 26&nbsp;d.", "gruodžio 27&nbsp;d."),
+    "a": (15, 29, "2026-12-26T23:59:59+02:00", "gruodžio 26&nbsp;d.", "gruodžio 27&nbsp;d."),
 }
 
 # (pavadinimas, kaina per mėnesį, tekstas po pavadinimu, mėnesiai, ar rekomenduojamas, visa suma)
@@ -335,9 +335,10 @@ EXTRA_CSS = r"""
 .prod .tag { margin: .25rem 0 0; font: 800 1.15rem/1.1 var(--display); text-transform: uppercase; color: #1474B8; }
 .shots { display: grid; grid-auto-flow: column; grid-auto-columns: min(62%, 15rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 2rem; padding-bottom: .8rem; }
 .shots figure { margin: 0; scroll-snap-align: start; }
+.shots video { width: 100%; height: auto; border-radius: 1.6rem; background: #000; box-shadow: 0 0 0 6px #0F1B27, 0 0 0 7px rgba(191, 230, 255, .25), 0 24px 60px rgba(0, 0, 0, .5); }
 .shots img { width: 100%; height: auto; border-radius: 1.6rem; box-shadow: 0 0 0 6px #0F1B27, 0 0 0 7px rgba(191, 230, 255, .25), 0 24px 60px rgba(0, 0, 0, .45); }
 .shots figcaption { margin-top: .9rem; text-align: center; font-size: .85rem; color: var(--on-dark-2); }
-@media (min-width: 1000px) { .shots { grid-auto-columns: calc((100% - 5rem) / 6); overflow: visible; } }
+@media (min-width: 1000px) { .shots { grid-auto-columns: calc((100% - 6rem) / 7); overflow: visible; } }
 .app-grid { display: grid; gap: 2.6rem; align-items: center; }
 @media (min-width: 860px) { .app-grid { grid-template-columns: 1.1fr 1fr; } }
 .feat { list-style: none; padding: 0; margin: 1.9rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; max-width: 54rem; }
@@ -347,6 +348,7 @@ EXTRA_CSS = r"""
 .feat b { color: #fff; font-size: 1rem; line-height: 1.25; }
 .feat span { color: var(--on-dark-2); font-size: .88rem; line-height: 1.35; }
 .get-app { margin: 1.7rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; font-size: .92rem; color: var(--on-dark-2); }
+.get-app .app-ic { width: 2.5rem; height: 2.5rem; border-radius: 22%; margin-right: .3rem; }
 .get-app a { font-size: .9rem; font-weight: 600; padding: .5rem .9rem; border-radius: 999px; color: #fff; text-decoration: none; box-shadow: inset 0 0 0 1.5px rgba(191, 230, 255, .5); }
 .get-app a:hover { background: rgba(191, 230, 255, .14); }
 .phone { margin: 0 auto; width: min(100%, 20rem); }
@@ -532,7 +534,7 @@ HTML = r"""<!DOCTYPE html>
     <p class="sub">Vienkartinis mokėjimas, jokios prenumeratos. Programa iškart atsiranda programėlėje ir lieka tau visam laikui.</p>
     <div class="shop">
       <article class="prod" id="sedmenys" aria-labelledby="sedmenys-h">
-        <a class="media" href="../sedmenys/" tabindex="-1" aria-hidden="true">@@P1@@<span class="timer" data-promo="s">Kalėdinė kaina, liko <i data-left="s">kelios dienos</i></span></a>
+        <a class="media" href="../sedmenys/" tabindex="-1" aria-hidden="true" style="--y: 18%">@@P1@@<span class="timer" data-promo="s">Kalėdinė kaina, liko <i data-left="s">kelios dienos</i></span></a>
         <div class="body">
           <h3 id="sedmenys-h">Paulinos sėdmenų programa</h3>
           <p class="tag">8 savaitės stipresniems ir apvalesniems sėdmenims</p>
@@ -618,14 +620,15 @@ HTML = r"""<!DOCTYPE html>
       <li>{{ic:heart}}<b>Apple Health ir Health Connect</b><span>Treniruotės, kalorijos ir žingsniai įsirašo patys</span></li>
       <li>{{ic:chat}}<b>Su 1:1 planu</b><span>Mityba, ataskaitos ir pokalbis su Luku</span></li>
     </ul>
-    <p class="get-app"><span>iPhone ir Android:</span> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p>
+    <p class="get-app"><img class="app-ic" src="../img/app/icon.webp" width="40" height="40" alt="Insane Coaching PRO"><span>iPhone ir Android:</span> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p>
     <div class="shots" role="region" aria-label="Programėlės ekranai" tabindex="0">
-      <figure><img src="../img/app/planai.webp" width="620" height="1129" alt="Programėlė: treniruočių planas su dienomis" loading="lazy" decoding="async"><figcaption>Tavo planas</figcaption></figure>
+      <figure><video src="../img/app/demo.mp4" poster="../img/app/demo-poster.jpg" width="480" height="996" autoplay muted loop playsinline preload="metadata" aria-label="Programėlės įrašas: treniruotė telefone"></video><figcaption>Taip atrodo treniruotė</figcaption></figure>
+      <figure><img src="../img/app/planai.webp?v=2" width="620" height="1129" alt="Programėlė: treniruočių planas su dienomis" loading="lazy" decoding="async"><figcaption>Tavo planas</figcaption></figure>
       <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su vaizdo instrukcija ir serijomis" loading="lazy" decoding="async"><figcaption>Vaizdo instrukcija</figcaption></figure>
       <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption>Žymi svorius</figcaption></figure>
       <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai ir greiti veiksmai" loading="lazy" decoding="async"><figcaption>Pasiekimai</figcaption></figure>
       <figure><img src="../img/app/mityba.webp" width="620" height="1129" alt="Programėlė: mitybos planas su makroelementais" loading="lazy" decoding="async"><figcaption>Mityba (asmeninis planas)</figcaption></figure>
-      <figure><img src="../img/app/dashboard.webp" width="620" height="999" alt="Programėlė: dienos ataskaita, vanduo ir žingsniai" loading="lazy" decoding="async"><figcaption>Dienos ataskaita</figcaption></figure>
+      <figure><img src="../img/app/dashboard.webp?v=2" width="620" height="999" alt="Programėlė: lygis, XP ir dienos aktyvumas" loading="lazy" decoding="async"><figcaption>Lygiai ir XP</figcaption></figure>
     </div>
   </div>
 </section>
@@ -697,7 +700,7 @@ HTML = r"""<!DOCTYPE html>
 <section class="sec dark final" id="pabaiga" aria-labelledby="fin-h">
   <div class="wrap">
     <h2 id="fin-h"><span data-anypromo>Kalėdinės kainos baigiasi</span><span data-nopromo hidden>Pradėk šiandien</span></h2>
-    <p class="sub" data-anypromo><span data-promo="s">Sėdmenų programa už @@S_PROMO@@&nbsp;€ galioja iki @@S_END@@ </span><span data-promo="a">INSANE ARM DAY už @@A_PROMO@@&nbsp;€ galioja iki @@A_END@@</span></p>
+    <p class="sub" data-anypromo><span data-promo="s">Sėdmenų programa už @@S_PROMO@@&nbsp;€ galioja iki @@S_END@@ imtinai. </span><span data-promo="a">INSANE ARM DAY už @@A_PROMO@@&nbsp;€ galioja iki @@A_END@@ imtinai.</span></p>
     <div class="row">
       <a class="btn btn-ice" href="../sedmenys/" data-ev="program" data-item="final_sedmenys">Sėdmenų programa&nbsp;·&nbsp;<span data-price="s" data-after="@@S_REG@@">@@S_PROMO@@</span>&nbsp;€</a>
       <a class="btn btn-ice" href="../arm-day/" data-ev="program" data-item="final_arm">INSANE ARM DAY&nbsp;·&nbsp;<span data-price="a" data-after="@@A_REG@@">@@A_PROMO@@</span>&nbsp;€</a>
@@ -751,9 +754,9 @@ def build(consent=None):
         "@@A_PROMO@@": str(a[0]), "@@A_REG@@": str(a[1]), "@@A_END@@": a[3], "@@A_SAVE@@": str(a[1] - a[0]),
         "@@IOS@@": IOS, "@@ANDROID@@": ANDROID,
         "@@SLAB@@": A.pic("pro", 720, 960, "Lukas scenoje su IFBB PRO korta", lazy=False),
-        "@@F1@@": '<img src="../img/sedmenys/k-selfie.jpg" width="600" height="900" alt="" decoding="async">',
+        "@@F1@@": '<img src="../img/sedmenys/k-selfie-600.webp?v=3" width="600" height="900" alt="" decoding="async">',
         "@@F2@@": '<img src="../img/arm/flex.jpg?v=c2" width="720" height="960" alt="" decoding="async">',
-        "@@P1@@": _b.pic("k-selfie", 600, 900, "Paulina ir Lukas sporto salėje prie veidrodžio"),
+        "@@P1@@": _b.pic_main("Paulina ir Lukas sporto salėje prie veidrodžio", "(min-width: 60rem) 34rem, 94vw"),
         "@@P2@@": A.pic("gym", 720, 900, "Lukas sporto salėje"),
         "@@PROOF@@": proof, "@@BIO@@": A.pic("coach2", 540, 675, "Lukas taiso kliento pozą prieš varžybas"),
         "@@FEATS@@": "\n".join("        <li>%s</li>" % f for f in FEATS), "@@TIERS@@": tiers,

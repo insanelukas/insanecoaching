@@ -17,7 +17,7 @@ BUY = APP + "/workout-plans/45a1b605-496e-4533-abe4-c9f24309f659?utm_source=insa
 SITE = "https://insanecoaching.com/arm-day/"
 IOS = "https://apps.apple.com/app/id6756788962"
 ANDROID = "https://play.google.com/store/apps/details?id=com.insanepersona.coachpro"
-PROMO, REGULAR, END = 15, 29, "2026-12-23T23:59:59+02:00"
+PROMO, REGULAR, END = 15, 29, "2026-12-26T23:59:59+02:00"
 
 LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
 LATIN_EXT = "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
@@ -49,12 +49,12 @@ def pic(name, w, h, alt, lazy=True, cls=""):
 
 # Programėlės video (YouTube id), pavadinimas, serijos, lygis
 VIDEOS = [
-    ("eGipXCAIJ4k", "Barbell standing biceps curl", "4 × 6–8 · sunkus pratimas", "LVL 1"),
-    ("a4metNinP6g", "Close grip bench press", "4 × 6–8 · sunkus pratimas", "LVL 1"),
-    ("v6ftw0N0dcg", "Incline seated biceps curl", "3 × 10–12 · supersetas A", "LVL 1"),
-    ("XX4khhgBsMw", "Overhead triceps extension", "3 × 10–12 · supersetas A", "LVL 1"),
-    ("vaz4nHNtdWU", "Hammer curl", "3 × 12–15 · supersetas B", "LVL 1"),
-    ("lTW3xZmFe6Y", "Spider curl", "3 × 12 · supersetas B", "LVL 2"),
+    ("on1Gzn02frA", "Incline seated biceps curl", "3 × 10–12 · supersetas A", "LVL 1"),
+    ("0VqpgR_MWLs", "Overhead triceps extension", "3 × 10–12 · supersetas A", "LVL 1"),
+    ("ark3sGiFzzU", "Hammer curl", "3 × 12–15 · supersetas B", "LVL 1"),
+    ("pFsHey9wCAs", "Cable triceps pushdown", "3 × 12–15 · supersetas B", "LVL 1"),
+    ("sjLGJATklNQ", "Spider curl", "3 × 12 · supersetas B", "LVL 2"),
+    ("Efvxx2fQbFY", "Double rope triceps extension", "3 × 15 · giant setas", "LVL 2"),
 ]
 
 # Klientų nuotraukos: failas, plotis, aukštis, užrašas, alt
@@ -340,9 +340,17 @@ h1 sup { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; vertical-align: t
 @media (min-width: 600px) { .auth li { padding: .95rem .9rem 1rem; } .auth span { font-size: .82rem; } }
 .sec.appx { background: #0B131B; color: #E8EEF3; }
 .sec.appx h2 { color: #fff; }
+.app-id { display: flex; align-items: center; gap: .8rem; margin: 1.2rem 0 0; font-size: .9rem; color: #C3CEDA; line-height: 1.3; }
+.app-id img { width: 3.2rem; height: 3.2rem; border-radius: 22%; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+.app-id b { display: block; color: #fff; font-size: 1rem; }
+.appx-why { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 1.6rem; max-width: 62rem; }
+.appx-why li { padding-left: 1.9rem; position: relative; color: #C3CEDA; font-size: .95rem; line-height: 1.45; }
+.appx-why li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #1FD1E6; color: #071018; font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
+.appx-why b { display: block; color: #fff; font-size: 1rem; margin-bottom: .15rem; }
 .appx-sub { margin: 1rem 0 0; max-width: 36rem; color: #D5DDE6; }
-.appx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; align-items: start; max-width: 46rem; }
+.appx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; align-items: start; max-width: 62rem; }
 .appx-grid figure { margin: 0; scroll-snap-align: start; }
+.appx-grid video { display: block; width: 100%; height: auto; border-radius: 1.5rem; background: #000; box-shadow: 0 0 0 5px #1A2836, 0 20px 50px rgba(0, 0, 0, .5); }
 .appx-grid img { display: block; width: 100%; height: auto; border-radius: 1.5rem; box-shadow: 0 0 0 5px #1A2836, 0 20px 50px rgba(0, 0, 0, .5); }
 .appx-grid figcaption { margin-top: .9rem; font-size: .88rem; line-height: 1.4; color: #C3CEDA; }
 .appx-grid figcaption b { display: block; color: #fff; font-size: 1rem; margin-bottom: .2rem; }
@@ -444,6 +452,7 @@ body.cc-on .stick { display: none; }
 .gal img { width: 100%; height: 100%; object-fit: cover; }
 .gal-sec { padding-bottom: clamp(3.5rem, 8vw, 5rem); overflow: hidden; }
 @media (min-width: 72rem) { .gal { grid-auto-flow: row; grid-template-columns: repeat(7, 1fr); overflow: visible; max-width: 90rem; margin-inline: auto; } }
+.price .per { margin: .3rem 0 .6rem; font-size: .95rem; font-weight: 600; }
 .after .promo { display: none !important; }
 @media (min-width: 56rem) {
   body { padding-bottom: 0; }
@@ -465,7 +474,7 @@ body.cc-on .stick { display: none; }
 
 SCRIPT = r"""
 (function () {
-  /* Kalėdinė kaina 15 € galioja iki 2026-12-23 23:59 Lietuvos laiku, po to puslapis pats rodo 29 €. */
+  /* Kalėdinė kaina 15 € galioja iki 2026-12-26 23:59 Lietuvos laiku, po to puslapis pats rodo 29 €. */
   var ITEM = "insane_arm_day", END = new Date("@@END@@").getTime(), PROMO = @@PROMO@@, REGULAR = @@REGULAR@@;
   var after = Date.now() > END, VALUE = after ? REGULAR : PROMO;
   if (after) {
@@ -631,7 +640,7 @@ HTML = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>INSANE ARM DAY: 6 savaičių rankų programa | Insane Coaching</title>
-<meta name="description" content="Luko Smagurausko 6 savaičių rankų programa: viena treniruotė per savaitę, kurią pridedi prie savo plano. 2 lygiai, vaizdo instrukcija prie kiekvieno pratimo. Kalėdinė kaina @@PROMO@@ € iki gruodžio 23 d.">
+<meta name="description" content="Luko Smagurausko 6 savaičių rankų programa: viena treniruotė per savaitę, kurią pridedi prie savo plano. 2 lygiai, vaizdo instrukcija prie kiekvieno pratimo. Kalėdinė kaina @@PROMO@@ € iki gruodžio 26 d.">
 <link rel="canonical" href="@@SITE@@">
 <meta property="og:url" content="@@SITE@@">
 <meta property="og:type" content="product">
@@ -655,7 +664,7 @@ HTML = r"""<!doctype html>
 </style>
 </head>
 <body>
-<p class="ribbon promo">Kalėdinė kaina: <b>@@PROMO@@ € vietoj @@REGULAR@@ €</b> iki gruodžio 23 d. imtinai</p>
+<p class="ribbon promo">Kalėdinė kaina: <b>@@PROMO@@ € vietoj @@REGULAR@@ €</b> iki gruodžio 26 d. imtinai</p>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="../#lt" aria-label="Insane Coaching, pagrindinis puslapis"><b>INSANE</b><span>Coaching · Lukas Smagurauskas</span></a>
@@ -682,12 +691,33 @@ HTML = r"""<!doctype html>
       {{auth}}
       <p class="sub">6 savaičių bicepso ir tricepso programa. Viena rankų treniruotė per savaitę, kurią pridedi prie savo dabartinio plano.</p>
       <div class="deal">
-        <div class="deal-top"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s><span class="when mono promo">Kalėdinė kaina iki gruodžio 23 d. imtinai</span></div>
+        <div class="deal-top"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s><span class="when mono promo">Kalėdinė kaina iki gruodžio 26 d. imtinai</span></div>
         @@CLOCK@@
         @@BUY_HERO@@
         <small>Vienkartinis mokėjimas, 14 dienų pinigų grąžinimo garantija. Programa iškart atsiranda programėlėje.</small>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec appx" id="programele" aria-labelledby="appx-h">
+  <div class="wrap">
+    <h2 id="appx-h">Visa programa tavo telefone</h2>
+    <p class="app-id"><img src="../img/app/icon.webp" width="56" height="56" alt=""><span><b>Insane Coaching PRO</b>iPhone ir Android</span></p>
+        <p class="appx-sub">Nupirkus INSANE ARM DAY iškart atsiranda programėlėje „Insane Coaching PRO“. Atsidarai, spaudi „Pradėti treniruotę“ ir programėlė veda per kiekvieną pratimą.</p>
+    <ul class="appx-why">
+      <li><b>Žinai, ką daryti</b>Dienos treniruotė, pratimai, serijos ir kartojimai jau sudėlioti. Salėje nieko nereikia galvoti.</li>
+      <li><b>Video prie kiekvieno pratimo</b>Lukas parodo ir paaiškina techniką. Nereikia ieškoti „YouTube“ ar spėlioti.</li>
+      <li><b>Matai savo progresą</b>Programėlė įsimena svorius. Kitą kartą matai, kiek kėlei, ir bandai daugiau.</li>
+      <li><b>Motyvacija neleidžia sustoti</b>Už treniruotes renki XP, kyli lygiais ir reitinge tarp narių.</li>
+    </ul>
+    <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
+      <figure><video src="../img/app/demo.mp4" poster="../img/app/demo-poster.jpg" width="480" height="996" autoplay muted loop playsinline preload="metadata" aria-label="Programėlės įrašas: planas, treniruotė, pratimo video ir poilsio laikmatis"></video><figcaption><b>Taip atrodo treniruotė</b>Atsidarai planą, spaudi „Pradėti“, žiūri video, žymi serijas, laikmatis skaičiuoja poilsį.</figcaption></figure>
+      <figure><img src="../img/app/planai.webp?v=2" width="620" height="1129" alt="Programėlė: INSANE ARM DAY planas su lygiais" decoding="async"><figcaption><b>Tavo planas</b>LVL 1, LVL 2, lengvesnė savaitė ir bonusai. Spaudi „Pradėti treniruotę“.</figcaption></figure>
+      <figure><img src="../img/app/zymejimas.webp" width="620" height="740" alt="Programėlė: žymimi svoriai ir kartojimai" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, kokį svorį naudojai, ir bandai daugiau.</figcaption></figure>
+      <figure><img src="../img/app/dashboard.webp?v=2" width="620" height="999" alt="Programėlė: lygis, XP ir dienos aktyvumas" decoding="async"><figcaption><b>Lygiai ir XP</b>Už treniruotes renki XP: Bronze, Silver, Gold ir aukštesni lygiai, reitingas tarp narių.</figcaption></figure>
+    </div>
+    <p class="appx-note">Prieiga visam laikui. Susijungia su Apple Health ir Android Health Connect: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys.</p>
   </div>
 </section>
 <div class="ticker" aria-hidden="true"><p>@@TICK@@@@TICK@@</p></div>
@@ -748,19 +778,6 @@ HTML = r"""<!doctype html>
   </div>
 </section>
 
-<section class="sec appx" id="programele" aria-labelledby="appx-h">
-  <div class="wrap">
-    <h2 id="appx-h">Programa tavo telefone</h2>
-    <p class="appx-sub">Po pirkimo programa atsiranda programėlėje „Insane Coaching PRO“ (iPhone ir Android). Joje jau atlikta daugiau nei 6&nbsp;000 treniruočių.</p>
-    <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
-      <figure><img src="../img/app/zymejimas.webp" width="620" height="740" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, kokį svorį naudojai, ir bandai daugiau.</figcaption></figure>
-      <figure><img src="../img/app/pasiekimai.webp" width="620" height="805" alt="Programėlė: pasiekimų ženkliukai" loading="lazy" decoding="async"><figcaption><b>Pasiekimai ir serijos</b>Ženkliukai už savaitės, 10 dienų ir mėnesio seriją.</figcaption></figure>
-      <figure><img src="../img/app/dashboard.webp" width="620" height="999" alt="Programėlė: dienos aktyvumas, žingsniai ir vanduo" loading="lazy" decoding="async"><figcaption><b>Dienos aktyvumas</b>Žingsniai, svoris ir vanduo vienoje vietoje.</figcaption></figure>
-    </div>
-    <p class="appx-note">Susijungia su Apple Health ir Android Health Connect: treniruotės, sudegintos kalorijos ir žingsniai įsirašo patys.</p>
-  </div>
-</section>
-
 <section class="sec" aria-labelledby="kelias-h">
   <div class="wrap">
     <h2 id="kelias-h">Iš 60 kg į IFBB PRO</h2>
@@ -810,11 +827,12 @@ HTML = r"""<!doctype html>
       </ul>
       <div class="price">
         <div class="gifts"><figure><img src="../img/arm/bonus-3valgymai.jpg" width="600" height="751" alt="PDF gido „3 valgymų sistema“ viršelis" loading="lazy" decoding="async"><figcaption>3 valgymų sistema<span>PDF · dovana</span></figcaption></figure><figure><img src="../img/arm/bonus-61225.jpg" width="600" height="751" alt="PDF gido „6–12–25 metodas“ viršelis" loading="lazy" decoding="async"><figcaption>6–12–25 metodas<span>PDF · dovana</span></figcaption></figure></div>
-        <p class="mono promo">Kalėdinė kaina iki gruodžio 23 d. imtinai</p>
+        <p class="mono promo">Kalėdinė kaina iki gruodžio 26 d. imtinai</p>
         <div class="row"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s></div>
+        <p class="per promo">Tai mažiau nei 3&nbsp;€ už treniruotę: 6 savaitės, 2 lygiai ir 2 bonusai.</p>
         @@CLOCK@@
         @@BUY_PRICE@@
-        <small>Vienkartinis mokėjimas kortele, prieiga visam laikui. Prieš apmokant susikursi paskyrą, ja prisijungsi programėlėje.</small>
+        <small><b>Programa atsiras programėlėje iškart po apmokėjimo.</b> Vienkartinis mokėjimas kortele, prieiga visam laikui. Prieš apmokant susikursi paskyrą, ja prisijungsi programėlėje.</small>
         <div class="stores"><a href="@@IOS@@" target="_blank" rel="noopener">App Store</a><a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></div>
         <p class="guar"><b>14 dienų garantija.</b> Jei programa netiks, per 14 dienų parašyk ir grąžinsiu pinigus.</p>
         <p class="guar">Dovana kam nors? <a href="../dovanos/#arm">Dovanų kuponas</a> arba <a href="../dovanos/#stack">INSANE STACK</a> su papildais.</p>
