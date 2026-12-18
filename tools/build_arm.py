@@ -348,8 +348,9 @@ h1 sup { font: 500 .8rem/1 var(--mono); letter-spacing: .08em; vertical-align: t
 .appx-why li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: #1FD1E6; color: #071018; font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
 .appx-why b { display: block; color: #fff; font-size: 1rem; margin-bottom: .15rem; }
 .appx-sub { margin: 1rem 0 0; max-width: 36rem; color: #D5DDE6; }
-.appx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; align-items: start; max-width: 46rem; }
+.appx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; align-items: start; max-width: 62rem; }
 .appx-grid figure { margin: 0; scroll-snap-align: start; }
+.appx-grid video { display: block; width: 100%; height: auto; border-radius: 1.5rem; background: #000; box-shadow: 0 0 0 5px #1A2836, 0 20px 50px rgba(0, 0, 0, .5); }
 .appx-grid img { display: block; width: 100%; height: auto; border-radius: 1.5rem; box-shadow: 0 0 0 5px #1A2836, 0 20px 50px rgba(0, 0, 0, .5); }
 .appx-grid figcaption { margin-top: .9rem; font-size: .88rem; line-height: 1.4; color: #C3CEDA; }
 .appx-grid figcaption b { display: block; color: #fff; font-size: 1rem; margin-bottom: .2rem; }
@@ -451,6 +452,7 @@ body.cc-on .stick { display: none; }
 .gal img { width: 100%; height: 100%; object-fit: cover; }
 .gal-sec { padding-bottom: clamp(3.5rem, 8vw, 5rem); overflow: hidden; }
 @media (min-width: 72rem) { .gal { grid-auto-flow: row; grid-template-columns: repeat(7, 1fr); overflow: visible; max-width: 90rem; margin-inline: auto; } }
+.price .per { margin: .3rem 0 .6rem; font-size: .95rem; font-weight: 600; }
 .after .promo { display: none !important; }
 @media (min-width: 56rem) {
   body { padding-bottom: 0; }
@@ -710,6 +712,7 @@ HTML = r"""<!doctype html>
       <li><b>Motyvacija neleidžia sustoti</b>Už treniruotes renki XP, kyli lygiais ir reitinge tarp narių.</li>
     </ul>
     <div class="appx-grid" role="region" aria-label="Programėlės ekranai" tabindex="0">
+      <figure><video src="../img/app/demo.mp4" poster="../img/app/demo-poster.jpg" width="480" height="996" autoplay muted loop playsinline preload="metadata" aria-label="Programėlės įrašas: planas, treniruotė, pratimo video ir poilsio laikmatis"></video><figcaption><b>Taip atrodo treniruotė</b>Atsidarai planą, spaudi „Pradėti“, žiūri video, žymi serijas, laikmatis skaičiuoja poilsį.</figcaption></figure>
       <figure><img src="../img/app/planai.webp?v=2" width="620" height="1129" alt="Programėlė: INSANE ARM DAY planas su lygiais" decoding="async"><figcaption><b>Tavo planas</b>LVL 1, LVL 2, lengvesnė savaitė ir bonusai. Spaudi „Pradėti treniruotę“.</figcaption></figure>
       <figure><img src="../img/app/zymejimas.webp" width="620" height="740" alt="Programėlė: žymimi svoriai ir kartojimai" decoding="async"><figcaption><b>Žymi svorius ir kartojimus</b>Kitą kartą matai, kokį svorį naudojai, ir bandai daugiau.</figcaption></figure>
       <figure><img src="../img/app/dashboard.webp?v=2" width="620" height="999" alt="Programėlė: lygis, XP ir dienos aktyvumas" decoding="async"><figcaption><b>Lygiai ir XP</b>Už treniruotes renki XP: Bronze, Silver, Gold ir aukštesni lygiai, reitingas tarp narių.</figcaption></figure>
@@ -826,9 +829,10 @@ HTML = r"""<!doctype html>
         <div class="gifts"><figure><img src="../img/arm/bonus-3valgymai.jpg" width="600" height="751" alt="PDF gido „3 valgymų sistema“ viršelis" loading="lazy" decoding="async"><figcaption>3 valgymų sistema<span>PDF · dovana</span></figcaption></figure><figure><img src="../img/arm/bonus-61225.jpg" width="600" height="751" alt="PDF gido „6–12–25 metodas“ viršelis" loading="lazy" decoding="async"><figcaption>6–12–25 metodas<span>PDF · dovana</span></figcaption></figure></div>
         <p class="mono promo">Kalėdinė kaina iki gruodžio 26 d. imtinai</p>
         <div class="row"><span class="now"><span class="p-now">@@PROMO@@</span> €</span><s class="promo"><span class="vh">vietoj </span>@@REGULAR@@ €</s></div>
+        <p class="per promo">Tai mažiau nei 3&nbsp;€ už treniruotę: 6 savaitės, 2 lygiai ir 2 bonusai.</p>
         @@CLOCK@@
         @@BUY_PRICE@@
-        <small>Vienkartinis mokėjimas kortele, prieiga visam laikui. Prieš apmokant susikursi paskyrą, ja prisijungsi programėlėje.</small>
+        <small><b>Programa atsiras programėlėje iškart po apmokėjimo.</b> Vienkartinis mokėjimas kortele, prieiga visam laikui. Prieš apmokant susikursi paskyrą, ja prisijungsi programėlėje.</small>
         <div class="stores"><a href="@@IOS@@" target="_blank" rel="noopener">App Store</a><a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></div>
         <p class="guar"><b>14 dienų garantija.</b> Jei programa netiks, per 14 dienų parašyk ir grąžinsiu pinigus.</p>
         <p class="guar">Dovana kam nors? <a href="../dovanos/#arm">Dovanų kuponas</a> arba <a href="../dovanos/#stack">INSANE STACK</a> su papildais.</p>

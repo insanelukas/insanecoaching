@@ -335,9 +335,10 @@ EXTRA_CSS = r"""
 .prod .tag { margin: .25rem 0 0; font: 800 1.15rem/1.1 var(--display); text-transform: uppercase; color: #1474B8; }
 .shots { display: grid; grid-auto-flow: column; grid-auto-columns: min(62%, 15rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 2rem; padding-bottom: .8rem; }
 .shots figure { margin: 0; scroll-snap-align: start; }
+.shots video { width: 100%; height: auto; border-radius: 1.6rem; background: #000; box-shadow: 0 0 0 6px #0F1B27, 0 0 0 7px rgba(191, 230, 255, .25), 0 24px 60px rgba(0, 0, 0, .5); }
 .shots img { width: 100%; height: auto; border-radius: 1.6rem; box-shadow: 0 0 0 6px #0F1B27, 0 0 0 7px rgba(191, 230, 255, .25), 0 24px 60px rgba(0, 0, 0, .45); }
 .shots figcaption { margin-top: .9rem; text-align: center; font-size: .85rem; color: var(--on-dark-2); }
-@media (min-width: 1000px) { .shots { grid-auto-columns: calc((100% - 5rem) / 6); overflow: visible; } }
+@media (min-width: 1000px) { .shots { grid-auto-columns: calc((100% - 6rem) / 7); overflow: visible; } }
 .app-grid { display: grid; gap: 2.6rem; align-items: center; }
 @media (min-width: 860px) { .app-grid { grid-template-columns: 1.1fr 1fr; } }
 .feat { list-style: none; padding: 0; margin: 1.9rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; max-width: 54rem; }
@@ -621,6 +622,7 @@ HTML = r"""<!DOCTYPE html>
     </ul>
     <p class="get-app"><img class="app-ic" src="../img/app/icon.webp" width="40" height="40" alt="Insane Coaching PRO"><span>iPhone ir Android:</span> <a href="@@IOS@@" target="_blank" rel="noopener">App Store</a> <a href="@@ANDROID@@" target="_blank" rel="noopener">Google Play</a></p>
     <div class="shots" role="region" aria-label="Programėlės ekranai" tabindex="0">
+      <figure><video src="../img/app/demo.mp4" poster="../img/app/demo-poster.jpg" width="480" height="996" autoplay muted loop playsinline preload="metadata" aria-label="Programėlės įrašas: treniruotė telefone"></video><figcaption>Taip atrodo treniruotė</figcaption></figure>
       <figure><img src="../img/app/planai.webp?v=2" width="620" height="1129" alt="Programėlė: treniruočių planas su dienomis" loading="lazy" decoding="async"><figcaption>Tavo planas</figcaption></figure>
       <figure><img src="../img/app/video.webp" width="620" height="1129" alt="Programėlė: pratimas su vaizdo instrukcija ir serijomis" loading="lazy" decoding="async"><figcaption>Vaizdo instrukcija</figcaption></figure>
       <figure><img src="../img/app/serijos.webp" width="620" height="1129" alt="Programėlė: žymimi svoriai ir kartojimai" loading="lazy" decoding="async"><figcaption>Žymi svorius</figcaption></figure>
