@@ -53,8 +53,11 @@ VIDEOS = [
     ("0VqpgR_MWLs", "Overhead triceps extension", "3 × 10–12 · supersetas A", "LVL 1"),
     ("ark3sGiFzzU", "Hammer curl", "3 × 12–15 · supersetas B", "LVL 1"),
     ("pFsHey9wCAs", "Cable triceps pushdown", "3 × 12–15 · supersetas B", "LVL 1"),
-    ("sjLGJATklNQ", "Spider curl", "3 × 12 · supersetas B", "LVL 2"),
-    ("Efvxx2fQbFY", "Double rope triceps extension", "3 × 15 · giant setas", "LVL 2"),
+    ("X6jDPZ5-ulw", "Machine preacher curl", "4 × 8–10 · dropsetas", "LVL 2"),
+    ("sjLGJATklNQ", "Spider curl", "3 × 12 · supersetas A", "LVL 2"),
+    ("e-wXaxnvmxI", "Cable isolated biceps curl", "3 × 12–15 · supersetas B", "LVL 2"),
+    ("sC_JvUYcPTs", "Bicepso „21“ finišas", "2 × 21 (7 + 7 + 7)", "LVL 2"),
+    ("Efvxx2fQbFY", "Double rope triceps extension", "2 × 15 · po „21“", "LVL 2"),
 ]
 
 # Klientų nuotraukos: failas, plotis, aukštis, užrašas, alt
@@ -83,12 +86,12 @@ GALLERY = [
 
 # (nuotrauka, pavadinimas, serijos, lygis, alt)
 MOVES = [
-    ("flex", "Sunkūs lenkimai su grifu", "4 × 6–8 · 1 kartojimas atsargoje", "LVL 1", "Lukas įtempia bicepsą prie trosų"),
+    ("flex", "Sunkūs lenkimai su hanteliais", "4 × 8–10 · 1 kartojimas atsargoje", "LVL 1", "Lukas įtempia bicepsą prie trosų"),
     ("bent", "Lenkimai pasilenkus", "3 × 12 · 2 sek. suspaudimas", "LVL 2", "Lukas daro lenkimus pasilenkęs"),
     ("curl", "Supersetas: biceps + triceps", "3 × 10–12 · be poilsio tarp pratimų", "LVL 1–2", "Lukas lenkia rankas su trosu"),
     ("hammer", "Hammer curl", "3 × 12–15 · dilbis ir rankos storis", "LVL 1", "Lukas daro plaktuko lenkimus"),
     ("pump", "Pump finišas", "4 × 15–20 · nuolatinis įtempimas", "Bonusas", "Lukas po serijos su pumpu"),
-    ("cable", "Biceps curl 21s", "7 + 7 + 7 · 2 ratai", "LVL 2", "Lukas lenkia ranką su trosu"),
+    ("cable", "Bicepso „21“ finišas", "7 + 7 + 7 · supersetas su tricepsu", "LVL 2", "Lukas lenkia ranką su trosu"),
 ]
 
 LVL = {
@@ -98,8 +101,8 @@ LVL = {
             ("Reverse crunch", "2 × 15"),
         ]),
         ("Sunkūs pratimai", "Be supersetų, poilsis 2 min.", [
-            ("Barbell standing biceps curl", "4 × 6–8"),
-            ("Close grip bench press", "4 × 6–8"),
+            ("Dumbbell biceps curl", "4 × 8–10"),
+            ("Dumbbell triceps press", "4 × 8–10"),
         ]),
         ("Supersetai", "Du pratimai iš eilės, poilsis tik po antrojo", [
             ("A · Incline seated biceps curl + Overhead triceps extension", "3 × 10–12"),
@@ -116,18 +119,17 @@ LVL = {
             ("Incline leg raise", "3 × 12–15"),
             ("Toe touch crunch", "2 × 20"),
         ]),
-        ("Sunkūs pratimai", "Paskutinėje serijoje dropsetas", [
-            ("Dumbbell biceps curl + dropset", "4 × 6–8"),
-            ("Triceps dips", "4 × 6–10"),
+        ("Sunkūs pratimai", "Be supersetų, poilsis 2 min.", [
+            ("Machine preacher curl + dropset", "4 × 8–10"),
+            ("Skull crusher su hanteliais", "4 × 8–10"),
         ]),
-        ("Supersetai", "Du pratimai iš eilės", [
-            ("A · Barbell preacher curl + Barbell skull crusher", "3 × 10–12"),
-            ("B · Spider curl + Seated dumbbell triceps extension", "3 × 12"),
+        ("Supersetai", "Du pratimai iš eilės, poilsis tik po antrojo", [
+            ("A · Spider curl + Rope triceps extension", "3 × 12"),
+            ("B · Cable isolated biceps curl + Triangle pushdown", "3 × 12–15"),
+            ("C · Single arm cable curl + Single arm triceps extension", "3 × 12 / ranką"),
         ]),
-        ("Giant setas", "Trys pratimai iš eilės, poilsis tik po trečio", [
-            ("1 · Cable rope biceps curl", "3 × 15"),
-            ("2 · Double rope triceps extension", "3 × 15"),
-            ("3 · Cable biceps curl 21s (7 + 7 + 7)", "3 × 21"),
+        ("Finišas", "Supersetas D: bicepso „21“ ir iškart tricepsas", [
+            ("D · Bicepso „21“ (7 + 7 + 7) + Double rope extension", "2 × 21 / 15"),
         ]),
     ],
 }
@@ -135,7 +137,7 @@ LVL = {
 # Serijų tipai, aiškinami prieš pavyzdinę treniruotę
 SET_TYPES = [
     ("Supersetas", "Du pratimai iš eilės be poilsio, dažniausiai bicepsui ir tricepsui. Ilsiesi tik po antrojo."),
-    ("Giant setas", "Trys pratimai iš eilės, ilsiesi tik po trečio. LVL 2 tai bicepso ir tricepso ratas su trosais."),
+    ("„21“ finišas", "7 kartojimai apatinėje pusėje, 7 viršutinėje ir 7 pilna amplitude be sustojimo. LVL 2 gale, supersete su tricepsu."),
     ("Dropsetas", "Paskutinę seriją padaręs iki galo, sumažini svorį maždaug 30 % ir tęsi be poilsio."),
 ]
 
@@ -739,10 +741,10 @@ HTML = r"""<!doctype html>
   <div class="wrap">
     <div class="drop-head">
       <div>
-        <h2 id="drop-h">Peržiūrėk 6 pratimus iš programos</h2>
+        <h2 id="drop-h">Peržiūrėk 9 pratimus iš programos</h2>
         <p class="lead-in">Tos pačios vaizdo instrukcijos, kurias matysi programėlėje: rodau kiekvieną pratimą ir paaiškinu techniką.</p>
       </div>
-      <p class="mono">6 iš 21 pratimo</p>
+      <p class="mono">9 iš 29 pratimų</p>
     </div>
     <ul class="vgrid">
 @@VIDS@@
@@ -759,7 +761,7 @@ HTML = r"""<!doctype html>
   <div class="wrap">
     <p class="example-tag">Pavyzdys iš programos</p>
     <h2 id="plan-h">Kaip atrodo treniruotė</h2>
-    <p class="lead-in">Viena rankų treniruotė: pilvo presas apšilimui, sunkūs pratimai, supersetai ir dilbiai. Kai visose serijose pasieki viršutinę kartojimų ribą, kitą kartą pridėk 1–2 kg (grifui 2,5 kg).</p>
+    <p class="lead-in">Viena rankų treniruotė: pilvo presas apšilimui, sunkūs pratimai, supersetai, o gale dilbiai (LVL 1) arba „21“ finišas (LVL 2). Kai visose serijose pasieki viršutinę kartojimų ribą, kitą kartą pridėk 1–2 kg (grifui 2,5 kg).</p>
     <div class="settypes">@@SETTYPES@@</div>
     <div class="plan-tabs" role="group" aria-label="Lygis">
       <button type="button" data-lvl="1" aria-pressed="true">LVL 1<small>1–3 sav.</small></button>
@@ -818,7 +820,7 @@ HTML = r"""<!doctype html>
       <ul class="incl">
         <li>{{ic:calendar}}<b>6 savaičių programa</b><span>LVL 1, LVL 2 ir lengvesnė 6-a savaitė</span></li>
         <li>{{ic:play}}<b>Vaizdo instrukcija prie kiekvieno pratimo</b><span>Luko technika, dažnos klaidos, kuo pakeisti aparatą</span></li>
-        <li>{{ic:dumbbell}}<b>Supersetai, giant setai, dropsetai</b><span>Daugiau darbo per trumpesnį laiką</span></li>
+        <li>{{ic:dumbbell}}<b>Supersetai, dropsetai ir „21“</b><span>Daugiau darbo per trumpesnį laiką</span></li>
         <li>{{ic:chart}}<b>Aiški progresija</b><span>Kada didinti svorį ir kartojimus</span></li>
         <li>{{ic:bolt}}<b>2 bonusai</b><span>INSANE ABS (12 min.) ir 10 min. pump finišas</span></li>
         <li>{{ic:gift}}<b>Dovana: „3 valgymų sistema“</b><span>PDF su tiksliais gramais ir 10 receptų</span></li>
