@@ -48,6 +48,9 @@ def pic(name, w, h, alt, lazy=True, cls=""):
 
 
 # Programėlės video (YouTube id), pavadinimas, serijos, lygis
+LOCK_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'
+FAKE = ['Pratimas su vaizdo instrukcija', 'Bicepso ir tricepso pratimas', 'Pratimas programėlėje', 'Video ir technikos paaiškinimas']
+
 VIDEOS = [
     ("on1Gzn02frA", "Incline seated biceps curl", "3 × 10–12 · supersetas A", "LVL 1"),
     ("0VqpgR_MWLs", "Overhead triceps extension", "3 × 10–12 · supersetas A", "LVL 1"),
@@ -415,6 +418,11 @@ body.cc-on .stick { display: none; }
 .yt .lv { position: absolute; top: .7rem; left: .7rem; background: rgba(16, 25, 34, .72); color: #fff; border-radius: 999px; padding: .35rem .6rem; z-index: 1; }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .yt.on::before, .yt.on .play, .yt.on .lv { display: none; }
+.vlock .yt { cursor: default; } .vlock .yt img { filter: grayscale(.85) blur(9px); transform: scale(1.12); }
+.vlock .lk { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 3.2rem; height: 3.2rem; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--night); display: grid; place-items: center; z-index: 1; }
+.vlock .lk svg { width: 1.4rem; height: 1.4rem; } .vlock h3 { opacity: .8; }
+.block.locked ul { filter: blur(5px); user-select: none; pointer-events: none; }
+.lock-note { display: flex; align-items: center; gap: .5rem; margin: .4rem 0 .6rem; font-weight: 600; font-size: .92rem; color: var(--night); }
 .vcard h3 { font-size: 1.4rem; color: #fff; } .vcard .mono { color: #DCE6EE; font-size: .64rem; }
 .vgrid { margin-top: 2.2rem; display: grid; gap: 1.4rem 1rem; list-style: none; padding: 0; }
 @media (min-width: 40rem) { .vgrid { grid-template-columns: repeat(2, 1fr); } }
@@ -592,9 +600,15 @@ def build():
     panels = ""
     for lv, blocks in LVL.items():
         items = ""
-        for title, note, rows in blocks:
-            li = "".join("<li><span>%s</span><span>%s</span></li>" % r for r in rows)
-            items += '<li class="block"><div class="block-h"><div><h3>%s</h3><p>%s</p></div></div><ul>%s</ul></li>' % (title, note, li)
+        for bi, (title, note, rows) in enumerate(blocks):
+            if lv == "1" and bi < 2:
+                li = "".join("<li><span>%s</span><span>%s</span></li>" % r for r in rows)
+                items += '<li class="block"><div class="block-h"><div><h3>%s</h3><p>%s</p></div></div><ul>%s</ul></li>' % (title, note, li)
+            else:
+                li = "".join('<li><span>%s</span><span>%s</span></li>' % (FAKE[k % len(FAKE)], "3 × 12") for k in range(len(rows)))
+                items += ('<li class="block locked"><div class="block-h"><div><h3>%s</h3><p>%s</p></div></div>'
+                          '<ul aria-hidden="true">%s</ul><p class="lock-note">%sAtsirakins programėlėje po pirkimo</p></li>') % (
+                    title, note, li, LOCK_SVG)
         panels += '    <ol class="blocks" data-panel="%s"%s>%s</ol>\n' % (lv, "" if lv == "1" else " hidden", items)
     weeks = ""
     for name, plan in SPLITS:
@@ -602,9 +616,13 @@ def build():
             "arm" if w == "ARM" else ("off" if w == "–" else ""), d, w) for d, w in zip(DAYS, plan))
         weeks += '<div class="week"><h3>%s</h3><ul class="days">%s</ul></div>' % (name, cells)
     faq = "\n".join('      <details><summary>%s</summary><p>%s</p></details>' % q for q in FAQ)
+    vids_open = VIDEOS[:2]
     vids = "\n".join(
         '      <li class="vcard"><button class="yt" type="button" data-yt="%s" data-title="%s" aria-label="Žiūrėti vaizdo instrukciją: %s"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lv mono">%s</span><span class="play" aria-hidden="true"></span></button><h3>%s</h3><p class="mono">%s</p></li>' % (
-            y, n, n, y, lv, n, sp) for y, n, sp, lv in VIDEOS)
+            y, n, n, y, lv, n, sp) for y, n, sp, lv in vids_open)
+    vids += "\n" + "\n".join(
+        '      <li class="vcard vlock" aria-hidden="true"><div class="yt"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="lk">%s</span></div><h3>Atsirakins programėlėje</h3><p class="mono">%s</p></li>' % (
+            y, LOCK_SVG, lv) for y, n, sp, lv in VIDEOS[2:])
     wall = "\n".join('      <figure>%s<figcaption><b>%s</b><span class="mono">Klientas</span></figcaption></figure>' % (pic(f, w, h, alt), cap) for f, w, h, cap, alt in CLIENTS)
     gal = "".join(pic(f, w, h, alt) for f, w, h, alt in GALLERY)
     tick = "".join("<span>%s</span>" % t for t in ("6 savaitės", "Max pump", "Heavy curls", "Supersetai", "2 lygiai", "Pilvo presas", "Insane mode"))
@@ -741,10 +759,10 @@ HTML = r"""<!doctype html>
   <div class="wrap">
     <div class="drop-head">
       <div>
-        <h2 id="drop-h">Peržiūrėk 9 pratimus iš programos</h2>
-        <p class="lead-in">Tos pačios vaizdo instrukcijos, kurias matysi programėlėje: rodau kiekvieną pratimą ir paaiškinu techniką.</p>
+        <h2 id="drop-h">Pažiūrėk 2 pratimus iš programos</h2>
+        <p class="lead-in">Tos pačios vaizdo instrukcijos, kurias matysi programėlėje. Du pratimus gali pažiūrėti dabar, o kitus 27 atrakinsi iškart po pirkimo.</p>
       </div>
-      <p class="mono">9 iš 29 pratimų</p>
+      <p class="mono">2 iš 29 · kiti programėlėje</p>
     </div>
     <ul class="vgrid">
 @@VIDS@@
@@ -761,7 +779,7 @@ HTML = r"""<!doctype html>
   <div class="wrap">
     <p class="example-tag">Pavyzdys iš programos</p>
     <h2 id="plan-h">Kaip atrodo treniruotė</h2>
-    <p class="lead-in">Viena rankų treniruotė: pilvo presas apšilimui, sunkūs pratimai, supersetai, o gale dilbiai (LVL 1) arba „21“ finišas (LVL 2). Kai visose serijose pasieki viršutinę kartojimų ribą, kitą kartą pridėk 1–2 kg (grifui 2,5 kg).</p>
+    <p class="lead-in">Čia matai LVL&nbsp;1 pradžią: pilvo presą apšilimui ir sunkius pratimus. Supersetus, dilbius ir visą LVL&nbsp;2 su „21“ finišu atrakinsi programėlėje iškart po pirkimo.</p>
     <div class="settypes">@@SETTYPES@@</div>
     <div class="plan-tabs" role="group" aria-label="Lygis">
       <button type="button" data-lvl="1" aria-pressed="true">LVL 1<small>1–3 sav.</small></button>
