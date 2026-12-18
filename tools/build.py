@@ -587,9 +587,10 @@ SEDMENYS_HTML = r"""<!doctype html>
       <div class="pricebox">
         <p class="label"><span class="promo">Kalėdinė kaina iki gruodžio 26&nbsp;d. imtinai</span><b class="left promo js-left"></b><span class="regular">Programos kaina</span></p>
         <p class="price"><span><span class="p-now">45</span>&nbsp;€</span> <s class="promo"><span class="vh">vietoj </span>95&nbsp;€</s></p>
-        <p class="save promo">Sutaupai 50&nbsp;€</p>
+        <p class="save promo">Sutaupai 50&nbsp;€. Tai mažiau nei 3&nbsp;€ už treniruotę.</p>
+        <p class="save regular">Tai mažiau nei 6&nbsp;€ už treniruotę.</p>
         <a class="btn btn-hot" href="@@BUY@@" data-ev="buy" data-pos="kaina"><span>Įsigyti už <span class="p-now">45</span>&nbsp;€</span></a>
-        <small>Vienkartinis mokėjimas kortele, „Apple Pay“ arba „Google Pay“, jokios prenumeratos. Prieiga visam laikui.</small>
+        <small><b>Programa atsiras programėlėje iškart po apmokėjimo.</b> Vienkartinis mokėjimas kortele, „Apple Pay“ arba „Google Pay“, jokios prenumeratos. Prieiga visam laikui.</small>
         <small><b>14 dienų garantija:</b> jei programa netiks, per 14 dienų parašyk ir grąžinsime pinigus.</small>
         <small>Nori padovanoti? <a href="../dovanos/#sedmenys">Dovanų kuponas</a></small>
       </div>
