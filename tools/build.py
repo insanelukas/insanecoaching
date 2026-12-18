@@ -207,9 +207,10 @@ h3 { font: 600 1.1rem/1.3 var(--sans); }
 .yt-s::after { width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; }
 .vids .yt-s img { border-radius: 0; }
 .vlock .lkimg { position: relative; border-radius: 14px; overflow: hidden; }
-.vlock .lkimg img { filter: blur(8px); transform: scale(1.12); }
+.vlock .lkimg img { filter: brightness(.72) saturate(.85); }
 .vlock .lkimg b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; }
 .vlock span { color: var(--mute); }
+.vlock .lkimg::after { content: "Programėlėje"; position: absolute; left: .45rem; top: .45rem; background: rgba(255, 255, 255, .92); color: #2A1F3D; font-size: .66rem; font-weight: 700; border-radius: 999px; padding: .25rem .55rem; }
 .day li.lk { filter: blur(5px); user-select: none; }
 .day li.lock-note { display: flex; justify-content: flex-start; align-items: center; gap: .5rem; font-weight: 600; color: var(--violet); }
 .lvl2-note { margin-top: 1.5rem; max-width: 44rem; color: var(--mute); }
@@ -550,7 +551,7 @@ SEDMENYS_HTML = r"""<!doctype html>
         </dl>
       </div>
     </div>
-    <h3 class="vids-h">15 kojų ir sėdmenų pratimų su vaizdo instrukcija. Du gali pažiūrėti dabar.</h3>
+    <h3 class="vids-h">15 kojų ir sėdmenų pratimų su vaizdo instrukcija. Du gali pažiūrėti dabar, kiti atsirakins programėlėje.</h3>
     <ul class="vids">
 @@VIDS@@
     </ul>
@@ -749,8 +750,8 @@ def build_sedmenys(consent):
         '      <li><button class="yt yt-s" type="button" data-yt="%s" data-title="%s" aria-label="Paleisti vaizdo įrašą: %s"><picture><source type="image/webp" srcset="../img/sedmenys/v/%s.webp"><img src="../img/sedmenys/v/%s.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture></button><span>%s</span></li>' % (y, n, n, y, y, n)
         for y, n in VIDS[:2])
     vids += "\n" + "\n".join(
-        '      <li class="vlock" aria-hidden="true"><div class="lkimg"><picture><source type="image/webp" srcset="../img/sedmenys/v/%s.webp"><img src="../img/sedmenys/v/%s.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><b>%s</b></div><span>%s</span></li>' % (y, y, LOCK, "Programėlėje" if k < 3 else "+%d video programėlėje" % (len(VIDS) - 5))
-        for k, (y, n) in enumerate(VIDS[2:6]))
+        '      <li class="vlock" aria-hidden="true"><div class="lkimg"><picture><source type="image/webp" srcset="../img/sedmenys/v/%s.webp"><img src="../img/sedmenys/v/%s.jpg" width="480" height="270" alt="" loading="lazy" decoding="async"></picture><b>%s</b></div><span>%s</span></li>' % (y, y, LOCK, n)
+        for y, n in VIDS[2:])
     rep = {
         "@@SITE@@": SITE, "@@BUY@@": BUY, "@@IOS@@": IOS, "@@ANDROID@@": ANDROID, "@@FONTS@@": FONTS.strip(), "@@CSS@@": css,
         "@@TICK@@": "".join("<span>%s</span>" % t for t in TICK_SEDMENYS),
