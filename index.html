@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Insane Coaching | 1:1 coaching with IFBB PRO Lukas Smagurauskas</title>
-<link rel="canonical" href="https://insanelukas.github.io/insanecoaching/">
+<link rel="canonical" href="https://insanecoaching.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="lt_LT">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://insanelukas.github.io/insanecoaching/">
+<meta property="og:url" content="https://insanecoaching.com/">
 <meta property="og:title" content="Not a diet that ends. A lifestyle that stays.">
 <meta property="og:description" content="1:1 coaching with IFBB PRO Lukas Smagurauskas: food you enjoy, training that fits your week, and a coach who answers.">
-<meta property="og:image" content="https://insanelukas.github.io/insanecoaching/img/og.jpg">
+<meta property="og:image" content="https://insanecoaching.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1C2024">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -439,6 +441,13 @@ body.bar-on .nudge { bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)); }
 .nudge p { font-size: var(--t-1); line-height: 1.45; color: var(--paper-mute); }
 .nudge p b { display: block; color: var(--paper-ink); font: 600 var(--t1)/1.3 var(--serif); margin-bottom: .2rem; }
 .nudge .btn { justify-self: start; }
+.nudge-form { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
+.nudge-form input[type=email] { min-width: 0; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--paper-line); border-radius: 6px; font: 400 1rem/1.3 var(--sans); color: var(--paper-ink); background: #fff; }
+.nudge-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.nudge-form .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.nudge-err, .nudge-fine { grid-column: 1 / -1; font-size: .8rem !important; }
+.nudge-err { color: #B3261E !important; }
+.nudge-fine a { color: inherit; }
 .nudge-x { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; background: transparent; border: 0; color: var(--paper-mute); font: 400 1.6rem/1 var(--sans); cursor: pointer; }
 @keyframes nudge-in { from { transform: translateY(18px); opacity: 0; } }
 
@@ -766,7 +775,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
           </div>
           <p class="reel-cap" aria-hidden="true">
             <span data-cap="0" data-l="en">IFBB PRO card, November 2026</span><span data-cap="0" data-l="lt" hidden>IFBB PRO korta, 2026 m. lapkritis</span>
-            <span data-cap="1" data-l="en">13 years of training</span><span data-cap="1" data-l="lt" hidden>13 metų treniruočių</span>
+            <span data-cap="1" data-l="en">Training since 2012</span><span data-cap="1" data-l="lt" hidden>Sportuoju nuo 2012 m.</span>
             <span data-cap="2" data-l="en">Measured, not guessed</span><span data-cap="2" data-l="lt" hidden>Matuojam, o ne spėliojam</span>
             <span data-cap="3" data-l="en">Food I actually enjoy</span><span data-cap="3" data-l="lt" hidden>Maistas, kurį mėgstu</span>
             <span data-cap="4" data-l="en">On holiday too</span><span data-cap="4" data-l="lt" hidden>Ir per atostogas</span>
@@ -775,9 +784,9 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
         </div>
       </div>
       <dl class="hero-stats">
-        <div><dt>13</dt><dd><span data-l="en">years training</span><span data-l="lt" hidden>metų sporte</span></dd></div>
-        <div><dt>11</dt><dd><span data-l="en">years coaching</span><span data-l="lt" hidden>metų treneriu</span></dd></div>
-        <div><dt><span data-l="en">3,000+</span><span data-l="lt" hidden>3 000+</span></dt><dd><span data-l="en">clients</span><span data-l="lt" hidden>klientų</span></dd></div>
+        <div><dt>IFBB PRO</dt><dd><span data-l="en">pro card, 2026</span><span data-l="lt" hidden>korta, 2026 m.</span></dd></div>
+        <div><dt>11+</dt><dd><span data-l="en">years coaching</span><span data-l="lt" hidden>metų treneriu</span></dd></div>
+        <div><dt><span data-l="en">3,000+</span><span data-l="lt" hidden>3 000+</span></dt><dd><span data-l="en">transformations</span><span data-l="lt" hidden>transformacijų</span></dd></div>
         <div><dt>113K</dt><dd><span data-l="en">on Instagram</span><span data-l="lt" hidden>sekėjų Instagram'e</span></dd></div>
       </dl>
     </div>
@@ -786,7 +795,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
   <section class="band" id="results" aria-labelledby="results-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="results-h"><span data-l="en">3,000+ clients in 11 years. Here are a few.</span><span data-l="lt" hidden>3 000+ klientų per 11 metų. Štai keli iš jų.</span></h2>
+        <h2 id="results-h"><span data-l="en">3,000+ transformations in 11+ years. Here are a few.</span><span data-l="lt" hidden>3 000+ transformacijų per 11+ metų. Štai keli iš jų.</span></h2>
         <p class="lede"><span data-l="en">Real clients, their own photos and words. I can't promise anyone a number.</span><span data-l="lt" hidden>Tikri klientai, jų nuotraukos ir jų žodžiai. Niekam negaliu pažadėti konkretaus skaičiaus.</span></p>
       </div>
       <figure class="feature">
@@ -967,7 +976,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
         </article>
       </div>
       <div class="more-row"><button type="button" class="btn btn-ghost btn-small" id="more-results" aria-controls="gallery" aria-expanded="false"><span data-l="en">Show more results</span><span data-l="lt" hidden>Rodyti daugiau rezultatų</span></button></div>
-      <p class="more-line"><b><span data-l="en">3,000+</span><span data-l="lt" hidden>3 000+</span></b><span><span data-l="en">clients in 11 years. This is a small part. I post new results on Instagram: </span><span data-l="lt" hidden>klientų per 11 metų. Čia tik maža dalis. Naujus rezultatus keliu į Instagram: </span><a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener" data-dm="results">@insane_lukas</a></span></p>
+      <p class="more-line"><b><span data-l="en">3,000+</span><span data-l="lt" hidden>3 000+</span></b><span><span data-l="en">transformations in 11+ years. This is a small part. I post new results on Instagram: </span><span data-l="lt" hidden>transformacijų per 11+ metų. Čia tik maža dalis. Naujus rezultatus keliu į Instagram: </span><a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener" data-dm="results">@insane_lukas</a></span></p>
       <p class="disclaim"><span data-l="en">Results from my 1:1 clients and Insane Challenge members. Shared with their permission.</span><span data-l="lt" hidden>Mano individualių klientų ir Insane Challenge dalyvių rezultatai. Skelbiama su jų leidimu.</span></p>
       
       
@@ -1283,7 +1292,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
         <li><b><span data-l="en">When it helps</span><span data-l="lt" hidden>Kai reikia</span></b><p><span data-l="en">A call to talk it all through: a trip, a stall, a hard month.</span><span data-l="lt" hidden>Skambutis, kai reikia viską aptarti: kelionę, sustojusį svorį, sunkų mėnesį.</span></p></li>
       </ul>
       <figure class="voice">
-        <img src="img/r-16.jpg" width="720" height="572" loading="lazy" decoding="async" alt="" >
+        <img src="img/r-16.jpg" width="720" height="572" loading="lazy" decoding="async" alt="" data-alt-en="Insane Challenge member before and after, −16 kg" data-alt-lt="Insane Challenge dalyvė prieš ir po, −16 kg">
         <blockquote><span data-l="en">“Thank you, Lukas, not just for the technical side, but for the support, the motivation and the chance to love myself.”</span><span data-l="lt" hidden>„Ačiū Lukui ne tik už techninius dalykus, bet ir už palaikymą, motyvavimą ir suteiktą galimybę save mylėti!“</span></blockquote>
         <figcaption><span data-l="en">Insane Challenge member, −16 kg. Her message in our Telegram group.</span><span data-l="lt" hidden>Insane Challenge dalyvė, −16 kg. Jos žinutė mūsų Telegram grupėje.</span></figcaption>
       </figure>
@@ -1441,9 +1450,17 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
 
 <aside class="nudge" id="nudge" hidden data-aria-en="A free option" data-aria-lt="Nemokamas pasirinkimas">
   <button type="button" class="nudge-x" id="nudge-x" data-aria-en="Close" data-aria-lt="Uždaryti">×</button>
-  <p><b><span data-l="en">Not ready for a call?</span><span data-l="lt" hidden>Dar ne laikas pokalbiui?</span></b><span data-l="en">Get my 3 meals with exact grams and 10 recipes, free.</span><span data-l="lt" hidden>Sek @insane_coaching – ten viskas lietuviškai.</span></p>
+  <p><b><span data-l="en">Not ready for a call?</span><span data-l="lt" hidden>Dar ne laikas pokalbiui?</span></b><span data-l="en">Get my 3 meals with exact grams and 10 recipes, free.</span><span data-l="lt" hidden>Palik el. paštą: per kelias dienas atsiųsiu 5 trumpus laiškus, kaip sportuoti ir valgyti, kai turi darbą, verslą ir šeimą.</span></p>
   <a class="btn btn-main btn-small" href="https://ig.me/m/insane_lukas" target="_blank" rel="noopener" data-dm="nudge" data-l="en">DM me MACROS</a>
-  <a class="btn btn-main btn-small" href="https://www.instagram.com/insane_coaching/" target="_blank" rel="noopener" data-dm="nudge" data-l="lt" hidden>Sekti @insane_coaching</a>
+  <form class="nudge-form" id="nudge-form" data-l="lt" hidden novalidate>
+    <label class="sr" for="nudge-email">El. paštas</label>
+    <input type="email" id="nudge-email" name="email" autocomplete="email" inputmode="email" placeholder="tavo@pastas.lt" required aria-describedby="nudge-msg">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+    <button type="submit" class="btn btn-main btn-small" id="nudge-btn">Atsiųsk laiškus</button>
+    <p class="nudge-err" id="nudge-msg" role="alert" hidden></p>
+    <p class="nudge-fine">Gausi patvirtinimo laišką. Atsisakyti gali bet kada. <a href="privatumas/#lt">Privatumas</a></p>
+  </form>
+  <p class="nudge-done" id="nudge-done" tabindex="-1" hidden><b>Ačiū!</b> Patikrink paštą ir paspausk patvirtinimo nuorodą.</p>
 </aside>
 
 <div class="cc" id="cc" role="region" data-aria-en="Cookies" data-aria-lt="Slapukai" hidden>
@@ -1617,7 +1634,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
           <span class="m-from" id="q-match-from"></span>
         </figcaption>
       </figure>
-      <p class="by"><img src="img/avatar.jpg" width="96" height="96" alt=""><span><b>Lukas Smagurauskas</b><span data-l="en">IFBB PRO. 11 years coaching, 3,000+ clients.</span><span data-l="lt" hidden>IFBB PRO. 11 metų treneriu, 3 000+ klientų.</span></span></p>
+      <p class="by"><img src="img/avatar.jpg" width="96" height="96" alt=""><span><b>Lukas Smagurauskas</b><span data-l="en">IFBB PRO. 11+ years coaching, 3,000+ transformations.</span><span data-l="lt" hidden>IFBB PRO. 11+ metų treneriu, 3 000+ transformacijų.</span></span></p>
       <button type="button" class="btn btn-main" id="q-next"><span data-l="en">Continue</span><span data-l="lt" hidden>Toliau</span></button>
     </div>
 
@@ -2073,7 +2090,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     var set = MATCH[sexNow()], card = document.querySelector('#gallery [data-id="' + (set[answers.goal] || set.unsure) + '"]');
     if (!card) return;
     var im = card.querySelector("img"), out = document.getElementById("q-match-img");
-    out.src = im.getAttribute("src");
+    out.src = im.getAttribute("src"); out.alt = im.alt || "";
     out.width = Number(im.getAttribute("width")); out.height = Number(im.getAttribute("height"));
     var num = card.querySelector(".num"), from = card.querySelector(".from");
     document.getElementById("q-match-num").innerHTML = num ? num.innerHTML : "";
@@ -2439,12 +2456,45 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
   }
   document.getElementById("nudge-x").addEventListener("click", function () { hideNudge(); track("nudge_close"); });
   nudge.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { track("nudge_click"); hideNudge(); }); });
+  /* Never over the price: on scroll it waits until the offer is behind the visitor (FAQ or later); on desktop exit intent shows it any time */
+  var offerEl = document.getElementById("offer");
   window.addEventListener("scroll", function () {
-    if (nudged) return;
-    var depth = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
-    if (depth > 0.5) showNudge("scroll");
+    if (nudged || !offerEl) return;
+    var r = offerEl.getBoundingClientRect();
+    if (r.bottom < 0) showNudge("scroll");
   }, { passive: true });
   document.addEventListener("mouseout", function (e) { if (!e.relatedTarget && e.clientY <= 0) showNudge("exit"); });
+
+  /* LT: the address goes only to MailerLite (group "Svetainė – išėjimo forma" + the 5-email sequence), double opt-in */
+  var nForm = document.getElementById("nudge-form"), nIn = document.getElementById("nudge-email"), nBtn = document.getElementById("nudge-btn"),
+      nMsg = document.getElementById("nudge-msg"), nDone = document.getElementById("nudge-done"), nBusy = false, nLabel = nBtn.textContent;
+  function nSay(t) { nMsg.textContent = t; nMsg.hidden = !t; if (t) nIn.setAttribute("aria-invalid", "true"); else nIn.removeAttribute("aria-invalid"); }
+  function nJoined(real) {
+    nForm.remove(); nudge.querySelector("p").hidden = true; nDone.hidden = false; nDone.focus();
+    if (!real) return;
+    track("nudge_join");
+    try { if (consent() === "all") { if (window.gtag) window.gtag("event", "generate_lead", { method: "exit_email" }); if (window.fbq) window.fbq("track", "Lead", { content_name: "exit_email" }); } } catch (e) {}
+  }
+  nIn.addEventListener("input", function () { if (!nMsg.hidden) nSay(""); });
+  nForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (nBusy) return;
+    var v = nIn.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { nSay(v ? "Patikrink adresą: atrodo, kad jame klaida." : "Įrašyk savo el. paštą."); nIn.focus(); return; }
+    if (nForm.elements.website.value) { nJoined(false); return; }
+    nBusy = true; nBtn.disabled = true; nBtn.textContent = "Siunčiu…"; nSay("");
+    var fd = new FormData(); fd.append("fields[email]", v); fd.append("ml-submit", "1"); fd.append("anticsrf", "true");
+    var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch("https://assets.mailerlite.com/jsonp/292953/forms/207466246514411472/subscribe", { method: "POST", body: fd, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.success) { nJoined(true); return; }
+        var wrong = j && j.errors && j.errors.fields && j.errors.fields.email;
+        nSay(wrong ? "Patikrink adresą: atrodo, kad jame klaida." : "Nepavyko išsiųsti. Pabandyk dar kartą.");
+      })
+      .catch(function () { nSay("Nepavyko išsiųsti. Patikrink ryšį arba parašyk lukas@insanecoaching.com."); })
+      .then(function () { clearTimeout(timer); nBusy = false; if (nBtn.isConnected) { nBtn.disabled = false; nBtn.textContent = nLabel; } });
+  });
 
   /* Sticky phone CTA */
   var bar = document.getElementById("stickybar"), barBtn = bar.querySelector("button");
