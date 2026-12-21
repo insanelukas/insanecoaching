@@ -205,7 +205,7 @@ HTML = r"""<!doctype html>
 </section>
 </main>
 <footer class="foot">
-  <div class="wrap"><span><b>Insane Coaching, UAB</b> · Vilnius</span><span><a href="../pradzia/">Pradžios gidas</a> · <a href="../planai/">Visi planai</a> · <a href="../privatumas/#lt">Privatumas</a></span></div>
+  <div class="wrap"><span><b>Insane Coaching, UAB</b> · Vilnius</span><span><a href="../pradzia/">Pradžios gidas</a> · <a href="https://insanecoaching.app/planai/">Visi planai</a> · <a href="../privatumas/#lt">Privatumas</a></span></div>
 </footer>
 <div class="cc" id="cc" role="region" aria-label="Slapukai" hidden>
   <p><b>Slapukai.</b> Analitikos ir reklamos slapukus (Google, Meta) įjungiu tik tau sutikus. <a href="../privatumas/#lt">Privatumas</a></p>

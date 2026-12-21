@@ -689,7 +689,7 @@ HTML = r"""<!doctype html>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="../#lt" aria-label="Insane Coaching, pagrindinis puslapis"><b>INSANE</b><span>Coaching · Lukas Smagurauskas</span></a>
-    <a class="lnk" href="../planai/">Visi planai</a>
+    <a class="lnk" href="https://insanecoaching.app/planai/">Visi planai</a>
   </div>
 </header>
 <main>
@@ -872,7 +872,7 @@ HTML = r"""<!doctype html>
 <footer class="foot">
   <div class="wrap">
     <p><b>Insane Coaching, UAB</b><br>Įmonės kodas 305858689<br>Vilnius, Lietuva</p>
-    <p class="links"><a href="../planai/">Visi planai</a><a href="../pradzia/">Jau nusipirkai? Pradėk čia</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button></p>
+    <p class="links"><a href="https://insanecoaching.app/planai/">Visi planai</a><a href="../pradzia/">Jau nusipirkai? Pradėk čia</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button></p>
   </div>
 </footer>
 <div class="stick off" aria-hidden="false"><span><b><span class="p-now">@@PROMO@@</span> €<s class="promo">@@REGULAR@@ €</s></b></span>@@BUY_STICK@@</div>
