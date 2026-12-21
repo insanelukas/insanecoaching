@@ -469,8 +469,8 @@ HTML = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>INSANE planai tavo telefone: Luko ir Paulinos programos | Insane Coaching</title>
 <meta name="description" content="Paulinos sėdmenų programa, INSANE ARM DAY ir asmeninis 1:1 koučingas su IFBB PRO Luku Smagurausku. Vaizdo instrukcija prie kiekvieno pratimo, viskas programėlėje.">
-<link rel="canonical" href="https://insanecoaching.com/planai/">
-<meta property="og:url" content="https://insanecoaching.com/planai/">
+<link rel="canonical" href="https://insanecoaching.app/planai/">
+<meta property="og:url" content="https://insanecoaching.app/planai/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="INSANE planai tavo telefone">
 <meta property="og:description" content="Sėdmenų programa, rankų programa arba asmeninis planas su Luku. Vaizdo instrukcija prie kiekvieno pratimo.">

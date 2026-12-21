@@ -679,7 +679,7 @@ SEDMENYS_HTML = r"""<!doctype html>
     <h2 id="pabaiga-h"><i>Pirmoji treniruotė</i> <span class="up">gali būti</span> <i>jau šią savaitę</i></h2>
     <p>16 treniruočių per 8 savaites. Pradėk nuo pirmos.<span class="promo"> Kalėdinė kaina galioja iki gruodžio 26&nbsp;d. imtinai.</span></p>
     <a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="pabaiga"><span>Įsigyti programą už <span class="p-now">45</span>&nbsp;€</span></a>
-    <p class="more">Nori asmeninio plano ir tiesioginio darbo su Luku? <a href="../planai/#naryste">1:1 koučingas su Luku</a></p>
+    <p class="more">Nori asmeninio plano ir tiesioginio darbo su Luku? <a href="https://insanecoaching.app/planai/#naryste">1:1 koučingas su Luku</a></p>
   </div>
 </section>
 </main>
@@ -687,7 +687,7 @@ SEDMENYS_HTML = r"""<!doctype html>
 <footer class="foot">
   <div class="wrap">
     <p><b>Insane Coaching, UAB</b><br>Įmonės kodas 305858689<br>Vilnius, Lietuva</p>
-    <p class="links"><a href="../planai/">Visi planai</a><a href="../pradzia/">Jau nusipirkai? Pradėk čia</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button><a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a><a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a></p>
+    <p class="links"><a href="https://insanecoaching.app/planai/">Visi planai</a><a href="../pradzia/">Jau nusipirkai? Pradėk čia</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button><a href="https://www.instagram.com/paulina.smag/" target="_blank" rel="noopener">@paulina.smag</a><a href="https://www.instagram.com/insane_lukas/" target="_blank" rel="noopener">@insane_lukas</a></p>
   </div>
 </footer>
 <div class="stick"><span><b><span><span class="p-now">45</span>&nbsp;€</span><s class="promo"><span class="vh"> vietoj </span>95&nbsp;€</s></b><span class="promo">iki gruodžio 26&nbsp;d.</span><span class="regular">vienkartinis mokėjimas</span></span><a class="btn btn-main" href="@@BUY@@" data-ev="buy" data-pos="juosta">Įsigyti programą</a></div>
@@ -776,14 +776,30 @@ def build_sedmenys(consent):
     write("sedmenys/index.html", fill(_icons.expand(SEDMENYS_HTML), rep))
 
 
+PLANAI_REDIRECT = """<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INSANE planai | Insane Coaching</title>
+<link rel="canonical" href="https://insanecoaching.app/planai/">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=https://insanecoaching.app/planai/">
+<script>location.replace("https://insanecoaching.app/planai/" + location.search + location.hash);</script>
+</head>
+<body>
+<p>Planai persikėlė: <a href="https://insanecoaching.app/planai/">insanecoaching.app/planai</a></p>
+</body>
+</html>
+"""
+
+
 if __name__ == "__main__":
     c = consent_script()
     build_sedmenys(c)
-    # /planai/ surenka tools/build_planai.py
-    _spec = importlib.util.spec_from_file_location("planai_build", os.path.join(ROOT, "tools", "build_planai.py"))
-    _m = importlib.util.module_from_spec(_spec)
-    _spec.loader.exec_module(_m)
-    _m.build(c)
+    # /planai/ nuo 2026-12-21 veda į insanecoaching.app/planai/ (tools/build_planai.py nebenaudojamas)
+    with open(os.path.join(ROOT, "planai", "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(PLANAI_REDIRECT)
     # /dovanos/ ir /dovanos/kuponas/ surenka tools/build_gifts.py
     _spec = importlib.util.spec_from_file_location("gifts_build", os.path.join(ROOT, "tools", "build_gifts.py"))
     _g = importlib.util.module_from_spec(_spec)

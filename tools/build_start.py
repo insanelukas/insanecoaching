@@ -101,8 +101,8 @@ HEAD = r"""<!DOCTYPE html>
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="../planai/" aria-label="Insane Coaching, visi planai"><b>INSANE COACHING</b><span>Lukas Smagurauskas</span></a>
-    <a class="bar-link" href="../planai/">Visi planai</a>
+    <a class="brand" href="https://insanecoaching.app/planai/" aria-label="Insane Coaching, visi planai"><b>INSANE COACHING</b><span>Lukas Smagurauskas</span></a>
+    <a class="bar-link" href="https://insanecoaching.app/planai/">Visi planai</a>
   </div>
 </header>
 <main>
@@ -113,7 +113,7 @@ FOOT = r"""
 <footer class="foot">
   <div class="wrap">
     <p><b>Insane Coaching, UAB</b><br>Įmonės kodas 305858689<br>Vilnius, Lietuva</p>
-    <p class="links"><a href="../planai/">Visi planai</a><a href="../pradzia/">Pradžia programėlėje</a><a href="../dovanos/">Dovanos</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button></p>
+    <p class="links"><a href="https://insanecoaching.app/planai/">Visi planai</a><a href="../pradzia/">Pradžia programėlėje</a><a href="../dovanos/">Dovanos</a><a href="../privatumas/#lt">Privatumas</a><button type="button" id="cc-again">Slapukai</button></p>
   </div>
 </footer>
 <div class="cc" id="cc" role="region" aria-label="Slapukai" hidden>
