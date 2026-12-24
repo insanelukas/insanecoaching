@@ -11,7 +11,7 @@
 <meta property="og:description" content="1:1 coaching with IFBB PRO Lukas Smagurauskas: food you enjoy, training that fits your week, and a coach who answers.">
 <meta property="og:image" content="https://insanelukas.github.io/insanecoaching/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1C2024">
+<meta name="theme-color" content="#18181C">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -34,26 +34,26 @@
 <style>
 :root {
   /* The page opens with the headline and one of Lukas's Instagram stories shown whole (tap to skip, pause), then each screen answers one objection with a picture first and a line second. Chalk, white and iron bands; yellow only marks "the plan" and the selected option. */
-  --chalk: #F0F1EC;
+  --chalk: #F2F3F5;
   --ink: #15171A;
   --mute: #596068;
-  --line: #D3D6CF;
+  --line: #D5D7DB;
   --box: #FFFFFF;
-  --iron: #1C2024;
-  --iron-fg: #F3F4F0;
-  --iron-mute: #A9B0B6;
-  --iron-line: #343A40;
+  --iron: #18181C;
+  --iron-fg: #F2F3F5;
+  --iron-mute: #A8A9AE;
+  --iron-line: #2C2C33;
   --paper: #FFFFFF;
   --paper-ink: #15171A;
   --paper-mute: #5C636A;
-  --paper-line: #DCDFD9;
-  --paper-block: #E7EAE4;
-  --mark: #FFD23F;
-  --on-mark: #15171A;
-  --note-bg: #FFF4C2;
-  --note-fg: #2B2610;
-  --note-line: #E9D777;
-  --focus: #2F6FEB;
+  --paper-line: #DCDEE1;
+  --paper-block: #E8E9EC;
+  --mark: #00D7E6;
+  --on-mark: #0A0A0C;
+  --note-bg: #DDFBFD;
+  --note-fg: #06343A;
+  --note-line: #7FE6EE;
+  --focus: #0089A3;
   --scrim: rgba(10, 12, 14, .62);
 
   --serif: "Lora", Georgia, "Times New Roman", serif;
@@ -73,16 +73,16 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --chalk: #111316; --ink: #ECEEEA; --mute: #9EA6AD; --line: #2B3036; --box: #1A1E22;
-    --iron: #181B1F; --iron-fg: #F3F4F0; --iron-mute: #A9B0B6; --iron-line: #343A40;
-    --note-bg: #3A3414; --note-fg: #F6EDBE; --note-line: #6A5E22; --focus: #86A9FF;
+    --chalk: #0F0F12; --ink: #EDEEF0; --mute: #9C9DA3; --line: #2C2C33; --box: #1C1C21;
+    --iron: #18181C; --iron-fg: #F2F3F5; --iron-mute: #A8A9AE; --iron-line: #2C2C33;
+    --note-bg: #06343A; --note-fg: #CFF8FB; --note-line: #0E6A73; --focus: #3FE9F5;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --chalk: #111316; --ink: #ECEEEA; --mute: #9EA6AD; --line: #2B3036; --box: #1A1E22;
-  --iron: #181B1F; --iron-fg: #F3F4F0; --iron-mute: #A9B0B6; --iron-line: #343A40;
-  --note-bg: #3A3414; --note-fg: #F6EDBE; --note-line: #6A5E22; --focus: #86A9FF;
+  --chalk: #0F0F12; --ink: #EDEEF0; --mute: #9C9DA3; --line: #2C2C33; --box: #1C1C21;
+  --iron: #18181C; --iron-fg: #F2F3F5; --iron-mute: #A8A9AE; --iron-line: #2C2C33;
+  --note-bg: #06343A; --note-fg: #CFF8FB; --note-line: #0E6A73; --focus: #3FE9F5;
   color-scheme: dark;
 }
 
@@ -112,7 +112,7 @@ p, figure { margin: 0; }
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; padding: .8rem 1.4rem; font: 600 var(--t1)/1.2 var(--sans); letter-spacing: .005em; border-radius: 3px; border: 2px solid transparent; cursor: pointer; text-decoration: none; text-align: center; transition: transform .12s ease, background-color .12s ease; }
 .btn:active { transform: translateY(1px); }
-.btn-main { background: var(--mark); color: var(--on-mark); }
+.btn-main { background: var(--mark) linear-gradient(115deg, #00B8CC 0%, #00F0FF 48%, #00C4D8 100%); color: var(--on-mark); }
 .btn-main:hover { background: #F5C61E; }
 .btn-ghost { background: transparent; color: inherit; border-color: currentColor; }
 .btn-ghost:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
@@ -121,17 +121,20 @@ p, figure { margin: 0; }
 /* Header */
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--iron); color: var(--iron-fg); border-bottom: 1px solid var(--iron-line); }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; min-height: 3.75rem; }
-.brand { display: grid; line-height: 1.1; text-decoration: none; margin-right: auto; }
+.brand { display: flex; align-items: center; gap: .6rem; line-height: 1.1; text-decoration: none; margin-right: auto; }
+.brand-logo { height: 2.1rem; width: auto; flex: none; }
+.brand-text { display: grid; }
+@media (max-width: 30rem) { .brand-logo { height: 1.7rem; } .brand { gap: .45rem; } }
 .brand b { font: 700 clamp(.85rem, 3.6vw, 1rem)/1.1 var(--sans); letter-spacing: .08em; white-space: nowrap; }
 @media (min-width: 60rem) { .brand b { letter-spacing: .14em; } }
-.brand span { font-size: .78rem; color: var(--iron-mute); }
+.brand-text > span { font-size: .78rem; color: var(--iron-mute); }
 .top-nav { order: 5; flex: 1 0 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--iron-line); margin-inline: calc(-1 * var(--gut-l)) calc(-1 * var(--gut-r)); padding-inline: var(--gut-l) var(--gut-r); }
 .top-nav::-webkit-scrollbar { display: none; }
 .top-link { appearance: none; background: none; border: 0; margin: 0; cursor: pointer; color: var(--iron-fg); font: 600 .85rem/1 var(--sans); text-decoration: none; white-space: nowrap; padding: .85rem 0; }
 .top-link:hover { color: var(--mark); }
 #club-open::after { content: ""; display: inline-block; width: .4rem; height: .4rem; margin-left: .35rem; border-radius: 50%; background: var(--mark); vertical-align: .12em; }
 #results, #start, #faq { scroll-margin-top: 6.5rem; }
-@media (max-width: 30rem) { .top .wrap { column-gap: .55rem; } .brand b { font-size: .74rem; letter-spacing: .04em; } .brand span { font-size: .68rem; } .top-link { font-size: .82rem; } .seg button { padding: .4rem .5rem; } }
+@media (max-width: 30rem) { .top .wrap { column-gap: .55rem; } .brand b { font-size: .74rem; letter-spacing: .04em; } .brand-text > span { font-size: .68rem; } .top-link { font-size: .82rem; } .seg button { padding: .4rem .5rem; } }
 @media (max-width: 59.99rem) { .top .btn { min-height: 2.25rem; padding: .35rem .75rem; font-size: .8rem; } html[lang="en"] .top-nav { justify-content: flex-start; gap: 1.5rem; } }
 @media (min-width: 60rem) { .top .wrap { flex-wrap: nowrap; } .top-nav { order: 0; flex: 0 1 auto; justify-content: flex-start; gap: 1.6rem; overflow: visible; border-top: 0; margin: 0 .6rem 0 0; padding: 0; } #results, #start, #faq { scroll-margin-top: 4.5rem; } }
 .seg { display: inline-flex; border: 1px solid var(--iron-line); border-radius: 3px; overflow: hidden; }
@@ -718,8 +721,9 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Insane Coaching">
-      <b>INSANE COACHING</b>
-      <span>Lukas Smagurauskas</span>
+      <img class="brand-logo" src="img/ic-logo.png" width="136" height="96" alt="">
+      <span class="brand-text"><b>INSANE COACHING</b>
+      <span>Lukas Smagurauskas</span></span>
     </a>
     <nav class="top-nav" data-aria-en="Sections" data-aria-lt="Meniu" aria-label="Sections">
       <a class="top-link" href="https://insanecoaching.app/planai/" data-l="lt" hidden>Programos</a>
