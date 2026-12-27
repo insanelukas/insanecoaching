@@ -773,7 +773,8 @@ def build_sedmenys(consent):
     }
     _ispec = importlib.util.spec_from_file_location("icons", os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons.py"))
     _icons = importlib.util.module_from_spec(_ispec); _ispec.loader.exec_module(_icons)
-    write("sedmenys/index.html", fill(_icons.expand(SEDMENYS_HTML), rep))
+    # nuo 2026-12-27 /sedmenys/ veda į insanecoaching.app/sedmenys (kainos ir akcijos ten)
+    write("sedmenys/index.html", PLANAI_REDIRECT.replace("planai/", "sedmenys").replace("INSANE planai", "Paulinos sėdmenų programa").replace("Planai persikėlė", "Puslapis persikėlė"))
 
 
 PLANAI_REDIRECT = """<!doctype html>
