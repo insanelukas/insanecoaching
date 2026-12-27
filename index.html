@@ -2021,10 +2021,15 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     if (fromUser) { store("ic-lang", lang); if (location.hash !== "#" + lang) location.hash = lang; track("lang_switch"); }
   }
   var hash = (location.hash || "").replace("#", ""), saved = read("ic-lang");
-  /* Region decides the first language: a device on Lithuanian time (Europe/Vilnius) gets LT, everyone else EN.
-     A link with #lt or #en, or a language the visitor picked before, wins over the region. */
-  function inLithuania() { try { return (Intl.DateTimeFormat().resolvedOptions().timeZone || "") === "Europe/Vilnius"; } catch (e) { return (navigator.language || "").toLowerCase().indexOf("lt") === 0; } }
-  setLang(hash === "lt" || hash === "en" ? hash : (saved === "lt" || saved === "en" ? saved : (inLithuania() ? "lt" : "en")), false);
+  /* First language: LT for a device that lists Lithuanian among its languages (also Lithuanians living abroad)
+     or runs on Lithuanian time (Europe/Vilnius), EN for everyone else.
+     A link with #lt or #en, or a language the visitor picked before, wins over both. */
+  function readsLithuanian() {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) { if (/^lt(-|_|$)/i.test(String(list[i]))) return true; }
+    try { return (Intl.DateTimeFormat().resolvedOptions().timeZone || "") === "Europe/Vilnius"; } catch (e) { return false; }
+  }
+  setLang(hash === "lt" || hash === "en" ? hash : (saved === "lt" || saved === "en" ? saved : (readsLithuanian() ? "lt" : "en")), false);
   window.addEventListener("hashchange", function () { var h = location.hash.replace("#", ""); if ((h === "lt" || h === "en") && h !== lang) setLang(h, false); });
   document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); }); });
   render(); sync();

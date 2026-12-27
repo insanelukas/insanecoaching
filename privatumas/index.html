@@ -130,8 +130,10 @@ body.cc-on main { padding-bottom: 12rem; }
   }
   var h = (location.hash || "").replace("#", ""), saved = null;
   try { saved = localStorage.getItem("ic-lang"); } catch (e) {}
-  var inLT = false;
-  try { inLT = (Intl.DateTimeFormat().resolvedOptions().timeZone || "") === "Europe/Vilnius"; } catch (e) { inLT = (navigator.language || "").toLowerCase().indexOf("lt") === 0; }
+  /* Same rule as the home page: Lithuanian among the device's languages, or Lithuanian time. */
+  var inLT = false, langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+  for (var i = 0; i < langs.length; i++) { if (/^lt(-|_|$)/i.test(String(langs[i]))) inLT = true; }
+  if (!inLT) { try { inLT = (Intl.DateTimeFormat().resolvedOptions().timeZone || "") === "Europe/Vilnius"; } catch (e) {} }
   set(h === "en" || h === "lt" ? h : (saved === "en" || saved === "lt" ? saved : (inLT ? "lt" : "en")));
   btns.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-set")); }); });
   window.addEventListener("hashchange", function () { var x = location.hash.replace("#", ""); if (x === "en" || x === "lt") set(x); });
