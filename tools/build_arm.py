@@ -646,7 +646,8 @@ def build():
         html = html.replace(k, v)
     left = re.findall(r"@@[A-Z0-9_]+@@", html)
     assert not left, left
-    _b.write("arm-day/index.html", html)
+    # nuo 2026-12-27 /arm-day/ veda į insanecoaching.app/arm-day (kainos ir akcijos ten)
+    _b.write("arm-day/index.html", _b.PLANAI_REDIRECT.replace("planai/", "arm-day").replace("INSANE planai", "INSANE ARM DAY").replace("Planai persikėlė", "Puslapis persikėlė"))
 
 
 def _icons():
