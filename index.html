@@ -1930,16 +1930,27 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
   var pauseBtn = document.getElementById("reel-pause");
   var SEG = [0, 2.6, 5.0, 7.4, 9.8, 12.2, 14.6], N = SEG.length - 1;
   var cur = -1, userPaused = reduce, offscreen = false, raf = 0, started = false;
-  /* Stills: when the phone refuses to play the video (power saving, data saver), the same six frames change as photos */
+  /* Stills: when the phone refuses to play the video (power saving, data saver) or it is slow to arrive, the same six frames
+     change as photos. The video takes over from the same frame as soon as it plays: by itself once it has loaded, or after a tap. */
   var stills = false, ft = 0, last = 0, imgs = reel.querySelectorAll(".reel-img");
   function now() { return stills ? ft : (vid.currentTime || 0); }
   function toStills() {
     if (stills || started) return;
     stills = true;
-    try { vid.pause(); } catch (e) {}
     imgs.forEach(function (im) { im.src = im.getAttribute("data-src"); });
     reel.classList.add("stills"); cur = -1; render(); sync();
   }
+  function toVideo() {
+    var t = ft;
+    stills = false; started = true; last = 0;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    try { vid.currentTime = t; } catch (e) {}
+    reel.classList.remove("stills"); cur = -1; render();
+    track("video_play", { video: "hero", after: "stills" });
+    raf = requestAnimationFrame(tick);
+  }
+  /* a tap counts as the person's wish to play, which a power-saving phone accepts */
+  function tryVideo() { if (!stills || vid.error) return; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
   function stillTick(ts) {
     if (last) ft = (ft + (ts - last) / 1000) % SEG[N];
     last = ts; render(); raf = requestAnimationFrame(stillTick);
@@ -1955,7 +1966,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     if (i !== cur) { cur = i; if (stills) imgs.forEach(function (im, k) { im.classList.toggle("cur", k === i); }); caps.forEach(function (c) { c.classList.toggle("cur", Number(c.getAttribute("data-cap")) === i); }); }
   }
   function tick() { render(); raf = vid.paused ? 0 : requestAnimationFrame(tick); }
-  vid.addEventListener("playing", function () { if (stills) { vid.pause(); return; } if (!started) { started = true; track("video_play", { video: "hero" }); } if (!raf) raf = requestAnimationFrame(tick); });
+  vid.addEventListener("playing", function () { if (stills) { if (wantPlay()) toVideo(); else vid.pause(); return; } if (!started) { started = true; track("video_play", { video: "hero" }); } if (!raf) raf = requestAnimationFrame(tick); });
   vid.addEventListener("pause", render);
   vid.addEventListener("seeked", render);
   vid.addEventListener("error", function () { toStills(); }, true);
@@ -1987,6 +1998,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     if (e.target.closest("button, a")) return;
     var r = reel.getBoundingClientRect();
     go(e.clientX - r.left < r.width * 0.33 ? cur - 1 : cur + 1);
+    tryVideo();
     track("reel_tap", { frame: cur });
   });
   reel.addEventListener("keydown", function (e) {
@@ -1994,7 +2006,7 @@ body.cc-on .nudge { bottom: calc(var(--cc-h, 9rem) + 12px); }
     if (e.key === "ArrowLeft") { go(cur - 1); e.preventDefault(); }
   });
   pauseBtn.addEventListener("click", function (e) {
-    e.stopPropagation(); userPaused = !userPaused; pauseLabel(); sync(); track("reel_pause", { paused: userPaused });
+    e.stopPropagation(); userPaused = !userPaused; pauseLabel(); sync(); if (!userPaused) tryVideo(); track("reel_pause", { paused: userPaused });
   });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { offscreen = !es[0].isIntersecting; sync(); }, { threshold: 0.2 }).observe(reel);
   document.addEventListener("visibilitychange", sync);
